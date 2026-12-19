@@ -1,0 +1,102 @@
+[
+ {
+  "q": "Quanti interi positivi n con n <= 1000 sono divisibili per 7 ma non per 3? Rispondi solo con il numero intero.",
+  "a": 95,
+  "note": ""
+ },
+ {
+  "q": "Sia S la somma di tutti i primi p < 100 tali che p+2 sia primo. Quanto vale S? Rispondi solo con l'intero.",
+  "a": 236,
+  "note": ""
+ },
+ {
+  "q": "Quante coppie ordinate (a,b) di interi positivi con a <= b soddisfano a+b=100? Rispondi solo con l'intero.",
+  "a": 50,
+  "note": ""
+ },
+ {
+  "q": "Quanti numeri interi di 4 cifre, con tutte le cifre distinte, sono divisibili per 3? Rispondi solo con l'intero.",
+  "a": 1548,
+  "note": ""
+ },
+ {
+  "q": "Qual e la somma delle cifre di 2^100 (in base 10)? Rispondi solo con l'intero.",
+  "a": 115,
+  "note": ""
+ },
+ {
+  "q": "Quante coppie (x,y) di interi positivi soddisfano x^2 - y^2 = 2025? Rispondi solo con l'intero.",
+  "a": 7,
+  "note": ""
+ },
+ {
+  "q": "Qual e il piu piccolo intero n tale che n! termini con almeno 100 zeri? Rispondi solo con l'intero.",
+  "a": 405,
+  "note": ""
+ },
+ {
+  "q": "Quante funzioni suriettive esistono da un insieme di 5 elementi a un insieme di 3 elementi? Rispondi solo con l'intero.",
+  "a": 150,
+  "note": ""
+ },
+ {
+  "q": "Una moneta equilibrata viene lanciata 10 volte. Quante sequenze contengono esattamente 4 teste? Rispondi solo con l'intero.",
+  "a": 210,
+  "note": ""
+ },
+ {
+  "q": "Quanto vale lcm(84, 126, 180)? Rispondi solo con l'intero.",
+  "a": 1260,
+  "note": ""
+ },
+ {
+  "q": "Qual e la somma di tutti i divisori positivi di 720? Rispondi solo con l'intero.",
+  "a": 2418,
+  "note": ""
+ },
+ {
+  "q": "Qual e la cifra delle unita di 3^2026? Rispondi solo con l'intero.",
+  "a": 9,
+  "note": ""
+ },
+ {
+  "q": "Qual e il valore di x tale che 2^x + 2^(x+1) = 96? Rispondi solo con l'intero.",
+  "a": 5,
+  "note": ""
+ },
+ {
+  "q": "Quante coppie ordinate (a,b) di interi positivi con a+b=100 hanno gcd(a,b) > 1? Rispondi solo con l'intero.",
+  "a": 59,
+  "note": ""
+ },
+ {
+  "q": "Qual e la somma di tutti i numeri di due cifre il cui prodotto delle cifre e 12? Rispondi solo con l'intero.",
+  "a": 165,
+  "note": ""
+ },
+ {
+  "q": "Quanti rettangoli (di qualsiasi dimensione) si possono formare con le linee di una griglia 5x5 di quadratini? Rispondi solo con l'intero.",
+  "a": 225,
+  "note": ""
+ },
+ {
+  "q": "Partendo da n=1 si applica ripetutamente n -> n + (somma delle cifre di n). Dopo quanti passi n supera 1000 per la prima volta? Rispondi solo con il numero di passi.",
+  "a": 80,
+  "note": ""
+ },
+ {
+  "q": "Quante permutazioni di {1,2,3,4,5,6} non hanno punti fissi? Rispondi solo con l'intero.",
+  "a": 265,
+  "note": ""
+ },
+ {
+  "q": "Quanti zeri finali ha 1000! ? Rispondi solo con l'intero.",
+  "a": 249,
+  "note": ""
+ },
+ {
+  "q": "Quante terne ordinate (x,y,z) di interi positivi soddisfano x+y+z=10? Rispondi solo con l'intero.",
+  "a": 36,
+  "note": ""
+ }
+]

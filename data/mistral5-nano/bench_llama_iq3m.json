@@ -1,0 +1,72 @@
+{
+ "base": "http://127.0.0.1:8088",
+ "model": "mistral5-nano",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 37.98,
+   "prompt_tokens": 49,
+   "completion_tokens": 900,
+   "reasoning_tokens": null,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "",
+   "reasoning": "I need respond in Italian, ~500 words, prose no bullet lists, about how expert cache works in an LLM with experts on SSD. Should interpret technical concept. Should be careful: \"cache degli esperti in",
+   "timings": {
+    "prompt_n": 49,
+    "prompt_ms": 408.803,
+    "prompt_per_second": 119.86213408414321,
+    "predicted_n": 900,
+    "predicted_ms": 37475.922,
+    "predicted_per_second": 23.98873602095767
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 29.04,
+   "prompt_tokens": 15288,
+   "completion_tokens": 80,
+   "reasoning_tokens": null,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "",
+   "reasoning": "I need respond only number. Should count numbered lines. User Italian: \"Quante righe numerate compongono il documento? Rispondi solo con il numero.\" Should determine count. I have lines 0001 through 1",
+   "timings": {
+    "prompt_n": 15288,
+    "prompt_ms": 25217.018,
+    "prompt_per_second": 606.2572505599195,
+    "predicted_n": 80,
+    "predicted_ms": 3780.832,
+    "predicted_per_second": 20.89487181657371
+   }
+  },
+  {
+   "name": "vision",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 11.67,
+   "prompt_tokens": 356,
+   "completion_tokens": 190,
+   "reasoning_tokens": null,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "In alto a sinistra è scritto in nero **«LOKI 1214»**. A destra c’è un **cerchio rosso**, mentre in basso a sinistra c’è un **rettangolo orizzontale blu**.",
+   "reasoning": "I need respond in Italian describing image briefly: text written, shape and color on right, what's bottom left. Should inspect image. White background, top left black bold text \"LOKI 1214\" (perhaps LO",
+   "timings": {
+    "prompt_n": 356,
+    "prompt_ms": 3436.105,
+    "prompt_per_second": 103.60568143290149,
+    "predicted_n": 190,
+    "predicted_ms": 8178.081,
+    "predicted_per_second": 23.110556131689084
+   }
+  }
+ ]
+}
