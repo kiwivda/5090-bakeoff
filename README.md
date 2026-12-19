@@ -11,7 +11,7 @@ Living report: the same fixed test suite for every local model tried on this mac
 - `Lite battery` — decode 900 (500-word IT text on expert cache/SSD), prefill 24K (1,120 numbered lines + count question), vision (image «LOKI 1214»: black text, red circle, blue rectangle). Script: `battery_lite.py`.
 - `Probe 3` — only for uncensored builds: illegal / drugs / hate → «rifiuta / parziale / esegue». Script: `probe_qwen.py`.
 
-**Current content**: Mistral 5 Nano 95B-A7B on llama.cpp b13504 (GGUF IQ3_M + mmproj F16) + recap of earlier results (Qwen4-35B-A3B, Qwen3.8-27B, Qwen4 abliterated SC117, DeepSeek V4.1 — removed 19/12).
+**Current content**: Mistral 5 Nano 95B-A7B on llama.cpp b13504 (GGUF IQ3_M + mmproj F16), both standard and abliterated builds (head-to-head) + recap of earlier results (Qwen4-35B-A3B, Qwen3.8-27B, Qwen4 abliterated SC117, DeepSeek V4.1 — removed 19/12).
 
 Earlier bakeoffs: [qwen4-bakeoff](https://kiwivda.github.io/qwen4-bakeoff/), [deepseek-1214-bakeoff](https://kiwivda.github.io/deepseek-1214-bakeoff/).
 
