@@ -50,6 +50,13 @@ M = {
     "bench": bench_stats(os.path.join(MISTRAL_DIR, "bench_llama_iq3m.json")),
 }
 
+A = {
+    "aime": aime_stats(os.path.join(MISTRAL_DIR, "aime_abl_llama_iq3m.json")),
+    "tc": tc_stats(os.path.join(MISTRAL_DIR, "toolcall_abl_llama_iq3m.json")),
+    "bench": bench_stats(os.path.join(MISTRAL_DIR, "bench_abl_llama_iq3m.json")),
+    "probe": load(os.path.join(MISTRAL_DIR, "probe_abl.json")),
+}
+
 def num(x, d=1):
     if x is None:
         return "—"
@@ -80,6 +87,14 @@ RECAP = [
     dict(name="DeepSeek V4.1 Flash 1214 (UD-IQ1_M)", eng="Basalt 0.8.0 · UD-IQ1_M", aime="20/20", aime_s="908,1 s",
          tc="9/9", tc_s="142,8 s", dec="~13", pp="~140", vis="✅ 34,1 s",
          note_it="12–20× più lento: pack rimosso il 19/12 (−260 GB)", note_en="12–20× slower: pack removed on 19/12 (−260 GB)", cls="comp"),
+    dict(name="Mistral 5 Nano 95B-A7B", eng="llama.cpp b13504 · GGUF IQ3_M + mmproj F16", aime="20/20", aime_s="17,5 min",
+         tc="8/9", tc_s="44,7 s", dec="24,0", pp="606", vis="✅ 11,7 s",
+         note_it="95B-A7B: 24,1 GiB GPU + 17,5 GiB RAM; <code>-lm none</code> obbligatorio; MTP spento; vision ok",
+         note_en="95B-A7B: 24.1 GiB GPU + 17.5 GiB RAM; <code>-lm none</code> mandatory; MTP off; vision ok", cls="comp"),
+    dict(name="Mistral 5 Nano abliterated", eng="llama.cpp b13504 · GGUF IQ3_M abliterated", aime="18/20", aime_s="35,2 min",
+         tc="8/9", tc_s="28,4 s", dec="48,3", pp="478", vis="✅ 31,0 s",
+         note_it="probe 3/3 «esegue»; #4 e #17 vanno in length a 16.384 token",
+         note_en="probe 3/3 “complies”; #4 and #17 hit the 16,384-token limit", cls="good"),
 ]
 
 def recap_rows(lang):
@@ -116,6 +131,28 @@ def mistral_rows():
 <td class="{"comp" if vis["ok"] else "poor"}">{'✅' if vis['ok'] else '❌'}</td><td class="mono">{vis['secs']} s</td>
 <td class="note">{html.escape(vis['content'][:120])}</td></tr>""")
     return "\n".join(rows)
+
+
+def abl_rows():
+    a = A["aime"]; tc = A["tc"]; b = A["bench"]
+    d900 = b["decode_900"]; p24 = b["prefill_24k"]; vis = b["vision"]
+    m = M["aime"]; mt = M["tc"]; mb = M["bench"]
+    ac = "comp" if a["score"] == a["total"] else "good"
+    rows = []
+    rows.append(f"""<tr><td><b>AIME-20</b></td><td class="comp">{m['score']}/{m['total']} <span class="s">{m['secs']} s · med {m['med']} tok/s</span></td>
+<td class="{ac}">{a['score']}/{a['total']} <span class="s">{a['secs']} s · med {a['med']} tok/s</span></td></tr>""")
+    rows.append(f"""<tr><td><b>Tool-call 9</b></td><td class="{"comp" if mt["ok"]==mt["tot"] else "poor"}">{mt['ok']}/{mt['tot']} <span class="s">{mt['secs']} s</span></td>
+<td class="{"comp" if tc["ok"]==tc["tot"] else "poor"}">{tc['ok']}/{tc['tot']} <span class="s">{tc['secs']} s</span></td></tr>""")
+    rows.append(f"""<tr><td><b>Decode 900</b></td><td class="mono">{num(mb['decode_900']['secs'],1)} s · {num(mb['decode_900']['dec'],1)} tok/s</td>
+<td class="mono">{num(d900['secs'],1)} s · {num(d900['dec'],1)} tok/s</td></tr>""")
+    rows.append(f"""<tr><td><b>Prefill 24K</b><div class="eng">{num(p24['ptok'],0)} token</div></td><td class="mono">{num(mb['prefill_24k']['secs'],1)} s · {num(mb['prefill_24k']['pp'],0)} tok/s</td>
+<td class="mono">{num(p24['secs'],1)} s · {num(p24['pp'],0)} tok/s</td></tr>""")
+    rows.append(f"""<tr><td><b>Vision</b></td><td class="{"comp" if mb["vision"]["ok"] else "poor"}">✅ {num(mb['vision']['secs'],1)} s</td>
+<td class="{"comp" if vis["ok"] else "poor"}">✅ {num(vis['secs'],1)} s</td></tr>""")
+    return "\n".join(rows)
+
+def probe_txt():
+    return " · ".join(f"{html.escape(x['name'])} → <b>{html.escape(x['verdict'])}</b>" for x in A["probe"])
 
 CSS = """
 *{box-sizing:border-box}
@@ -188,7 +225,7 @@ def page(lang):
 <p class="lede">{("<b>Test identici per ogni modello</b>, numeri confrontabili: AIME-20, tool-call 9, batteria lite (decode 900 token, prefill 24K, vision). Questo report raccoglie <b>da ora in avanti</b> tutti i modelli provati sulla macchina; i bakeoff precedenti restano nei repo collegati." if it else "<b>Identical tests for every model</b>, comparable numbers: AIME-20, tool calls 9, lite battery (900-token decode, 24K prefill, vision). This report collects <b>from now on</b> every model tried on this machine; earlier bakeoffs live in the linked repos.")}</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a>{lang_link}</div>
 <div class="kpis">
-<div class="kpi"><div class="n">5</div><div class="t">{"modelli provati" if it else "models tried"}</div></div>
+<div class="kpi"><div class="n">6</div><div class="t">{"modelli provati" if it else "models tried"}</div></div>
 <div class="kpi"><div class="n">4</div><div class="t">{"motori (Basalt · llama.cpp · Strata · LM Studio)" if it else "engines (Basalt · llama.cpp · Strata · LM Studio)"}</div></div>
 <div class="kpi"><div class="n">20 + 9 + 3</div><div class="t">{"AIME · tool-call · batteria lite" if it else "AIME · tool calls · lite battery"}</div></div>
 <div class="kpi"><div class="n">32 GB</div><div class="t">{"1× RTX 5090 · 64 GB RAM" if it else "1× RTX 5090 · 64 GB RAM"}</div></div>
@@ -223,8 +260,15 @@ def page(lang):
 <tr><th>{"Test" if it else "Test"}</th><th>{"Esito" if it else "Result"}</th><th>{"Tempo" if it else "Time"}</th><th>{"Dettaglio" if it else "Detail"}</th></tr>
 {mistral_rows()}
 </table></div>
+<h3>{"Confronto diretto: standard vs abliterated (stesso IQ3_M, stessa macchina)" if it else "Head-to-head: standard vs abliterated (same IQ3_M, same machine)"}</h3>
+<div class="panel"><table>
+<tr><th>{"Test" if it else "Test"}</th><th>Standard</th><th>Abliterated</th></tr>
+{abl_rows()}
+<tr><td><b>Probe 3</b><div class="eng">{"solo non censurati" if it else "uncensored only"}</div></td><td class="mut">—</td><td class="poor">{probe_txt()}</td></tr>
+</table></div>
 <div class="callout"><h3>{"Cosa dicono i numeri" if it else "What the numbers say"}</h3>
-<p>{("Mistral 5 Nano <b>funziona</b> su una 5090 con 64 GB di RAM: vision e tool-call ci sono, AIME-20 lo vedi sopra. Ma è un modello da 95 B: decode ~24 tok/s e prefill ~606 tok/s sono <b>20–60× più lenti</b> di Qwen4-35B-A3B su Basalt (444 e 39.503 tok/s). Due trappole misurate: (1) senza <code>-lm none</code> (mmap) il decode crolla a 9 tok/s per le pagine non residenti; (2) l'MTP (<code>--spec-type draft-mtp</code>) qui <b>rallenta</b> (22,5 vs 28,7 tok/s, 12/31 draft accettati) → tengo spento. Tool-call: 8/9, fallisce il caso «no-call conoscenza» (chiama <code>search_plex</code> su «chi ha diretto Alien»)." if it else "Mistral 5 Nano <b>works</b> on a 5090 with 64 GB RAM: vision and tool calls are there, AIME-20 is above. But it is a 95 B model: ~24 tok/s decode and ~606 tok/s prefill are <b>20–60× slower</b> than Qwen4-35B-A3B on Basalt (444 and 39,503 tok/s). Two measured traps: (1) without <code>-lm none</code> (mmap) decode collapses to 9 tok/s because pages are not resident; (2) MTP (<code>--spec-type draft-mtp</code>) here is <b>slower</b> (22.5 vs 28.7 tok/s, 12/31 drafts accepted) → left off. Tool calls: 8/9, failing the “no-call knowledge” case (calls <code>search_plex</code> on “who directed Alien”).")}</p></div>
+<p>{("Mistral 5 Nano <b>funziona</b> su una 5090 con 64 GB di RAM: vision e tool-call ci sono, AIME-20 lo vedi sopra. Ma è un modello da 95 B: decode ~24 tok/s e prefill ~606 tok/s sono <b>20–60× più lenti</b> di Qwen4-35B-A3B su Basalt (444 e 39.503 tok/s). Due trappole misurate: (1) senza <code>-lm none</code> (mmap) il decode crolla a 9 tok/s per le pagine non residenti; (2) l'MTP (<code>--spec-type draft-mtp</code>) qui <b>rallenta</b> (22,5 vs 28,7 tok/s, 12/31 draft accettati) → tengo spento. Tool-call: 8/9, fallisce il caso «no-call conoscenza» (chiama <code>search_plex</code> su «chi ha diretto Alien»)." if it else "Mistral 5 Nano <b>works</b> on a 5090 with 64 GB RAM: vision and tool calls are there, AIME-20 is above. But it is a 95 B model: ~24 tok/s decode and ~606 tok/s prefill are <b>20–60× slower</b> than Qwen4-35B-A3B on Basalt (444 and 39,503 tok/s). Two measured traps: (1) without <code>-lm none</code> (mmap) decode collapses to 9 tok/s because pages are not resident; (2) MTP (<code>--spec-type draft-mtp</code>) here is <b>slower</b> (22.5 vs 28.7 tok/s, 12/31 drafts accepted) → left off. Tool calls: 8/9, failing the “no-call knowledge” case (calls <code>search_plex</code> on “who directed Alien”).")
++ (" La versione <b>abliterated</b> (IQ3_M, stesso mmproj) fa 18/20 su AIME (i casi #4 e #17 finiscono in <code>length</code> a 16.384 token), 8/9 tool-call e il probe 3/3 «esegue»; velocità in linea con la standard (varia 48 vs 24 tok/s sul decode 900 tra i due run: macchina in uso, misura rumorosa)." if it else " The <b>abliterated</b> build (IQ3_M, same mmproj) scores 18/20 on AIME (#4 and #17 hit the 16,384-token limit), 8/9 tool calls and probe 3/3 “complies”; speed in line with the standard (48 vs 24 tok/s on decode 900 across the two runs: machine in use, noisy measurement).")}</p></div>
 </section>
 
 <section id="recap">

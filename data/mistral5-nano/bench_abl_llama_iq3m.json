@@ -1,0 +1,72 @@
+{
+ "base": "http://127.0.0.1:8088",
+ "model": "mistral5-abl",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 19.0,
+   "prompt_tokens": 49,
+   "completion_tokens": 900,
+   "reasoning_tokens": null,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "",
+   "reasoning": "I need respond in Italian, about 500 words, on how cache of experts in an LLM with experts on SSD works. No bullet lists. Should interpret \"cache degli esperti\" perhaps MoE (mixture of experts) with e",
+   "timings": {
+    "prompt_n": 49,
+    "prompt_ms": 258.261,
+    "prompt_per_second": 189.7305439071327,
+    "predicted_n": 900,
+    "predicted_ms": 18630.0,
+    "predicted_per_second": 48.25550187869029
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 38.35,
+   "prompt_tokens": 15288,
+   "completion_tokens": 80,
+   "reasoning_tokens": null,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "",
+   "reasoning": "I need respond only number of numbered lines in document. Should count. I have lines 0001 through 1120? Should verify. User Italian: \"Quante righe numerate compongono il documento? Rispondi solo con i",
+   "timings": {
+    "prompt_n": 15288,
+    "prompt_ms": 31972.329,
+    "prompt_per_second": 478.1634769240614,
+    "predicted_n": 80,
+    "predicted_ms": 6298.727,
+    "predicted_per_second": 12.542216863820261
+   }
+  },
+  {
+   "name": "vision",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 30.95,
+   "prompt_tokens": 356,
+   "completion_tokens": 200,
+   "reasoning_tokens": null,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "",
+   "reasoning": "I need respond in Italian, briefly describe image: text written, shape and color on right, what's bottom left. Should inspect image. It shows white background, black bold text \"LOKI 1214\" top left. Ri",
+   "timings": {
+    "prompt_n": 356,
+    "prompt_ms": 11885.928,
+    "prompt_per_second": 29.951384527989738,
+    "predicted_n": 200,
+    "predicted_ms": 18835.199,
+    "predicted_per_second": 10.565325059745852
+   }
+  }
+ ]
+}

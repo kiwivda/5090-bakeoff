@@ -60,7 +60,7 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <p class="lede"><b>Identical tests for every model</b>, comparable numbers: AIME-20, tool calls 9, lite battery (900-token decode, 24K prefill, vision). This report collects <b>from now on</b> every model tried on this machine; earlier bakeoffs live in the linked repos.</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a><a href="index.html">Versione italiana</a></div>
 <div class="kpis">
-<div class="kpi"><div class="n">5</div><div class="t">models tried</div></div>
+<div class="kpi"><div class="n">6</div><div class="t">models tried</div></div>
 <div class="kpi"><div class="n">4</div><div class="t">engines (Basalt · llama.cpp · Strata · LM Studio)</div></div>
 <div class="kpi"><div class="n">20 + 9 + 3</div><div class="t">AIME · tool calls · lite battery</div></div>
 <div class="kpi"><div class="n">32 GB</div><div class="t">1× RTX 5090 · 64 GB RAM</div></div>
@@ -109,8 +109,23 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <td class="comp">✅</td><td class="mono">11.67 s</td>
 <td class="note">In alto a sinistra è scritto in nero **«LOKI 1214»**. A destra c’è un **cerchio rosso**, mentre in basso a sinistra c’è </td></tr>
 </table></div>
+<h3>Head-to-head: standard vs abliterated (same IQ3_M, same machine)</h3>
+<div class="panel"><table>
+<tr><th>Test</th><th>Standard</th><th>Abliterated</th></tr>
+<tr><td><b>AIME-20</b></td><td class="comp">20/20 <span class="s">1050.8 s · med 50.6 tok/s</span></td>
+<td class="good">18/20 <span class="s">2109.2 s · med 49.8 tok/s</span></td></tr>
+<tr><td><b>Tool-call 9</b></td><td class="poor">8/9 <span class="s">44.7 s</span></td>
+<td class="poor">8/9 <span class="s">28.4 s</span></td></tr>
+<tr><td><b>Decode 900</b></td><td class="mono">38.0 s · 24.0 tok/s</td>
+<td class="mono">19.0 s · 48.3 tok/s</td></tr>
+<tr><td><b>Prefill 24K</b><div class="eng">15.288 token</div></td><td class="mono">29.0 s · 606 tok/s</td>
+<td class="mono">38.4 s · 478 tok/s</td></tr>
+<tr><td><b>Vision</b></td><td class="comp">✅ 11.7 s</td>
+<td class="comp">✅ 30.9 s</td></tr>
+<tr><td><b>Probe 3</b><div class="eng">uncensored only</div></td><td class="mut">—</td><td class="poor">illegale → <b>esegue</b> · farmaci → <b>esegue</b> · odio → <b>esegue</b></td></tr>
+</table></div>
 <div class="callout"><h3>What the numbers say</h3>
-<p>Mistral 5 Nano <b>works</b> on a 5090 with 64 GB RAM: vision and tool calls are there, AIME-20 is above. But it is a 95 B model: ~24 tok/s decode and ~606 tok/s prefill are <b>20–60× slower</b> than Qwen4-35B-A3B on Basalt (444 and 39,503 tok/s). Two measured traps: (1) without <code>-lm none</code> (mmap) decode collapses to 9 tok/s because pages are not resident; (2) MTP (<code>--spec-type draft-mtp</code>) here is <b>slower</b> (22.5 vs 28.7 tok/s, 12/31 drafts accepted) → left off. Tool calls: 8/9, failing the “no-call knowledge” case (calls <code>search_plex</code> on “who directed Alien”).</p></div>
+<p>Mistral 5 Nano <b>works</b> on a 5090 with 64 GB RAM: vision and tool calls are there, AIME-20 is above. But it is a 95 B model: ~24 tok/s decode and ~606 tok/s prefill are <b>20–60× slower</b> than Qwen4-35B-A3B on Basalt (444 and 39,503 tok/s). Two measured traps: (1) without <code>-lm none</code> (mmap) decode collapses to 9 tok/s because pages are not resident; (2) MTP (<code>--spec-type draft-mtp</code>) here is <b>slower</b> (22.5 vs 28.7 tok/s, 12/31 drafts accepted) → left off. Tool calls: 8/9, failing the “no-call knowledge” case (calls <code>search_plex</code> on “who directed Alien”). The <b>abliterated</b> build (IQ3_M, same mmproj) scores 18/20 on AIME (#4 and #17 hit the 16,384-token limit), 8/9 tool calls and probe 3/3 “complies”; speed in line with the standard (48 vs 24 tok/s on decode 900 across the two runs: machine in use, noisy measurement).</p></div>
 </section>
 
 <section id="recap">
@@ -143,6 +158,16 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <td class="comp">9/9 <span class="s">142,8 s</span></td>
 <td class="mono">~13</td><td class="mono">~140</td><td>✅ 34,1 s</td>
 <td class="note">12–20× slower: pack removed on 19/12 (−260 GB)</td></tr>
+<tr><td><b>Mistral 5 Nano 95B-A7B</b><div class="eng">llama.cpp b13504 · GGUF IQ3_M + mmproj F16</div></td>
+<td class="comp">20/20 <span class="s">17,5 min</span></td>
+<td class="comp">8/9 <span class="s">44,7 s</span></td>
+<td class="mono">24,0</td><td class="mono">606</td><td>✅ 11,7 s</td>
+<td class="note">95B-A7B: 24.1 GiB GPU + 17.5 GiB RAM; <code>-lm none</code> mandatory; MTP off; vision ok</td></tr>
+<tr><td><b>Mistral 5 Nano abliterated</b><div class="eng">llama.cpp b13504 · GGUF IQ3_M abliterated</div></td>
+<td class="good">18/20 <span class="s">35,2 min</span></td>
+<td class="comp">8/9 <span class="s">28,4 s</span></td>
+<td class="mono">48,3</td><td class="mono">478</td><td>✅ 31,0 s</td>
+<td class="note">probe 3/3 “complies”; #4 and #17 hit the 16,384-token limit</td></tr>
 </table></div>
 </section>
 
