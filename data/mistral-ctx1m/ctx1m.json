@@ -1,0 +1,87 @@
+{
+ "mistral5-basalt": {
+  "model": "mistral5-basalt",
+  "loaded": true,
+  "load_s": 56.7,
+  "baseline": {
+   "gpu_used_mib": 1120.0,
+   "ram_avail": 49451638784
+  },
+  "gpu_after_mib": 19965.0,
+  "ram_after_avail": 7505965056,
+  "active_ctx": 1048576,
+  "engine": "Basalt 0.10.0",
+  "tiny_http": 200,
+  "tiny_elapsed_s": 5.84,
+  "tiny_content": "OK",
+  "tiny_finish": "stop",
+  "tiny_usage": {
+   "prompt_tokens": 21,
+   "completion_tokens": 19,
+   "total_tokens": 40,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 16
+   }
+  }
+ },
+ "mistral5-unc": {
+  "model": "mistral5-unc",
+  "loaded": true,
+  "load_s": 32.5,
+  "baseline": {
+   "gpu_used_mib": 1127.0,
+   "ram_avail": 50256912384
+  },
+  "gpu_after_mib": 19928.0,
+  "ram_after_avail": 6438469632,
+  "active_ctx": 1048576,
+  "engine": "Basalt 0.10.0",
+  "tiny_http": 200,
+  "tiny_elapsed_s": 4.6,
+  "tiny_content": "OK",
+  "tiny_finish": "stop",
+  "tiny_usage": {
+   "prompt_tokens": 21,
+   "completion_tokens": 19,
+   "total_tokens": 40,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 16
+   }
+  }
+ },
+ "strata-mistral": {
+  "model": "strata-mistral",
+  "loaded": true,
+  "load_s": 42.1,
+  "baseline": {
+   "gpu_used_mib": 1120.0,
+   "ram_avail": 49833119744
+  },
+  "gpu_after_mib": 31516.0,
+  "ram_after_avail": 10422202368,
+  "active_ctx": 1048576,
+  "engine": "Strata 0.2.35",
+  "tiny_http": 200,
+  "tiny_elapsed_s": 0.45,
+  "tiny_content": "",
+  "tiny_finish": "length",
+  "tiny_usage": {
+   "prompt_tokens": 21,
+   "completion_tokens": 32,
+   "total_tokens": 53,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 31
+   },
+   "service_tier": "standard"
+  }
+ }
+}

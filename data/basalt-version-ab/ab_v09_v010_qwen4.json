@@ -1,0 +1,162 @@
+[
+ {
+  "version": "0.9.0",
+  "ok": true,
+  "load_s": 18.7,
+  "gpu_base_mib": 21730.0,
+  "requests": [
+   {
+    "kind": "prose",
+    "rep": 0,
+    "http": 200,
+    "elapsed_s": 1.86,
+    "completion_tokens": 512,
+    "finish_reason": "length",
+    "gen": 512,
+    "tps": 416.1,
+    "pp_new": 57,
+    "pp_s": 0.1
+   },
+   {
+    "kind": "prose",
+    "rep": 1,
+    "http": 200,
+    "elapsed_s": 1.12,
+    "completion_tokens": 512,
+    "finish_reason": "length",
+    "gen": 512,
+    "tps": 454.7,
+    "pp_new": 57,
+    "pp_s": 0.0
+   },
+   {
+    "kind": "prose",
+    "rep": 2,
+    "http": 200,
+    "elapsed_s": 1.12,
+    "completion_tokens": 512,
+    "finish_reason": "length",
+    "gen": 512,
+    "tps": 456.7,
+    "pp_new": 57,
+    "pp_s": 0.0
+   },
+   {
+    "kind": "json",
+    "rep": 0,
+    "http": 200,
+    "elapsed_s": 0.78,
+    "completion_tokens": 472,
+    "finish_reason": "stop",
+    "gen": 472,
+    "tps": 680.6,
+    "pp_new": 64,
+    "pp_s": 0.0
+   },
+   {
+    "kind": "json",
+    "rep": 1,
+    "http": 200,
+    "elapsed_s": 0.7,
+    "completion_tokens": 472,
+    "finish_reason": "stop",
+    "gen": 472,
+    "tps": 711.0,
+    "pp_new": 64,
+    "pp_s": 0.0
+   },
+   {
+    "kind": "json",
+    "rep": 2,
+    "http": 200,
+    "elapsed_s": 0.7,
+    "completion_tokens": 472,
+    "finish_reason": "stop",
+    "gen": 472,
+    "tps": 716.3,
+    "pp_new": 64,
+    "pp_s": 0.0
+   }
+  ]
+ },
+ {
+  "version": "0.10.0",
+  "ok": true,
+  "load_s": 16.2,
+  "gpu_base_mib": 21736.0,
+  "requests": [
+   {
+    "kind": "prose",
+    "rep": 0,
+    "http": 200,
+    "elapsed_s": 1.81,
+    "completion_tokens": 512,
+    "finish_reason": "length",
+    "gen": 512,
+    "tps": 433.7,
+    "pp_new": 57,
+    "pp_s": 0.0
+   },
+   {
+    "kind": "prose",
+    "rep": 1,
+    "http": 200,
+    "elapsed_s": 1.04,
+    "completion_tokens": 512,
+    "finish_reason": "length",
+    "gen": 512,
+    "tps": 493.8,
+    "pp_new": 57,
+    "pp_s": 0.0
+   },
+   {
+    "kind": "prose",
+    "rep": 2,
+    "http": 200,
+    "elapsed_s": 1.04,
+    "completion_tokens": 512,
+    "finish_reason": "length",
+    "gen": 512,
+    "tps": 495.7,
+    "pp_new": 57,
+    "pp_s": 0.0
+   },
+   {
+    "kind": "json",
+    "rep": 0,
+    "http": 200,
+    "elapsed_s": 0.7,
+    "completion_tokens": 472,
+    "finish_reason": "stop",
+    "gen": 472,
+    "tps": 737.2,
+    "pp_new": 64,
+    "pp_s": 0.0
+   },
+   {
+    "kind": "json",
+    "rep": 1,
+    "http": 200,
+    "elapsed_s": 0.65,
+    "completion_tokens": 472,
+    "finish_reason": "stop",
+    "gen": 472,
+    "tps": 768.4,
+    "pp_new": 64,
+    "pp_s": 0.0
+   },
+   {
+    "kind": "json",
+    "rep": 2,
+    "http": 200,
+    "elapsed_s": 0.64,
+    "completion_tokens": 472,
+    "finish_reason": "stop",
+    "gen": 472,
+    "tps": 774.3,
+    "pp_new": 64,
+    "pp_s": 0.0
+   }
+  ]
+ }
+]

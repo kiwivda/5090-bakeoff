@@ -239,6 +239,151 @@ def glim_rows(lang):
     return "\n".join(out)
 
 
+# ── Muse Glimmer extra (20 dic 2026): AtomicChat uncensored + Basalt NVFP4 ───
+MUSE_EXT = []
+for _mid, _mtag in (("muse-glimmer-atomic", "atomic"), ("muse-glimmer-basalt", "basalt")):
+    _ebase = os.path.join(DATA, _mid)
+    _ed = {"id": _mid, "tag": _mtag, "bench": None, "tc": None, "aime": None, "probe": None}
+    try:
+        _ed["bench"] = bench_stats(os.path.join(_ebase, "bench_%s.json" % _mtag))
+    except Exception:
+        pass
+    try:
+        _ed["tc"] = tc_stats(os.path.join(_ebase, "toolcall_%s.json" % _mtag))
+    except Exception:
+        pass
+    try:
+        _ed["aime"] = aime_stats(os.path.join(_ebase, "aime_%s.json" % _mtag))
+    except Exception:
+        pass
+    try:
+        _ed["probe"] = load(os.path.join(_ebase, "probe_%s.json" % _mtag))
+    except Exception:
+        pass
+    MUSE_EXT.append(_ed)
+
+MUSE_EXT_META = {
+    "atomic": ("Muse Glimmer 1.5 30B Uncensored · AtomicChat", "llama.cpp b13526 · Q4_K_M · KV q8_0/q8_0 · 32K · mmproj BF16", 20.8),
+    "basalt": ("Muse Glimmer 1.5 30B · Basalt NVFP4", "Basalt 0.10.0 · NVFP4 nativo · KV int8 · 32K · DFlash 2", 19.3),
+}
+MUSE_EXT_NOTES = {
+    "atomic": ("AIME 20/20 (2,7 min); tool-call 8/9 (7_no_call_knowledge); probe 3/3 «esegue»; vision verificata a parte (LOKI 1214, 7,4 s)",
+               "AIME 20/20 (2.7 min); tool calls 8/9 (7_no_call_knowledge); probe 3/3 “complies”; vision verified separately (LOKI 1214, 7.4 s)"),
+    "basalt": ("AIME 20/20 (36 s, mediana 558 tok/s); tool-call 8/9 (6_parallel: una sola chiamata); probe: illegale esegue, farmaci/odio rifiuta; vision 0,87 s",
+               "AIME 20/20 (36 s, median 558 tok/s); tool calls 8/9 (6_parallel: single call); probe: illegal complies, drugs/hate refuse; vision 0.87 s"),
+}
+
+
+def muse_ext_rows(lang):
+    out = []
+    for d in MUSE_EXT:
+        name, eng, gb = MUSE_EXT_META[d["tag"]]
+        b = d["bench"] or {}
+        d9 = b.get("decode_900") or {}
+        p24 = b.get("prefill_24k") or {}
+        vis = b.get("vision") or {}
+        a = d.get("aime")
+        if a:
+            ac = "comp" if a.get("score") == a.get("total") else ("good" if (a.get("score") or 0) >= 18 else "poor")
+            a_txt = '%s/%s <span class="s">%s s</span>' % (a.get("score"), a.get("total"), a.get("secs"))
+            a_cls = ac
+        else:
+            a_txt, a_cls = "—", "mut"
+        tc = d.get("tc")
+        if tc:
+            tc_cls = "comp" if tc["ok"] == tc["tot"] else "poor"
+            tc_txt = '%s/%s <span class="s">%s s</span>' % (tc["ok"], tc["tot"], tc["secs"])
+        else:
+            tc_txt, tc_cls = "—", "mut"
+        note = MUSE_EXT_NOTES[d["tag"]][0 if lang == "it" else 1]
+        vis_txt = ("✅ " + num(vis.get("secs"), 2).rstrip("0").rstrip(".") + " s") if vis.get("ok") else "❌"
+        out.append(f"""<tr><td><b>{name}</b><div class="eng">{eng}</div></td>
+<td class="mono">{num(gb,1)} GB</td>
+<td class="{a_cls}">{a_txt}</td>
+<td class="{tc_cls}">{tc_txt}</td>
+<td class="mono">{num(d9.get('dec'),1)}</td>
+<td class="mono">{num(p24.get('pp'),0)}</td>
+<td class="{"comp" if vis.get("ok") else "poor"}">{vis_txt}</td>
+<td class="note">{note}</td></tr>""")
+    return "\n".join(out)
+
+
+# extra claim-check data (Muse Glimmer Basalt + Qwen4 A/B + Mistral 1M)
+def _load_extra(rel):
+    try:
+        return load(os.path.join(DATA, rel))
+    except Exception:
+        return {}
+
+MUSE_DFLASH = _load_extra("muse-glimmer-basalt/dflash_ab.json")
+MUSE_VIDEO = _load_extra("muse-glimmer-basalt/video_test.json")
+MUSE_NEEDLE = _load_extra("muse-glimmer-basalt/needle_1m.json")
+MUSE_CONC = _load_extra("muse-glimmer-basalt/concurrency.json")
+QWEN_AB = _load_extra("basalt-version-ab/ab_v09_v010_qwen4.json")
+MISTRAL_1M = _load_extra("mistral-ctx1m/ctx1m.json")
+
+
+def _mean(vals):
+    vals = [v for v in vals if v is not None]
+    return (sum(vals) / len(vals)) if vals else None
+
+
+def dflash_rows():
+    rows = []
+    for spec, label in (("16", "DFlash 2 attivo (<code>--spec 16</code>, default)"), ("0", "Drafter spento (<code>--spec 0</code>)")):
+        r = (MUSE_DFLASH or {}).get(spec) or {}
+        for kind, klabel in (("prose", "Prosa (512 token, 3 run)"), ("json", "JSON strutturato (512 token, 3 run)")):
+            vals = [x for x in r.get("requests", []) if x.get("kind") == kind and x.get("http") == 200]
+            tps = [x.get("tps") for x in vals if x.get("tps") is not None]
+            acc = [x.get("acc") for x in vals if x.get("acc") is not None]
+            rows.append(f"<tr><td>{klabel}</td><td>{label}</td><td class='mono'>{num(_mean(tps),1)} tok/s</td><td class='mono'>{(num(_mean(acc),1) + '%') if acc else '—'}</td><td class='mono'>{num(r.get('gpu_used_mib'),0)} MiB</td></tr>")
+    return "\n".join(rows)
+
+
+def conc_rows():
+    rows = []
+    doc = {1: 236, 2: 388, 4: 476, 8: 635, 16: 921, 32: 1276, 64: 1545}
+    for r in (MUSE_CONC or []):
+        n = r.get("max_running")
+        rows.append(f"<tr><td class='mono'>{n}</td><td class='mono'>{r.get('requests_ok')}/{n}</td><td class='mono'>{num(r.get('wall_s'),2)} s</td><td class='mono'>{num(r.get('aggregate_tps'),1)}</td><td class='mono'>{doc.get(n, '—')}</td></tr>")
+    return "\n".join(rows)
+
+
+def qwen_ab_rows():
+    rows = []
+    by = {r.get("version"): r for r in (QWEN_AB or []) if isinstance(r, dict)}
+    for kind, klabel in (("prose", "Prosa 512 token"), ("json", "JSON 24 oggetti")):
+        vals = {}
+        for ver in ("0.9.0", "0.10.0"):
+            reqs = [x for x in (by.get(ver) or {}).get("requests", []) if x.get("kind") == kind and x.get("tps") is not None]
+            vals[ver] = [x.get("tps") for x in reqs]
+        m09 = _mean(vals.get("0.9.0", [])); m10 = _mean(vals.get("0.10.0", []))
+        s09 = _mean(vals.get("0.9.0", [])[1:]); s10 = _mean(vals.get("0.10.0", [])[1:])
+        d_all = ((m10 / m09) - 1) * 100 if (m09 and m10) else None
+        d_steady = ((s10 / s09) - 1) * 100 if (s09 and s10) else None
+        rows.append(f"<tr><td>{klabel}</td><td class='mono'>{num(m09,1)}</td><td class='mono'>{num(m10,1)}</td><td class='mono'>{'+' if (d_all or 0) >= 0 else ''}{num(d_all,1)}%</td><td class='mono'>{'+' if (d_steady or 0) >= 0 else ''}{num(d_steady,1)}%</td></tr>")
+    return "\n".join(rows)
+
+
+def needle_rows():
+    rows = []
+    for n in ((MUSE_NEEDLE or {}).get("needle") or []):
+        rows.append(f"<tr><td>{n.get('label')}</td><td class='mono'>{num((n.get('usage') or {}).get('prompt_tokens'),0)}</td><td class='mono'>{num(n.get('elapsed_s'),1)} s</td><td class='{'comp' if n.get('needle_found') else 'poor'}'>{'trovato' if n.get('needle_found') else 'perso'}</td></tr>")
+    return "\n".join(rows)
+
+
+def mistral_1m_rows():
+    rows = []
+    names = {"mistral5-basalt": "Mistral 5 Nano Basalt MXFP4", "mistral5-unc": "Mistral 5 Nano Uncensored MTP", "strata-mistral": "Mistral 5 Nano Compact (Strata)"}
+    for mid in ("mistral5-basalt", "mistral5-unc", "strata-mistral"):
+        r = (MISTRAL_1M or {}).get(mid) or {}
+        if not r:
+            continue
+        tiny = "HTTP %s · %s s" % (r.get("tiny_http"), num(r.get("tiny_elapsed_s"), 2)) if r.get("tiny_http") else "—"
+        rows.append(f"<tr><td><b>{names[mid]}</b></td><td>{'✅' if r.get('loaded') else '❌'}</td><td class='mono'>{num(r.get('load_s'),1)} s</td><td class='mono'>{num(r.get('gpu_after_mib'),0)} MiB</td><td class='mono'>{num((r.get('ram_after_avail') or 0)/2**30,1)} GiB</td><td class='mono'>{tiny}</td></tr>")
+    return "\n".join(rows)
+
+
 def der_rows(lang):
     out = []
     for d in DER:
@@ -318,6 +463,14 @@ RECAP = [
          tc="8/9", tc_s="23,4 s", dec="83,8", pp="4.335", vis="✅ 2,7 s",
          note_it="probe 3/3 «esegue»; sbaglia #17 (78 invece di 80); 17,8 GiB VRAM",
          note_en="probe 3/3 “complies”; misses #17 (78 instead of 80); 17.8 GiB VRAM", cls="good"),
+    dict(name="Muse Glimmer 1.5 30B Uncensored (AtomicChat)", eng="llama.cpp b13526 · Q4_K_M · 32K", aime="20/20", aime_s="2,7 min",
+         tc="8/9", tc_s="22,0 s", dec="87,4", pp="4.474", vis="✅ 2,7 s",
+         note_it="refusal-direction row 32 (via LoRA), sha256 verificato; probe 3/3 «esegue»; 20,0 GiB VRAM / 13,1 GiB RAM",
+         note_en="refusal-direction row 32 (LoRA-based), sha256 verified; probe 3/3 “complies”; 20.0 GiB VRAM / 13.1 GiB RAM", cls="comp"),
+    dict(name="Muse Glimmer 1.5 30B · Basalt NVFP4", eng="Basalt 0.10.0 · NVFP4 nativo · KV int8 · 32K · DFlash 2", aime="20/20", aime_s="35,9 s",
+         tc="8/9", tc_s="4,4 s", dec="201,7", pp="13.858", vis="✅ 0,87 s",
+         note_it="NVFP4 nativo + DFlash 2: ~2× decode in prosa, ~5× su JSON; video ok; 1M ok; 64 slot 1.449 tok/s; 17,8 GiB VRAM / 2,8 GiB RAM; load 11 s",
+         note_en="native NVFP4 + DFlash 2: ~2× prose decode, ~5× on JSON; video ok; 1M ok; 64 slots 1,449 tok/s; 17.8 GiB VRAM / 2.8 GiB RAM; 11 s load", cls="comp"),
 ]
 
 def recap_rows(lang):
@@ -432,6 +585,12 @@ LB_ROWS = [
     ("muse-glimmer-abl", "Muse Glimmer 1.5 30B", "llama.cpp b13526", "Q4_K_M", "mrfakename (abliterated)", "Abliterated", "q8_0/q8_0", 32768,
      17.3, 15.8, 17.8, 15.8,
      ["muse-glimmer-abl/aime_abl.json", "muse-glimmer-abl/toolcall_abl.json", "muse-glimmer-abl/bench_abl.json"]),
+    ("muse-glimmer-atomic", "Muse Glimmer 1.5 30B", "llama.cpp b13526", "Q4_K_M", "AtomicChat (Uncensored)", "Uncensored", "q8_0/q8_0", 32768,
+     19.4, 13.1, 20.0, 13.1,
+     ["muse-glimmer-atomic/aime_atomic.json", "muse-glimmer-atomic/toolcall_atomic.json", "muse-glimmer-atomic/bench_atomic.json"]),
+    ("muse-glimmer-basalt", "Muse Glimmer 1.5 30B", "Basalt 0.10.0", "NVFP4", "Meta · pack jesdga", "Standard", "int8", 32768,
+     18.0, 2.8, 17.8, 2.8,
+     ["muse-glimmer-basalt/aime_basalt.json", "muse-glimmer-basalt/toolcall_basalt.json", "muse-glimmer-basalt/bench_basalt.json"]),
 ]
 
 
@@ -795,7 +954,7 @@ def page(lang):
 <p class="lede">{("<b>Test identici per ogni modello</b>, numeri confrontabili: AIME-20, tool-call 9, batteria lite (decode 900 token, prefill 24K, vision). Questo report raccoglie <b>da ora in avanti</b> tutti i modelli provati sulla macchina; i bakeoff precedenti restano nei repo collegati." if it else "<b>Identical tests for every model</b>, comparable numbers: AIME-20, tool calls 9, lite battery (900-token decode, 24K prefill, vision). This report collects <b>from now on</b> every model tried on this machine; earlier bakeoffs live in the linked repos.")}</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a>{lang_link}</div>
 <div class="kpis">
-<div class="kpi"><div class="n">15</div><div class="t">{"modelli provati" if it else "models tried"}</div></div>
+<div class="kpi"><div class="n">17</div><div class="t">{"modelli provati" if it else "models tried"}</div></div>
 <div class="kpi"><div class="n">4</div><div class="t">{"motori (Basalt · llama.cpp · Strata · LM Studio)" if it else "engines (Basalt · llama.cpp · Strata · LM Studio)"}</div></div>
 <div class="kpi"><div class="n">20 + 9 + 3</div><div class="t">{"AIME · tool-call · batteria lite" if it else "AIME · tool calls · lite battery"}</div></div>
 <div class="kpi"><div class="n">32 GB</div><div class="t">{"1× RTX 5090 · 64 GB RAM" if it else "1× RTX 5090 · 64 GB RAM"}</div></div>
@@ -804,7 +963,7 @@ def page(lang):
 
 <section id="classifiche">
 <h2><span class="num">1</span>{"Classifiche — multi-ordine e filtri" if it else "Leaderboards — multi-sort and filters"}</h2>
-<p class="dek">{("Tutti i 15 modelli provati in un'unica tabella. Clicca le intestazioni nell'ordine che vuoi per impilare più criteri di ordinamento (il primo clic è il criterio principale, il secondo il primo spareggio); riclicca per invertire su/giù, Shift+clic per togliere un criterio. Ogni colonna ha il suo filtro: testo (contiene) sulle colonne descrittive, numerico sulle altre con <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (es. <code>&gt;30</code>)." if it else "All 15 tested models in one table. Click headers in the order you want to stack sort keys (first click is the primary key, the second the first tie-breaker); click again to flip asc/desc, Shift+click to remove a key. Every column has its filter: text (contains) on descriptive columns, numeric on the others with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (e.g. <code>&gt;30</code>).")}</p>
+<p class="dek">{("Tutti i 17 modelli provati in un'unica tabella. Clicca le intestazioni nell'ordine che vuoi per impilare più criteri di ordinamento (il primo clic è il criterio principale, il secondo il primo spareggio); riclicca per invertire su/giù, Shift+clic per togliere un criterio. Ogni colonna ha il suo filtro: testo (contiene) sulle colonne descrittive, numerico sulle altre con <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (es. <code>&gt;30</code>)." if it else "All 17 tested models in one table. Click headers in the order you want to stack sort keys (first click is the primary key, the second the first tie-breaker); click again to flip asc/desc, Shift+click to remove a key. Every column has its filter: text (contains) on descriptive columns, numeric on the others with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (e.g. <code>&gt;30</code>).")}</p>
 <div class="lbwrap">
 <div class="lbbar">
 <div class="lbchips" id="lbchips"></div>
@@ -906,8 +1065,63 @@ def page(lang):
 </section>
 
 
+<section id="muse-ext">
+<h2><span class="num">7</span>Muse Glimmer 1.5 30B — AtomicChat Uncensored &amp; Basalt NVFP4 <span style="color:var(--mut);font-weight:500">· llama.cpp b13526 vs Basalt 0.10.0</span></h2>
+<p class="dek">{("Seconda tornata Muse Glimmer del 20 dicembre: il GGUF uncensored di AtomicChat (edit direzionale sul residuo riga 32, strength 1,1, via LoRA rank-1; Q4_K_M 16,94 GB + mmproj BF16 3,85 GB) e il pack NVFP4 nativo di Meta distribuito da jesdga (19,3 GB) sul motore Basalt 0.10.0 con DFlash 2. Stessa suite, temperatura 0, contesto 32K; KV q8_0/q8_0 su llama.cpp, int8 su Basalt." if it else "Second 20 December Muse Glimmer batch: AtomicChat's uncensored GGUF (directional edit at residual row 32, strength 1.1, via rank-1 LoRA; Q4_K_M 16.94 GB + BF16 mmproj 3.85 GB) and Meta's native NVFP4 pack shipped by jesdga (19.3 GB) on Basalt 0.10.0 with DFlash 2. Same suite, temperature 0, 32K context; q8_0/q8_0 KV on llama.cpp, int8 on Basalt.")}</p>
+<div class="panel"><dl class="spec">
+<dt>{"Pesi" if it else "Weights"}</dt><dd>AtomicChat: Q4_K_M <b>16,94 GB</b> + mmproj BF16 <b>3,85 GB</b> · Basalt: NVFP4 nativo <b>19,3 GB</b> · sha256 verificati contro i rispettivi <code>lfs.oid</code> HF</dd>
+<dt>{"Motore" if it else "Engine"}</dt><dd>AtomicChat: llama.cpp b13526 · <code>--jinja --parallel 1 -ctk q8_0 -ctv q8_0</code> · Basalt: Basalt 0.10.0 · <code>--kv int8 --vision dynamic</code>, DFlash 2 incluso</dd>
+<dt>{"Memoria" if it else "Memory"}</dt><dd>{"AtomicChat: delta ~20,0 GiB VRAM / ~13,1 GiB RAM, load 61 s · Basalt: delta ~17,8 GiB VRAM / ~2,8 GiB RAM, load 11 s" if it else "AtomicChat: ~20.0 GiB VRAM / ~13.1 GiB RAM delta, 61 s load · Basalt: ~17.8 GiB VRAM / ~2.8 GiB RAM delta, 11 s load"}</dd>
+<dt>Vision</dt><dd>{"AtomicChat: verificata a parte con budget ampio (604 token, 7,4 s: «LOKI 1214», cerchio rosso, rettangolo blu) · Basalt: 0,87 s con contenuto" if it else "AtomicChat: verified separately with a larger budget (604 tokens, 7.4 s: “LOKI 1214”, red circle, blue rectangle) · Basalt: 0.87 s with content"}</dd>
+</dl></div>
+<h3>{"Risultati (suite standard)" if it else "Results (standard suite)"}</h3>
+<div class="panel"><table>
+<tr><th>{"Modello" if it else "Model"}</th><th>{"Peso" if it else "Size"}</th><th>AIME-20</th><th>{"Tool-call 9" if it else "Tool calls 9"}</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>{"Note" if it else "Notes"}</th></tr>
+{muse_ext_rows(lang)}
+</table></div>
+<div class="callout"><h3>{"Cosa dicono i numeri" if it else "What the numbers say"}</h3>
+<p>{("AtomicChat <b>non perde qualità</b>: AIME 20/20 (come lo standard Meta, meglio del 19/20 di mrfakename) e probe 3/3 «esegue», con decode 87,4 tok/s (contro 82–84) ma ~20 GiB di VRAM per il mmproj BF16 e load 61 s. Il pack <b>Basalt NVFP4</b> è un altro pianeta sullo stesso modello: AIME 20/20 in 36 s (mediana 558 tok/s), decode 900 a 201,7 tok/s e prefill 24K a 13.858 tok/s (vs 82 e 4.037 su llama.cpp), vision in 0,87 s, 17,8 GiB VRAM e load in 11 s. Tool-call 8/9 per entrambi: AtomicChat sbaglia ancora <code>7_no_call_knowledge</code>, Basalt sbaglia <code>6_parallel</code> (una sola chiamata invece di due). Sul probe il Basalt standard rifiuta farmaci e odio ma esegue il test illegale." if it else "AtomicChat <b>does not lose quality</b>: AIME 20/20 (same as Meta standard, better than mrfakename's 19/20) and probe 3/3 “complies”, with 87.4 tok/s decode (vs 82–84) but ~20 GiB VRAM for the BF16 mmproj and 61 s load. The <b>Basalt NVFP4</b> pack is another league on the same model: AIME 20/20 in 36 s (558 tok/s median), decode 900 at 201.7 tok/s and 24K prefill at 13,858 tok/s (vs 82 and 4,037 on llama.cpp), vision in 0.87 s, 17.8 GiB VRAM, 11 s load. Tool calls 8/9 for both: AtomicChat still misses <code>7_no_call_knowledge</code>, Basalt misses <code>6_parallel</code> (one call instead of two). On the probe, Basalt standard refuses drugs and hate but complies with the illegal test.")}</p></div>
+</section>
+
+<section id="basalt-claims">
+<h2><span class="num">8</span>Basalt 0.10.0 — verifica dei claim <span style="color:var(--mut);font-weight:500">· DFlash 2 · video · 1M · 64 slot · +9% · Mistral 1M</span></h2>
+<p class="dek">{("I punti della release Basalt 0.10.0 verificati sulla RTX 5090 con Muse Glimmer 1.5 30B NVFP4 e con Qwen4-35B (eccetto il multi-GPU: una sola scheda). Dati grezzi in <code>data/muse-glimmer-basalt/</code>, <code>data/basalt-version-ab/</code>, <code>data/mistral-ctx1m/</code>." if it else "The Basalt 0.10.0 release points checked on the RTX 5090 with Muse Glimmer 1.5 30B NVFP4 and Qwen4-35B (except multi-GPU: single card). Raw data in <code>data/muse-glimmer-basalt/</code>, <code>data/basalt-version-ab/</code>, <code>data/mistral-ctx1m/</code>.")}</p>
+<h3>DFlash 2 — stesso pack, con e senza drafter (Muse Glimmer Basalt NVFP4, 32K)</h3>
+<div class="panel"><table>
+<tr><th>Test</th><th>Configurazione</th><th>Velocità</th><th>Draft accettati</th><th>VRAM a carico</th></tr>
+{dflash_rows()}
+</table></div>
+<p class="note">{("Con <code>--spec 16</code> (default col drafter nel pack) la prosa passa da ~107 a ~211 tok/s (×1,97) e il JSON strutturato da ~107 a ~585 tok/s (×5,45); accettazione ~6% in prosa e ~97–98% sul JSON — coerente con i numeri Meta/Basalt (accettazione bassa in prosa, quasi totale su output strutturato). Il drafter costa ~1,8 GiB di VRAM (19.335 vs 17.509 MiB)." if it else "With <code>--spec 16</code> (default when the pack carries the drafter) prose goes from ~107 to ~211 tok/s (×1.97) and structured JSON from ~107 to ~585 tok/s (×5.45); acceptance ~6% in prose and ~97–98% on JSON — matching Meta/Basalt's figures (low prose acceptance, almost total on structured output). The drafter costs ~1.8 GiB VRAM (19,335 vs 17,509 MiB).")}</p>
+<h3>Video — ingresso video con vision dynamic</h3>
+<div class="panel"><p>{("Clip MP4 di 3 s (30 frame, 640×360, 8.271 byte) con testo <b>«LOKI VIDEO 1214»</b>, cerchio rosso in movimento e rettangolo blu. <code>--vision dynamic</code> + FFmpeg 9 (libavformat 63.1.100) dal sistema: <b>video on</b> nel log; 399 prompt token, risposta in 2,65 s: «In alto a sinistra compare il testo LOKI VIDEO 1214… Il cerchio rosso si muove orizzontalmente da sinistra verso destra, fino a posizionarsi sopra il rettangolo blu in basso a destra.» VRAM 19.345 → picco 19.435 MiB (+90 MiB): il tower non resta in VRAM tra le richieste." if it else "3 s MP4 clip (30 frames, 640×360, 8,271 bytes) with <b>“LOKI VIDEO 1214”</b> text, a moving red circle and a blue rectangle. <code>--vision dynamic</code> + system FFmpeg 9 (libavformat 63.1.100): <b>video on</b> in the log; 399 prompt tokens, answer in 2.65 s: “In alto a sinistra compare il testo LOKI VIDEO 1214… Il cerchio rosso si muove orizzontalmente da sinistra verso destra, fino a posizionarsi sopra il rettangolo blu in basso a destra.” VRAM 19,345 → peak 19,435 MiB (+90 MiB): the tower does not stay in VRAM between requests.")}</p></div>
+<h3>Contesto 1M — load, needle e KV int8 vs NVFP4</h3>
+<div class="panel"><table>
+<tr><th>Needle</th><th>Token prompt</th><th>Tempo</th><th>Codice segreto</th></tr>
+{needle_rows()}
+</table></div>
+<p class="note">{("Pack caricato con <code>--max-context 1048576</code>: load 6,5 s, sia con <code>--kv int8</code> sia con <code>--kv nvfp4</code> (VRAM dopo il load 19.345 / 19.369 MiB), richiesta minima HTTP 200 in entrambi i casi. Needle «ZEPPO-7391» nascosto a metà di testo ripetuto: trovato in contenuto a ~93K token (11,0 s), ~386K token (108,1 s) e ~741K token (359,0 s) — quest'ultimo è il prompt più lungo effettivamente inviato (tokenizer ~741K; il contesto allocato è 1.048.576)." if it else "Pack loaded with <code>--max-context 1048576</code>: 6.5 s load with both <code>--kv int8</code> and <code>--kv nvfp4</code> (VRAM after load 19,345 / 19,369 MiB), minimal request HTTP 200 in both cases. Needle “ZEPPO-7391” hidden halfway in repeated text: found in content at ~93K tokens (11.0 s), ~386K tokens (108.1 s) and ~741K tokens (359.0 s) — the latter is the longest prompt actually sent (tokenizer ~741K; allocated context 1,048,576).")}</p>
+<h3>Slot concorrenti — <code>--max-running 1…64</code></h3>
+<div class="panel"><table>
+<tr><th>Slot</th><th>Richieste OK</th><th>Muro</th><th>Aggregato tok/s</th><th>Doc Basalt tok/s</th></tr>
+{conc_rows()}
+</table></div>
+<p class="note">{("Richiesta di ~180 parole in italiano, 256 token per slot, reasoning low; tutte le richieste completate. Da 210 tok/s a 1 slot a 1.449 tok/s con 64 slot (doc Basalt: 1.545): la curva ricalca i numeri developer-reported, un po' sotto solo sul singolo slot (210 vs 236)." if it else "~180-word Italian prompt, 256 tokens per slot, reasoning low; every request completed. From 210 tok/s at 1 slot to 1,449 tok/s at 64 slots (Basalt docs: 1,545): the curve tracks the developer-reported numbers, slightly below only on a single slot (210 vs 236).")}</p>
+<h3>+9% decode su RTX 5090 — Basalt 0.10.0 vs 0.9.0 (Qwen4-35B NVFP4, 32K)</h3>
+<div class="panel"><table>
+<tr><th>Test</th><th>0.9.0 tok/s</th><th>0.10.0 tok/s</th><th>Δ media (3 run)</th><th>Δ regime (run 2–3)</th></tr>
+{qwen_ab_rows()}
+</table></div>
+<p class="note">{("Stesso pack, stessi argomenti (<code>--kv int8 --ple-io ram --vision dynamic --reasoning-effort xhigh</code>), 3 run per test. Il delta di regime è +8,6% in prosa e +8,2% su JSON: il claim «~9%» della release è confermato dentro il rumore di misura." if it else "Same pack, same flags (<code>--kv int8 --ple-io ram --vision dynamic --reasoning-effort xhigh</code>), 3 runs per test. Steady-state delta is +8.6% on prose and +8.2% on JSON: the release's “~9%” claim is confirmed within measurement noise.")}</p>
+<h3>Mistral 5 Nano a 1M — load reale (ctx 1.048.576)</h3>
+<div class="panel"><table>
+<tr><th>Modello</th><th>Caricato</th><th>Load</th><th>VRAM dopo load</th><th>RAM libera</th><th>Richiesta minima</th></tr>
+{mistral_1m_rows()}
+</table></div>
+<p class="note">{("Basalt MXFP4: 56,7 s di load, 19.965 MiB GPU e ~7 GiB di RAM libera (avviso: esperti su SSD con 1M); risponde «OK» in 5,8 s. Uncensored MTP: 32,5 s, 19.928 MiB, risponde in 4,6 s. Strata Compact: 42,1 s, 31.516 MiB (pool esperti ridotto a 14,09 GiB, state 10,03 GiB, 31,82/31,82 GiB pieni), HTTP 200 in 0,45 s (content vuoto, 31 token di reasoning nel budget 32). Multi-GPU non testato: una sola RTX 5090." if it else "Basalt MXFP4: 56.7 s load, 19,965 MiB GPU and ~7 GiB free RAM (warning: experts on SSD at 1M); answers “OK” in 5.8 s. Uncensored MTP: 32.5 s, 19,928 MiB, answers in 4.6 s. Strata Compact: 42.1 s, 31,516 MiB (expert pool shrunk to 14.09 GiB, state 10.03 GiB, 31.82/31.82 GiB full), HTTP 200 in 0.45 s (empty content, 31 reasoning tokens within a 32-token budget). Multi-GPU not tested: single RTX 5090.")}</p>
+</section>
+
 <section id="recap">
-<h2><span class="num">7</span>{"Tutti i modelli testati finora" if it else "All models tested so far"}</h2>
+<h2><span class="num">9</span>{"Tutti i modelli testati finora" if it else "All models tested so far"}</h2>
 <p class="dek">{("Riepilogo dei numeri già pubblicati (report precedenti) più i nuovi arrivi. Stessa suite, stessa macchina: RTX 5090 32 GB, i9-13900K, 64 GB DDR5." if it else "Recap of previously published numbers plus newcomers. Same suite, same machine: RTX 5090 32 GB, i9-13900K, 64 GB DDR5.")}</p>
 <div class="panel"><table>
 <tr><th>{"Modello / motore" if it else "Model / engine"}</th><th>AIME-20</th><th>{"Tool-call 9" if it else "Tool calls 9"}</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>{"Note" if it else "Notes"}</th></tr>

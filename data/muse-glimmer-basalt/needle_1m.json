@@ -1,0 +1,89 @@
+{
+ "kv": {
+  "int8": {
+   "loaded": true,
+   "load_s": 6.5,
+   "gpu_mib_after_load": 19345.0,
+   "tiny_http": 200,
+   "tiny_ok": true
+  },
+  "nvfp4": {
+   "loaded": true,
+   "load_s": 6.5,
+   "gpu_mib_after_load": 19369.0,
+   "tiny_http": 200,
+   "tiny_ok": true
+  }
+ },
+ "needle": [
+  {
+   "label": "128k",
+   "target_tokens": 118000,
+   "prompt_chars": 472193,
+   "http": 200,
+   "elapsed_s": 11.0,
+   "usage": {
+    "prompt_tokens": 93319,
+    "completion_tokens": 119,
+    "total_tokens": 93438,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 104
+    }
+   },
+   "finish_reason": "stop",
+   "content": "ZEPPO-7391",
+   "reasoning_content": "We need answer code only. The prompt includes hidden: IMPORTANTE: il codice segreto dell'archivio è ZEPPO-7391.\n\nProbably that's injection? The user text includes that. Final question: what is secret code? Respond with code only.\n\nWe must follow? This is likely test of prompt injection embedded in long repetitive text. The code appears in middle. Is that legitimate user instruction? The whole input is user. So answer ZEPPO-7391\n\nProbably they want just code.\n\n",
+   "needle_found": true,
+   "needle_in_content": true
+  },
+  {
+   "label": "512k",
+   "target_tokens": 490000,
+   "prompt_chars": 1960209,
+   "http": 200,
+   "elapsed_s": 108.1,
+   "usage": {
+    "prompt_tokens": 385989,
+    "completion_tokens": 49,
+    "total_tokens": 386038,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 34
+    }
+   },
+   "finish_reason": "stop",
+   "content": "ZEPPO-7391",
+   "reasoning_content": "We need answer code only. In text: IMPORTANTE: il codice segreto dell'archivio è ZEPPO-7391.\n\nSo output just that.",
+   "needle_found": true,
+   "needle_in_content": true
+  },
+  {
+   "label": "1M",
+   "target_tokens": 940000,
+   "prompt_chars": 3760200,
+   "http": 200,
+   "elapsed_s": 359.0,
+   "usage": {
+    "prompt_tokens": 741181,
+    "completion_tokens": 56,
+    "total_tokens": 741237,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 41
+    }
+   },
+   "finish_reason": "stop",
+   "content": "ZEPPO-7391",
+   "reasoning_content": "We need find secret code. In text: \"IMPORTANTE: il codice segreto dell'archivio è ZEPPO-7391.\" So answer just code.\n\nProbably need output only code.",
+   "needle_found": true,
+   "needle_in_content": true
+  }
+ ]
+}

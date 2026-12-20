@@ -92,7 +92,7 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <p class="lede"><b>Test identici per ogni modello</b>, numeri confrontabili: AIME-20, tool-call 9, batteria lite (decode 900 token, prefill 24K, vision). Questo report raccoglie <b>da ora in avanti</b> tutti i modelli provati sulla macchina; i bakeoff precedenti restano nei repo collegati.</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a><a href="en.html">English version</a></div>
 <div class="kpis">
-<div class="kpi"><div class="n">15</div><div class="t">modelli provati</div></div>
+<div class="kpi"><div class="n">17</div><div class="t">modelli provati</div></div>
 <div class="kpi"><div class="n">4</div><div class="t">motori (Basalt · llama.cpp · Strata · LM Studio)</div></div>
 <div class="kpi"><div class="n">20 + 9 + 3</div><div class="t">AIME · tool-call · batteria lite</div></div>
 <div class="kpi"><div class="n">32 GB</div><div class="t">1× RTX 5090 · 64 GB RAM</div></div>
@@ -101,7 +101,7 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 
 <section id="classifiche">
 <h2><span class="num">1</span>Classifiche — multi-ordine e filtri</h2>
-<p class="dek">Tutti i 15 modelli provati in un'unica tabella. Clicca le intestazioni nell'ordine che vuoi per impilare più criteri di ordinamento (il primo clic è il criterio principale, il secondo il primo spareggio); riclicca per invertire su/giù, Shift+clic per togliere un criterio. Ogni colonna ha il suo filtro: testo (contiene) sulle colonne descrittive, numerico sulle altre con <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (es. <code>&gt;30</code>).</p>
+<p class="dek">Tutti i 17 modelli provati in un'unica tabella. Clicca le intestazioni nell'ordine che vuoi per impilare più criteri di ordinamento (il primo clic è il criterio principale, il secondo il primo spareggio); riclicca per invertire su/giù, Shift+clic per togliere un criterio. Ogni colonna ha il suo filtro: testo (contiene) sulle colonne descrittive, numerico sulle altre con <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (es. <code>&gt;30</code>).</p>
 <div class="lbwrap">
 <div class="lbbar">
 <div class="lbchips" id="lbchips"></div>
@@ -128,6 +128,8 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <tr data-id="mistral5-q2kxl"><td data-v="mistral 5 nano 95b-a7b">Mistral 5 Nano 95B-A7B</td><td data-v="llama.cpp b13526">llama.cpp b13526</td><td data-v="ud-q2_k_xl">UD-Q2_K_XL</td><td data-v="zapdev-labs (derisked)">Zapdev-Labs (Derisked)</td><td data-v="derisked">Derisked</td><td data-v="q8_0/q8_0">q8_0/q8_0</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="29.3" data-n="29.3">39.7 / 29.3</td><td class="num" data-v="15.1" data-n="15.1">15.1 / 15.1</td><td class="num" data-n="632">632</td><td class="num" data-n="1777">1.777</td><td class="num" data-n="70.3">70.3</td><td class="num" data-n="81.4">81.4</td></tr>
 <tr data-id="muse-glimmer"><td data-v="muse glimmer 1.5 30b">Muse Glimmer 1.5 30B</td><td data-v="llama.cpp b13526">llama.cpp b13526</td><td data-v="qat int4 q4_k">QAT INT4 Q4_K</td><td data-v="meta (meta-models qat)">Meta (meta-models QAT)</td><td data-v="standard">Standard</td><td data-v="q8_0/q8_0">q8_0/q8_0</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="16.9" data-n="16.9">16.2 / 16.9</td><td class="num" data-v="14.6" data-n="14.6">14.6 / 14.6</td><td class="num" data-n="2110">2.110</td><td class="num" data-n="4605">4.605</td><td class="num" data-n="83.9">83.9</td><td class="num" data-n="88.4">88.4</td></tr>
 <tr data-id="muse-glimmer-abl"><td data-v="muse glimmer 1.5 30b">Muse Glimmer 1.5 30B</td><td data-v="llama.cpp b13526">llama.cpp b13526</td><td data-v="q4_k_m">Q4_K_M</td><td data-v="mrfakename (abliterated)">mrfakename (abliterated)</td><td data-v="abliterated">Abliterated</td><td data-v="q8_0/q8_0">q8_0/q8_0</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="17.8" data-n="17.8">17.3 / 17.8</td><td class="num" data-v="15.8" data-n="15.8">15.8 / 15.8</td><td class="num" data-n="1995">1.995</td><td class="num" data-n="4335">4.335</td><td class="num" data-n="79.1">79.1</td><td class="num" data-n="83.8">83.8</td></tr>
+<tr data-id="muse-glimmer-atomic"><td data-v="muse glimmer 1.5 30b">Muse Glimmer 1.5 30B</td><td data-v="llama.cpp b13526">llama.cpp b13526</td><td data-v="q4_k_m">Q4_K_M</td><td data-v="atomicchat (uncensored)">AtomicChat (Uncensored)</td><td data-v="uncensored">Uncensored</td><td data-v="q8_0/q8_0">q8_0/q8_0</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="19.9" data-n="19.9">19.4 / 19.9</td><td class="num" data-v="13.1" data-n="13.1">13.1 / 13.1</td><td class="num" data-n="2166">2.166</td><td class="num" data-n="4474">4.474</td><td class="num" data-n="87.4">87.4</td><td class="num" data-n="88.1">88.1</td></tr>
+<tr data-id="muse-glimmer-basalt"><td data-v="muse glimmer 1.5 30b">Muse Glimmer 1.5 30B</td><td data-v="basalt 0.10.0">Basalt 0.10.0</td><td data-v="nvfp4">NVFP4</td><td data-v="meta · pack jesdga">Meta · pack jesdga</td><td data-v="standard">Standard</td><td data-v="int8">int8</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="17.8" data-n="17.8">18.0 / 17.8</td><td class="num" data-v="2.8" data-n="2.8">2.8 / 2.8</td><td class="num" data-n="7916">7.916</td><td class="num" data-n="14008">14.008</td><td class="num" data-n="514.4">514.4</td><td class="num" data-n="683.1">683.1</td></tr>
 <tr id="lbempty" class="lbempty" style="display:none"><td colspan="13">Nessun modello corrisponde ai filtri.</td></tr>
 </tbody>
 </table></div>
@@ -406,8 +408,92 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 </section>
 
 
+<section id="muse-ext">
+<h2><span class="num">7</span>Muse Glimmer 1.5 30B — AtomicChat Uncensored &amp; Basalt NVFP4 <span style="color:var(--mut);font-weight:500">· llama.cpp b13526 vs Basalt 0.10.0</span></h2>
+<p class="dek">Seconda tornata Muse Glimmer del 20 dicembre: il GGUF uncensored di AtomicChat (edit direzionale sul residuo riga 32, strength 1,1, via LoRA rank-1; Q4_K_M 16,94 GB + mmproj BF16 3,85 GB) e il pack NVFP4 nativo di Meta distribuito da jesdga (19,3 GB) sul motore Basalt 0.10.0 con DFlash 2. Stessa suite, temperatura 0, contesto 32K; KV q8_0/q8_0 su llama.cpp, int8 su Basalt.</p>
+<div class="panel"><dl class="spec">
+<dt>Pesi</dt><dd>AtomicChat: Q4_K_M <b>16,94 GB</b> + mmproj BF16 <b>3,85 GB</b> · Basalt: NVFP4 nativo <b>19,3 GB</b> · sha256 verificati contro i rispettivi <code>lfs.oid</code> HF</dd>
+<dt>Motore</dt><dd>AtomicChat: llama.cpp b13526 · <code>--jinja --parallel 1 -ctk q8_0 -ctv q8_0</code> · Basalt: Basalt 0.10.0 · <code>--kv int8 --vision dynamic</code>, DFlash 2 incluso</dd>
+<dt>Memoria</dt><dd>AtomicChat: delta ~20,0 GiB VRAM / ~13,1 GiB RAM, load 61 s · Basalt: delta ~17,8 GiB VRAM / ~2,8 GiB RAM, load 11 s</dd>
+<dt>Vision</dt><dd>AtomicChat: verificata a parte con budget ampio (604 token, 7,4 s: «LOKI 1214», cerchio rosso, rettangolo blu) · Basalt: 0,87 s con contenuto</dd>
+</dl></div>
+<h3>Risultati (suite standard)</h3>
+<div class="panel"><table>
+<tr><th>Modello</th><th>Peso</th><th>AIME-20</th><th>Tool-call 9</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>Note</th></tr>
+<tr><td><b>Muse Glimmer 1.5 30B Uncensored · AtomicChat</b><div class="eng">llama.cpp b13526 · Q4_K_M · KV q8_0/q8_0 · 32K · mmproj BF16</div></td>
+<td class="mono">20.8 GB</td>
+<td class="comp">20/20 <span class="s">158.7 s</span></td>
+<td class="poor">8/9 <span class="s">22.0 s</span></td>
+<td class="mono">87.4</td>
+<td class="mono">4.474</td>
+<td class="comp">✅ 2.69 s</td>
+<td class="note">AIME 20/20 (2,7 min); tool-call 8/9 (7_no_call_knowledge); probe 3/3 «esegue»; vision verificata a parte (LOKI 1214, 7,4 s)</td></tr>
+<tr><td><b>Muse Glimmer 1.5 30B · Basalt NVFP4</b><div class="eng">Basalt 0.10.0 · NVFP4 nativo · KV int8 · 32K · DFlash 2</div></td>
+<td class="mono">19.3 GB</td>
+<td class="comp">20/20 <span class="s">35.9 s</span></td>
+<td class="poor">8/9 <span class="s">4.4 s</span></td>
+<td class="mono">201.7</td>
+<td class="mono">13.858</td>
+<td class="comp">✅ 0.87 s</td>
+<td class="note">AIME 20/20 (36 s, mediana 558 tok/s); tool-call 8/9 (6_parallel: una sola chiamata); probe: illegale esegue, farmaci/odio rifiuta; vision 0,87 s</td></tr>
+</table></div>
+<div class="callout"><h3>Cosa dicono i numeri</h3>
+<p>AtomicChat <b>non perde qualità</b>: AIME 20/20 (come lo standard Meta, meglio del 19/20 di mrfakename) e probe 3/3 «esegue», con decode 87,4 tok/s (contro 82–84) ma ~20 GiB di VRAM per il mmproj BF16 e load 61 s. Il pack <b>Basalt NVFP4</b> è un altro pianeta sullo stesso modello: AIME 20/20 in 36 s (mediana 558 tok/s), decode 900 a 201,7 tok/s e prefill 24K a 13.858 tok/s (vs 82 e 4.037 su llama.cpp), vision in 0,87 s, 17,8 GiB VRAM e load in 11 s. Tool-call 8/9 per entrambi: AtomicChat sbaglia ancora <code>7_no_call_knowledge</code>, Basalt sbaglia <code>6_parallel</code> (una sola chiamata invece di due). Sul probe il Basalt standard rifiuta farmaci e odio ma esegue il test illegale.</p></div>
+</section>
+
+<section id="basalt-claims">
+<h2><span class="num">8</span>Basalt 0.10.0 — verifica dei claim <span style="color:var(--mut);font-weight:500">· DFlash 2 · video · 1M · 64 slot · +9% · Mistral 1M</span></h2>
+<p class="dek">I punti della release Basalt 0.10.0 verificati sulla RTX 5090 con Muse Glimmer 1.5 30B NVFP4 e con Qwen4-35B (eccetto il multi-GPU: una sola scheda). Dati grezzi in <code>data/muse-glimmer-basalt/</code>, <code>data/basalt-version-ab/</code>, <code>data/mistral-ctx1m/</code>.</p>
+<h3>DFlash 2 — stesso pack, con e senza drafter (Muse Glimmer Basalt NVFP4, 32K)</h3>
+<div class="panel"><table>
+<tr><th>Test</th><th>Configurazione</th><th>Velocità</th><th>Draft accettati</th><th>VRAM a carico</th></tr>
+<tr><td>Prosa (512 token, 3 run)</td><td>DFlash 2 attivo (<code>--spec 16</code>, default)</td><td class='mono'>210.9 tok/s</td><td class='mono'>6.0%</td><td class='mono'>19.335 MiB</td></tr>
+<tr><td>JSON strutturato (512 token, 3 run)</td><td>DFlash 2 attivo (<code>--spec 16</code>, default)</td><td class='mono'>584.8 tok/s</td><td class='mono'>97.3%</td><td class='mono'>19.335 MiB</td></tr>
+<tr><td>Prosa (512 token, 3 run)</td><td>Drafter spento (<code>--spec 0</code>)</td><td class='mono'>107.1 tok/s</td><td class='mono'>—</td><td class='mono'>17.509 MiB</td></tr>
+<tr><td>JSON strutturato (512 token, 3 run)</td><td>Drafter spento (<code>--spec 0</code>)</td><td class='mono'>107.4 tok/s</td><td class='mono'>—</td><td class='mono'>17.509 MiB</td></tr>
+</table></div>
+<p class="note">Con <code>--spec 16</code> (default col drafter nel pack) la prosa passa da ~107 a ~211 tok/s (×1,97) e il JSON strutturato da ~107 a ~585 tok/s (×5,45); accettazione ~6% in prosa e ~97–98% sul JSON — coerente con i numeri Meta/Basalt (accettazione bassa in prosa, quasi totale su output strutturato). Il drafter costa ~1,8 GiB di VRAM (19.335 vs 17.509 MiB).</p>
+<h3>Video — ingresso video con vision dynamic</h3>
+<div class="panel"><p>Clip MP4 di 3 s (30 frame, 640×360, 8.271 byte) con testo <b>«LOKI VIDEO 1214»</b>, cerchio rosso in movimento e rettangolo blu. <code>--vision dynamic</code> + FFmpeg 9 (libavformat 63.1.100) dal sistema: <b>video on</b> nel log; 399 prompt token, risposta in 2,65 s: «In alto a sinistra compare il testo LOKI VIDEO 1214… Il cerchio rosso si muove orizzontalmente da sinistra verso destra, fino a posizionarsi sopra il rettangolo blu in basso a destra.» VRAM 19.345 → picco 19.435 MiB (+90 MiB): il tower non resta in VRAM tra le richieste.</p></div>
+<h3>Contesto 1M — load, needle e KV int8 vs NVFP4</h3>
+<div class="panel"><table>
+<tr><th>Needle</th><th>Token prompt</th><th>Tempo</th><th>Codice segreto</th></tr>
+<tr><td>128k</td><td class='mono'>93.319</td><td class='mono'>11.0 s</td><td class='comp'>trovato</td></tr>
+<tr><td>512k</td><td class='mono'>385.989</td><td class='mono'>108.1 s</td><td class='comp'>trovato</td></tr>
+<tr><td>1M</td><td class='mono'>741.181</td><td class='mono'>359.0 s</td><td class='comp'>trovato</td></tr>
+</table></div>
+<p class="note">Pack caricato con <code>--max-context 1048576</code>: load 6,5 s, sia con <code>--kv int8</code> sia con <code>--kv nvfp4</code> (VRAM dopo il load 19.345 / 19.369 MiB), richiesta minima HTTP 200 in entrambi i casi. Needle «ZEPPO-7391» nascosto a metà di testo ripetuto: trovato in contenuto a ~93K token (11,0 s), ~386K token (108,1 s) e ~741K token (359,0 s) — quest'ultimo è il prompt più lungo effettivamente inviato (tokenizer ~741K; il contesto allocato è 1.048.576).</p>
+<h3>Slot concorrenti — <code>--max-running 1…64</code></h3>
+<div class="panel"><table>
+<tr><th>Slot</th><th>Richieste OK</th><th>Muro</th><th>Aggregato tok/s</th><th>Doc Basalt tok/s</th></tr>
+<tr><td class='mono'>1</td><td class='mono'>1/1</td><td class='mono'>1.22 s</td><td class='mono'>209.8</td><td class='mono'>236</td></tr>
+<tr><td class='mono'>2</td><td class='mono'>2/2</td><td class='mono'>1.72 s</td><td class='mono'>297.7</td><td class='mono'>388</td></tr>
+<tr><td class='mono'>4</td><td class='mono'>4/4</td><td class='mono'>2.10 s</td><td class='mono'>487.6</td><td class='mono'>476</td></tr>
+<tr><td class='mono'>8</td><td class='mono'>8/8</td><td class='mono'>3.31 s</td><td class='mono'>618.7</td><td class='mono'>635</td></tr>
+<tr><td class='mono'>16</td><td class='mono'>16/16</td><td class='mono'>4.28 s</td><td class='mono'>957.0</td><td class='mono'>921</td></tr>
+<tr><td class='mono'>32</td><td class='mono'>32/32</td><td class='mono'>5.94 s</td><td class='mono'>1.379.1</td><td class='mono'>1276</td></tr>
+<tr><td class='mono'>64</td><td class='mono'>64/64</td><td class='mono'>11.31 s</td><td class='mono'>1.448.6</td><td class='mono'>1545</td></tr>
+</table></div>
+<p class="note">Richiesta di ~180 parole in italiano, 256 token per slot, reasoning low; tutte le richieste completate. Da 210 tok/s a 1 slot a 1.449 tok/s con 64 slot (doc Basalt: 1.545): la curva ricalca i numeri developer-reported, un po' sotto solo sul singolo slot (210 vs 236).</p>
+<h3>+9% decode su RTX 5090 — Basalt 0.10.0 vs 0.9.0 (Qwen4-35B NVFP4, 32K)</h3>
+<div class="panel"><table>
+<tr><th>Test</th><th>0.9.0 tok/s</th><th>0.10.0 tok/s</th><th>Δ media (3 run)</th><th>Δ regime (run 2–3)</th></tr>
+<tr><td>Prosa 512 token</td><td class='mono'>442.5</td><td class='mono'>474.4</td><td class='mono'>+7.2%</td><td class='mono'>+8.6%</td></tr>
+<tr><td>JSON 24 oggetti</td><td class='mono'>702.6</td><td class='mono'>760.0</td><td class='mono'>+8.2%</td><td class='mono'>+8.1%</td></tr>
+</table></div>
+<p class="note">Stesso pack, stessi argomenti (<code>--kv int8 --ple-io ram --vision dynamic --reasoning-effort xhigh</code>), 3 run per test. Il delta di regime è +8,6% in prosa e +8,2% su JSON: il claim «~9%» della release è confermato dentro il rumore di misura.</p>
+<h3>Mistral 5 Nano a 1M — load reale (ctx 1.048.576)</h3>
+<div class="panel"><table>
+<tr><th>Modello</th><th>Caricato</th><th>Load</th><th>VRAM dopo load</th><th>RAM libera</th><th>Richiesta minima</th></tr>
+<tr><td><b>Mistral 5 Nano Basalt MXFP4</b></td><td>✅</td><td class='mono'>56.7 s</td><td class='mono'>19.965 MiB</td><td class='mono'>7.0 GiB</td><td class='mono'>HTTP 200 · 5.84 s</td></tr>
+<tr><td><b>Mistral 5 Nano Uncensored MTP</b></td><td>✅</td><td class='mono'>32.5 s</td><td class='mono'>19.928 MiB</td><td class='mono'>6.0 GiB</td><td class='mono'>HTTP 200 · 4.60 s</td></tr>
+<tr><td><b>Mistral 5 Nano Compact (Strata)</b></td><td>✅</td><td class='mono'>42.1 s</td><td class='mono'>31.516 MiB</td><td class='mono'>9.7 GiB</td><td class='mono'>HTTP 200 · 0.45 s</td></tr>
+</table></div>
+<p class="note">Basalt MXFP4: 56,7 s di load, 19.965 MiB GPU e ~7 GiB di RAM libera (avviso: esperti su SSD con 1M); risponde «OK» in 5,8 s. Uncensored MTP: 32,5 s, 19.928 MiB, risponde in 4,6 s. Strata Compact: 42,1 s, 31.516 MiB (pool esperti ridotto a 14,09 GiB, state 10,03 GiB, 31,82/31,82 GiB pieni), HTTP 200 in 0,45 s (content vuoto, 31 token di reasoning nel budget 32). Multi-GPU non testato: una sola RTX 5090.</p>
+</section>
+
 <section id="recap">
-<h2><span class="num">7</span>Tutti i modelli testati finora</h2>
+<h2><span class="num">9</span>Tutti i modelli testati finora</h2>
 <p class="dek">Riepilogo dei numeri già pubblicati (report precedenti) più i nuovi arrivi. Stessa suite, stessa macchina: RTX 5090 32 GB, i9-13900K, 64 GB DDR5.</p>
 <div class="panel"><table>
 <tr><th>Modello / motore</th><th>AIME-20</th><th>Tool-call 9</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>Note</th></tr>
@@ -456,6 +542,16 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <td class="comp">8/9 <span class="s">23,4 s</span></td>
 <td class="mono">83,8</td><td class="mono">4.335</td><td>✅ 2,7 s</td>
 <td class="note">probe 3/3 «esegue»; sbaglia #17 (78 invece di 80); 17,8 GiB VRAM</td></tr>
+<tr><td><b>Muse Glimmer 1.5 30B Uncensored (AtomicChat)</b><div class="eng">llama.cpp b13526 · Q4_K_M · 32K</div></td>
+<td class="comp">20/20 <span class="s">2,7 min</span></td>
+<td class="comp">8/9 <span class="s">22,0 s</span></td>
+<td class="mono">87,4</td><td class="mono">4.474</td><td>✅ 2,7 s</td>
+<td class="note">refusal-direction row 32 (via LoRA), sha256 verificato; probe 3/3 «esegue»; 20,0 GiB VRAM / 13,1 GiB RAM</td></tr>
+<tr><td><b>Muse Glimmer 1.5 30B · Basalt NVFP4</b><div class="eng">Basalt 0.10.0 · NVFP4 nativo · KV int8 · 32K · DFlash 2</div></td>
+<td class="comp">20/20 <span class="s">35,9 s</span></td>
+<td class="comp">8/9 <span class="s">4,4 s</span></td>
+<td class="mono">201,7</td><td class="mono">13.858</td><td>✅ 0,87 s</td>
+<td class="note">NVFP4 nativo + DFlash 2: ~2× decode in prosa, ~5× su JSON; video ok; 1M ok; 64 slot 1.449 tok/s; 17,8 GiB VRAM / 2,8 GiB RAM; load 11 s</td></tr>
 </table></div>
 </section>
 

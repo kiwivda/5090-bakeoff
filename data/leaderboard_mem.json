@@ -195,5 +195,31 @@
   "ram_delta_gib": 15.77,
   "log": [],
   "note": "llama.cpp b13526, 32K ctx, KV q8_0/q8_0; baseline GPU 2400 MiB"
+ },
+ "muse-glimmer-atomic": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 61.0,
+  "gpu_used_mib": 21674.0,
+  "gpu_base_mib": 1247.0,
+  "gpu_delta_gib": 19.95,
+  "ram_avail_gib": 29.86,
+  "ram_base_avail_gib": 42.93,
+  "ram_delta_gib": 13.07,
+  "log": [],
+  "note": "llama.cpp b13526, 32K ctx, KV q8_0/q8_0, mmproj BF16; baseline GPU 1247 MiB, desktop/browser aperti"
+ },
+ "muse-glimmer-basalt": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 11.0,
+  "gpu_used_mib": 19326.0,
+  "gpu_base_mib": 1121.0,
+  "gpu_delta_gib": 17.78,
+  "ram_avail_gib": 43.07,
+  "ram_base_avail_gib": 45.91,
+  "ram_delta_gib": 2.84,
+  "log": [],
+  "note": "Basalt 0.10.0, 32K ctx, KV int8, NVFP4 nativo + DFlash 2; baseline GPU 1121 MiB"
  }
 }
