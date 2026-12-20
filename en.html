@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>One RTX 5090, many models — local bakeoff</title>
-<meta name="description" content="Living report: the same test suite (AIME-20, tool calls 9, lite battery with vision) for every local model, updated 19 December 2026.">
+<meta name="description" content="Living report: the same test suite (AIME-20, tool calls 9, lite battery with vision) for every local model, updated 20 December 2026.">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#07070d;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--fg:#e9e9f2;--mut:#9a9ab0;
@@ -55,12 +55,12 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 </style></head><body>
 <div class="wrap">
 <header class="hero">
-<div class="eyebrow">Kiwivda · RTX 5090 32 GB · living report · 19/12/2026</div>
+<div class="eyebrow">Kiwivda · RTX 5090 32 GB · living report · 20/12/2026</div>
 <h1>One 5090, <em>many models.</em></h1>
 <p class="lede"><b>Identical tests for every model</b>, comparable numbers: AIME-20, tool calls 9, lite battery (900-token decode, 24K prefill, vision). This report collects <b>from now on</b> every model tried on this machine; earlier bakeoffs live in the linked repos.</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a><a href="index.html">Versione italiana</a></div>
 <div class="kpis">
-<div class="kpi"><div class="n">6</div><div class="t">models tried</div></div>
+<div class="kpi"><div class="n">10</div><div class="t">models tried</div></div>
 <div class="kpi"><div class="n">4</div><div class="t">engines (Basalt · llama.cpp · Strata · LM Studio)</div></div>
 <div class="kpi"><div class="n">20 + 9 + 3</div><div class="t">AIME · tool calls · lite battery</div></div>
 <div class="kpi"><div class="n">32 GB</div><div class="t">1× RTX 5090 · 64 GB RAM</div></div>
@@ -128,8 +128,50 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <p>Mistral 5 Nano <b>works</b> on a 5090 with 64 GB RAM: vision and tool calls are there, AIME-20 is above. But it is a 95 B model: ~24 tok/s decode and ~606 tok/s prefill are <b>20–60× slower</b> than Qwen4-35B-A3B on Basalt (444 and 39,503 tok/s). Two measured traps: (1) without <code>-lm none</code> (mmap) decode collapses to 9 tok/s because pages are not resident; (2) MTP (<code>--spec-type draft-mtp</code>) here is <b>slower</b> (22.5 vs 28.7 tok/s, 12/31 drafts accepted) → left off. Tool calls: 8/9, failing the “no-call knowledge” case (calls <code>search_plex</code> on “who directed Alien”). The <b>abliterated</b> build (IQ3_M, same mmproj) scores 18/20 on AIME (#4 and #17 hit the 16,384-token limit), 8/9 tool calls and probe 3/3 “complies”; speed in line with the standard (48 vs 24 tok/s on decode 900 across the two runs: machine in use, noisy measurement).</p></div>
 </section>
 
+<section id="derisked">
+<h2><span class="num">3</span>Mistral 5 Nano — quant piccoli Derisked <span style="color:var(--mut);font-weight:500">· llama.cpp b13526 · GGUF</span></h2>
+<p class="dek">('Seconda tornata del 20 dicembre: quattro GGUF «Derisked» di Zapdev-Labs (arch nemochonk) sul motore llama.cpp aggiornato a b13526 (CUDA 13.5). Stessa suite, temperatura 0, contesto 32K, KV q8_0 su K e V; vision con mmproj BF16.', 'Second batch of 20 December: four “Derisked” GGUFs by Zapdev-Labs (nemochonk arch) on llama.cpp updated to b13526 (CUDA 13.5). Same suite, temperature 0, 32K context, q8_0 KV on K and V; vision with BF16 mmproj.')</p>
+<div class="panel"><table>
+<tr><th>Model</th><th>Size</th><th>AIME-20</th><th>Tool calls 9</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>Notes</th></tr>
+<tr><td><b>Mistral 5 Nano IQ2_XXS</b><div class="eng">llama.cpp b13526 · KV q8_0/q8_0 · 32K</div></td>
+<td class="mono">31.7 GB</td>
+<td class="poor">17/20 <span class="s">865.1 s</span></td>
+<td class="poor">8/9 <span class="s">943.9 s</span><br><span class="s"><code>7_no_call_knowledge</code></span></td>
+<td class="mono">53.5</td>
+<td class="mono">1.399</td>
+<td class="comp">✅ 4.8 s</td>
+<td class="note">17/20 on AIME; fully in VRAM at 32K (31.4/32.6 GB), the 256K context button is already yellow</td></tr>
+<tr><td><b>Mistral 5 Nano IQ2_XS</b><div class="eng">llama.cpp b13526 · KV q8_0/q8_0 · 32K</div></td>
+<td class="mono">34.5 GB</td>
+<td class="poor">17/20 <span class="s">964.2 s</span></td>
+<td class="poor">8/9 <span class="s">15.4 s</span><br><span class="s"><code>7_no_call_knowledge</code></span></td>
+<td class="mono">93.9</td>
+<td class="mono">2.782</td>
+<td class="comp">✅ 2.9 s</td>
+<td class="note">17/20 on AIME; at 128K the context button is yellow, red from 256K</td></tr>
+<tr><td><b>Mistral 5 Nano Q2_K</b><div class="eng">llama.cpp b13526 · KV q8_0/q8_0 · 32K</div></td>
+<td class="mono">38.0 GB</td>
+<td class="comp">20/20 <span class="s">243.2 s</span></td>
+<td class="poor">8/9 <span class="s">13.8 s</span><br><span class="s"><code>7_no_call_knowledge</code></span></td>
+<td class="mono">68.7</td>
+<td class="mono">2.238</td>
+<td class="comp">✅ 3.0 s</td>
+<td class="note">AIME 20/20: the best small quant of this batch; 36.5 GiB weights → spills to RAM but very fast</td></tr>
+<tr><td><b>Mistral 5 Nano Q2_K_XL</b><div class="eng">llama.cpp b13526 · KV q8_0/q8_0 · 32K</div></td>
+<td class="mono">42.6 GB</td>
+<td class="good">19/20 <span class="s">518.9 s</span></td>
+<td class="comp">9/9 <span class="s">14.9 s</span></td>
+<td class="mono">74.4</td>
+<td class="mono">1.777</td>
+<td class="comp">✅ 2.9 s</td>
+<td class="note">only Mistral with 9/9 tool calls; misses one AIME problem</td></tr>
+</table></div>
+<div class="callout"><h3>What is left out</h3>
+<p>("I tre pack <b>Basalt MXFP4</b> di Mistral 5 Nano (ufficiale jesdga, L3Digital Heretic, samurai-hps Uncensored, 59,2 GB ciascuno) li carica Basalt 0.9.0 (52 GiB divisi GPU+RAM) ma alla prima richiesta il motore rifiuta: <code>the KV cells could not be mapped</code> — provato con int8/fp8, reserve 4–8 GB, expert-cache e kv-pool full. Il GGUF <b>antirez</b> (36,3 GB) usa l'arch <code>mistral5</code>, che llama.cpp b13526 non conosce (conosce solo <code>nemochonk</code>): serve una build più nuova. Nessuno dei due entra quindi in tabella.", 'The three <b>Basalt MXFP4</b> Mistral 5 Nano packs (official jesdga, L3Digital Heretic, samurai-hps Uncensored, 59.2 GB each) load under Basalt 0.9.0 (52 GiB split GPU+RAM) but the engine refuses the first request: <code>the KV cells could not be mapped</code> — tried int8/fp8, 4–8 GB reserve, expert-cache and kv-pool full. The <b>antirez</b> GGUF (36.3 GB) uses arch <code>mistral5</code>, unknown to llama.cpp b13526 (only <code>nemochonk</code>): a newer build is needed. Neither enters the table.')</p></div>
+</section>
+
 <section id="recap">
-<h2><span class="num">3</span>All models tested so far</h2>
+<h2><span class="num">4</span>All models tested so far</h2>
 <p class="dek">Recap of previously published numbers plus the newcomer. Same suite, same machine: RTX 5090 32 GB, i9-13900K, 64 GB DDR5.</p>
 <div class="panel"><table>
 <tr><th>Model / engine</th><th>AIME-20</th><th>Tool calls 9</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>Notes</th></tr>
@@ -172,6 +214,6 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 </section>
 
 <footer>
-Raw data: <code>H:\AI\Report\mistral5-nano\</code> (JSON) and build.py in this repo. Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 19 December 2026.
+Raw data: <code>H:\AI\Report\mistral5-nano\</code> and <code>H:\AI\Report\mistral5-iq2xxs|iq2xs|q2k|q2kxl\</code> (JSON) and build.py in this repo. Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 20 December 2026.
 </footer>
 </div></body></html>
