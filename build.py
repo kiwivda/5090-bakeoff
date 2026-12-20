@@ -385,51 +385,51 @@ try:
 except Exception:
     pass
 
-# id, famiglia, quant, creatore, censura, kv, ctx, vram_need, ram_need, vram_used_fb, ram_used_fb, files
+# id, famiglia, motore, quant, creatore, censura, kv, ctx, vram_need, ram_need, vram_used_fb, ram_used_fb, files
 LB_ROWS = [
-    ("qwen4-35b", "Qwen4-35B-A3B", "NVFP4", "Qwen · pack jesdga", "Standard", "int8", 262144,
+    ("qwen4-35b", "Qwen4-35B-A3B", "Basalt 0.9.0", "NVFP4", "Qwen · pack jesdga", "Standard", "int8", 262144,
      19.1, 22.6, 20.7, 26.9,
      ["qwen-engines/aime_basalt_q35_xhigh.json", "qwen-engines/toolcall_basalt_q35_xhigh.json", "qwen-engines/bench_basalt_q35.json"]),
-    ("qwen4-abl", "Qwen4-35B-A3B", "NVFP4", "SC117 (abliterated)", "Abliterated", "int8", 262144,
+    ("qwen4-abl", "Qwen4-35B-A3B", "Basalt 0.9.0", "NVFP4", "SC117 (abliterated)", "Abliterated", "int8", 262144,
      19.1, 22.6, 20.9, 26.8,
      ["qwen-engines/aime_basalt_q4abl.json", "qwen-engines/toolcall_basalt_q4abl.json", "qwen-engines/bench_basalt_q4abl.json"]),
-    ("qwen38-27b", "Qwen3.8-27B", "QUASAR NVFP4", "Qwen QUASAR · pack jesdga", "Standard", "int8", 262144,
+    ("qwen38-27b", "Qwen3.8-27B", "Basalt 0.8.0", "QUASAR NVFP4", "Qwen QUASAR · pack jesdga", "Standard", "int8", 262144,
      16.0, 2.4, 19.0, 5.4,
      ["qwen-engines/aime_basalt_q27.json", "qwen-engines/toolcall_basalt_q27.json", "qwen-engines/bench_basalt_q27.json"]),
-    ("deepseek-v41", "DeepSeek V4.1 Flash 1214", "UD-IQ1_M", "Unsloth GGUF · pack jesdga", "Standard", "fp8", 131072,
+    ("deepseek-v41", "DeepSeek V4.1 Flash 1214", "Basalt 0.8.0", "UD-IQ1_M", "Unsloth GGUF · pack jesdga", "Standard", "fp8", 131072,
      12.3, 11.9, 12.3, 11.9,
      ["deepseek-1214-data/aime_iq1m_final.json", "deepseek-1214-data/toolcall_iq1m.json"]),
-    ("mistral5-basalt", "Mistral 5 Nano 95B-A7B", "MXFP4", "jesdga", "Standard", "int8", 32768,
+    ("mistral5-basalt", "Mistral 5 Nano 95B-A7B", "Basalt 0.10.0", "MXFP4", "jesdga", "Standard", "int8", 32768,
      18.2, 33.8, 20.8, 36.6,
      ["mistral5-basalt/aime_basalt.json", "mistral5-basalt/toolcall_basalt.json", "mistral5-basalt/bench_basalt.json"]),
-    ("mistral5-heretic", "Mistral 5 Nano 95B-A7B", "MXFP4", "L3Digital (Heretic)", "Abliterated", "int8", 32768,
+    ("mistral5-heretic", "Mistral 5 Nano 95B-A7B", "Basalt 0.10.0", "MXFP4", "L3Digital (Heretic)", "Abliterated", "int8", 32768,
      18.2, 33.8, 20.8, 36.6,
      ["mistral5-heretic/aime_heretic.json", "mistral5-heretic/toolcall_heretic.json", "mistral5-heretic/bench_heretic.json"]),
-    ("mistral5-unc", "Mistral 5 Nano 95B-A7B", "MXFP4 + MTP", "samurai-hps (Uncensored)", "Uncensored", "int8", 32768,
+    ("mistral5-unc", "Mistral 5 Nano 95B-A7B", "Basalt 0.10.0", "MXFP4 + MTP", "samurai-hps (Uncensored)", "Uncensored", "int8", 32768,
      18.2, 33.8, 20.8, 36.6,
      ["mistral5-unc/aime_unc.json", "mistral5-unc/toolcall_unc.json", "mistral5-unc/bench_unc.json"]),
-    ("mistral5-nano", "Mistral 5 Nano 95B-A7B", "IQ3_M", "grokked-it", "Standard", "q8_0/q8_0", 32768,
+    ("mistral5-nano", "Mistral 5 Nano 95B-A7B", "llama.cpp b13504", "IQ3_M", "grokked-it", "Standard", "q8_0/q8_0", 32768,
      24.1, 17.5, 29.3, 18.0,
      ["mistral5-nano/aime_llama_iq3m.json", "mistral5-nano/toolcall_llama_iq3m.json", "mistral5-nano/bench_llama_iq3m.json"]),
-    ("mistral5-abl", "Mistral 5 Nano 95B-A7B", "IQ3_M", "grokked-it (abliterated)", "Abliterated", "q8_0/q8_0", 32768,
+    ("mistral5-abl", "Mistral 5 Nano 95B-A7B", "llama.cpp b13504", "IQ3_M", "grokked-it (abliterated)", "Abliterated", "q8_0/q8_0", 32768,
      24.1, 17.5, 29.3, 18.1,
      ["mistral5-nano/aime_abl_llama_iq3m.json", "mistral5-nano/toolcall_abl_llama_iq3m.json", "mistral5-nano/bench_abl_llama_iq3m.json"]),
-    ("mistral5-iq2xxs", "Mistral 5 Nano 95B-A7B", "UD-IQ2_XXS", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
+    ("mistral5-iq2xxs", "Mistral 5 Nano 95B-A7B", "llama.cpp b13526", "UD-IQ2_XXS", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
      29.5, 4.3, 29.5, 4.3,
      ["mistral5-iq2xxs/aime_iq2xxs.json", "mistral5-iq2xxs/toolcall_iq2xxs.json", "mistral5-iq2xxs/bench_iq2xxs.json"]),
-    ("mistral5-iq2xs", "Mistral 5 Nano 95B-A7B", "UD-IQ2_XS", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
+    ("mistral5-iq2xs", "Mistral 5 Nano 95B-A7B", "llama.cpp b13526", "UD-IQ2_XS", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
      32.2, 6.4, 29.4, 6.4,
      ["mistral5-iq2xs/aime_iq2xs.json", "mistral5-iq2xs/toolcall_iq2xs.json", "mistral5-iq2xs/bench_iq2xs.json"]),
-    ("mistral5-q2k", "Mistral 5 Nano 95B-A7B", "UD-Q2_K", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
+    ("mistral5-q2k", "Mistral 5 Nano 95B-A7B", "llama.cpp b13526", "UD-Q2_K", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
      35.4, 9.6, 29.6, 9.6,
      ["mistral5-q2k/aime_q2k.json", "mistral5-q2k/toolcall_q2k.json", "mistral5-q2k/bench_q2k.json"]),
-    ("mistral5-q2kxl", "Mistral 5 Nano 95B-A7B", "UD-Q2_K_XL", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
+    ("mistral5-q2kxl", "Mistral 5 Nano 95B-A7B", "llama.cpp b13526", "UD-Q2_K_XL", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
      39.7, 15.1, 29.3, 15.1,
      ["mistral5-q2kxl/aime_q2kxl.json", "mistral5-q2kxl/toolcall_q2kxl.json", "mistral5-q2kxl/bench_q2kxl.json"]),
-    ("muse-glimmer", "Muse Glimmer 1.5 30B", "QAT INT4 Q4_K", "Meta (meta-models QAT)", "Standard", "q8_0/q8_0", 32768,
+    ("muse-glimmer", "Muse Glimmer 1.5 30B", "llama.cpp b13526", "QAT INT4 Q4_K", "Meta (meta-models QAT)", "Standard", "q8_0/q8_0", 32768,
      16.2, 14.6, 16.9, 14.6,
      ["muse-glimmer/aime_std.json", "muse-glimmer/toolcall_std.json", "muse-glimmer/bench_std.json"]),
-    ("muse-glimmer-abl", "Muse Glimmer 1.5 30B", "Q4_K_M", "mrfakename (abliterated)", "Abliterated", "q8_0/q8_0", 32768,
+    ("muse-glimmer-abl", "Muse Glimmer 1.5 30B", "llama.cpp b13526", "Q4_K_M", "mrfakename (abliterated)", "Abliterated", "q8_0/q8_0", 32768,
      17.3, 15.8, 17.8, 15.8,
      ["muse-glimmer-abl/aime_abl.json", "muse-glimmer-abl/toolcall_abl.json", "muse-glimmer-abl/bench_abl.json"]),
 ]
@@ -464,7 +464,7 @@ def _lb_rates(rels):
 
 
 LEADER = []
-for (_id, _fam, _q, _cr, _ce, _kv, _ctx, _nv, _nr, _uv, _ur, _files) in LB_ROWS:
+for (_id, _fam, _eng, _q, _cr, _ce, _kv, _ctx, _nv, _nr, _uv, _ur, _files) in LB_ROWS:
     _pre, _dec = _lb_rates(_files)
     _m = LB_MEAS.get(_id) or {}
     if _m.get("ok"):
@@ -472,7 +472,7 @@ for (_id, _fam, _q, _cr, _ce, _kv, _ctx, _nv, _nr, _uv, _ur, _files) in LB_ROWS:
             _uv = round(_m["gpu_delta_gib"], 1)
         if _m.get("ram_delta_gib") is not None:
             _ur = round(_m["ram_delta_gib"], 1)
-    LEADER.append(dict(id=_id, family=_fam, quant=_q, creator=_cr, censure=_ce, kv=_kv, ctx=_ctx,
+    LEADER.append(dict(id=_id, family=_fam, engine=_eng, quant=_q, creator=_cr, censure=_ce, kv=_kv, ctx=_ctx,
                        vneed=_nv, rneed=_nr, vused=_uv, rused=_ur,
                        pre_avg=(sum(_pre) / len(_pre)) if _pre else None,
                        pre_max=max(_pre) if _pre else None,
@@ -480,22 +480,22 @@ for (_id, _fam, _q, _cr, _ce, _kv, _ctx, _nv, _nr, _uv, _ur, _files) in LB_ROWS:
                        dec_max=max(_dec) if _dec else None,
                        nreq=len(_pre)))
 
-LB_COLS = ["family", "quant", "creator", "censure", "kv", "ctx", "vram", "ram", "pre_avg", "pre_max", "dec_avg", "dec_max"]
-LB_TYPES = ["txt", "txt", "txt", "txt", "txt", "num", "num", "num", "num", "num", "num", "num"]
+LB_COLS = ["family", "engine", "quant", "creator", "censure", "kv", "ctx", "vram", "ram", "pre_avg", "pre_max", "dec_avg", "dec_max"]
+LB_TYPES = ["txt", "txt", "txt", "txt", "txt", "txt", "num", "num", "num", "num", "num", "num", "num"]
 LB_LABELS = {
-    "it": ["Famiglia modello", "Quantizzazione", "Creatore dei quant", "Censura", "KV cache", "Lunghezza contesto",
+    "it": ["Famiglia modello", "Motore di inferenza", "Quantizzazione", "Creatore dei quant", "Censura", "KV cache", "Lunghezza contesto",
            "VRAM necessaria / occupata (GiB)", "RAM necessaria / occupata (GiB)",
            "Velocità Prefill Media (tok/s)", "Velocità Prefill Massima (tok/s)",
            "Velocità Decode Media (tok/s)", "Velocità Decode Max (tok/s)"],
-    "en": ["Model family", "Quantization", "Quant creator", "Censorship", "KV cache", "Context length",
+    "en": ["Model family", "Inference engine", "Quantization", "Quant creator", "Censorship", "KV cache", "Context length",
            "VRAM needed / used (GiB)", "RAM needed / used (GiB)",
            "Avg prefill speed (tok/s)", "Max prefill speed (tok/s)",
            "Avg decode speed (tok/s)", "Max decode speed (tok/s)"],
 }
 LB_HINTS = {
-    "it": ["es. Mistral", "es. MXFP4", "es. Zapdev", "es. Standard", "es. int8", "es. >131000",
+    "it": ["es. Mistral", "es. Basalt", "es. MXFP4", "es. Zapdev", "es. Standard", "es. int8", "es. >131000",
            "es. >20", "es. >20", "", "", "", ""],
-    "en": ["e.g. Mistral", "e.g. MXFP4", "e.g. Zapdev", "e.g. Standard", "e.g. int8", "e.g. >131000",
+    "en": ["e.g. Mistral", "e.g. Basalt", "e.g. MXFP4", "e.g. Zapdev", "e.g. Standard", "e.g. int8", "e.g. >131000",
            "e.g. >20", "e.g. >20", "", "", "", ""],
 }
 
@@ -541,6 +541,7 @@ def leader_rows(lang):
     for d in LEADER:
         tds = []
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["family"].lower()), html.escape(d["family"])))
+        tds.append('<td data-v="%s">%s</td>' % (html.escape(d["engine"].lower()), html.escape(d["engine"])))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["quant"].lower()), html.escape(d["quant"])))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["creator"].lower()), html.escape(d["creator"])))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["censure"].lower()), html.escape(d["censure"])))
@@ -816,7 +817,7 @@ def page(lang):
 </thead>
 <tbody id="lbbody">
 {leader_rows(lang)}
-<tr id="lbempty" class="lbempty" style="display:none"><td colspan="12">{"Nessun modello corrisponde ai filtri." if it else "No model matches the filters."}</td></tr>
+<tr id="lbempty" class="lbempty" style="display:none"><td colspan="13">{"Nessun modello corrisponde ai filtri." if it else "No model matches the filters."}</td></tr>
 </tbody>
 </table></div>
 <p class="lblegend">{("<b>Come leggere i numeri.</b> <i>Velocità</i>: media aritmetica e picco per richiesta sulle 32 misure della suite (AIME-20 + tool-call 9 + batteria lite; DeepSeek 29, senza batteria lite). <i>VRAM / RAM necessaria / occupata</i>: <b>necessaria</b> = quota pianificata per i pesi al contesto di prova (pesi totali del quant per i llama.cpp che sbordano); <b>occupata</b> = memoria realmente occupata a modello carico, delta misurato sulla macchina il 20/12/2026. KV cache e contesto sono quelli usati nei test." if it else "<b>How to read the numbers.</b> <i>Speed</i>: arithmetic mean and per-request peak over the suite's 32 measurements (AIME-20 + tool calls 9 + lite battery; DeepSeek 29, no lite battery). <i>VRAM / RAM needed / used</i>: <b>needed</b> = planned footprint for the weights at the test context (total quant weights for llama.cpp models that spill); <b>used</b> = memory actually occupied with the model loaded, delta measured on the machine on 20/12/2026. KV cache and context are the ones used in the tests. Shift+click a header to remove a sort key.")}</p>
