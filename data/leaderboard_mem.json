@@ -169,5 +169,31 @@
    "[server] loaded   39.5GiB 16.7s  cuda0=4.3GiB ram=35.2GiB"
   ],
   "note": "misura con placement 18.3 GiB experts (reserve 5000/5400, GPU desktop scarica) - stato identico per i 3 pack"
+ },
+ "muse-glimmer": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 41.0,
+  "gpu_used_mib": 19812.5,
+  "gpu_base_mib": 2484.0,
+  "gpu_delta_gib": 16.92,
+  "ram_avail_gib": 28.69,
+  "ram_base_avail_gib": 43.31,
+  "ram_delta_gib": 14.62,
+  "log": [],
+  "note": "llama.cpp b13526, 32K ctx, KV q8_0/q8_0; misura con desktop/browser aperti (baseline GPU 2484 MiB)"
+ },
+ "muse-glimmer-abl": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 36.0,
+  "gpu_used_mib": 20648.0,
+  "gpu_base_mib": 2400.0,
+  "gpu_delta_gib": 17.82,
+  "ram_avail_gib": 28.71,
+  "ram_base_avail_gib": 44.48,
+  "ram_delta_gib": 15.77,
+  "log": [],
+  "note": "llama.cpp b13526, 32K ctx, KV q8_0/q8_0; baseline GPU 2400 MiB"
  }
 }

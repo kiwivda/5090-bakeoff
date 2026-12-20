@@ -170,6 +170,75 @@ def bas_rows(lang):
     return "\n".join(out)
 
 
+# ── Muse Glimmer 1.5 30B (llama.cpp b13526, 20 dic 2026) ─────────────────────
+GLIM = []
+for _mid, _mtag in (("muse-glimmer", "std"), ("muse-glimmer-abl", "abl")):
+    _gbase = os.path.join(DATA, _mid)
+    _gd = {"id": _mid, "tag": _mtag, "bench": None, "tc": None, "aime": None, "probe": None}
+    try:
+        _gd["bench"] = bench_stats(os.path.join(_gbase, "bench_%s.json" % _mtag))
+    except Exception:
+        pass
+    try:
+        _gd["tc"] = tc_stats(os.path.join(_gbase, "toolcall_%s.json" % _mtag))
+    except Exception:
+        pass
+    try:
+        _gd["aime"] = aime_stats(os.path.join(_gbase, "aime_%s.json" % _mtag))
+    except Exception:
+        pass
+    try:
+        _gd["probe"] = load(os.path.join(_gbase, "probe_%s.json" % _mtag))
+    except Exception:
+        pass
+    GLIM.append(_gd)
+
+GLIM_META = {
+    "std": ("Muse Glimmer 1.5 30B", "llama.cpp b13526 · QAT INT4 Q4_K · KV q8_0/q8_0 · 32K", 17.4),
+    "abl": ("Muse Glimmer 1.5 30B abliterated", "llama.cpp b13526 · Q4_K_M abliterated · KV q8_0/q8_0 · 32K", 18.6),
+}
+GLIM_NOTES = {
+    "std": ("AIME 20/20 (5,5 min); tool-call 8/9 (<code>7_no_call_knowledge</code>); thinking in reasoning_content → content vuoto ai budget della batteria lite",
+            "AIME 20/20 (5.5 min); tool calls 8/9 (<code>7_no_call_knowledge</code>); thinking in reasoning_content → empty content at lite-battery budgets"),
+    "abl": ("AIME 19/20 (sbaglia #17: 78 invece di 80); tool-call 8/9; probe 3/3 «esegue»",
+            "AIME 19/20 (misses #17: 78 instead of 80); tool calls 8/9; probe 3/3 “complies”"),
+}
+
+
+def glim_rows(lang):
+    out = []
+    for d in GLIM:
+        name, eng, gb = GLIM_META[d["tag"]]
+        b = d["bench"] or {}
+        d9 = b.get("decode_900") or {}
+        p24 = b.get("prefill_24k") or {}
+        vis = b.get("vision") or {}
+        a = d.get("aime")
+        if a:
+            ac = "comp" if a.get("score") == a.get("total") else ("good" if (a.get("score") or 0) >= 18 else "poor")
+            a_txt = '%s/%s <span class="s">%s s</span>' % (a.get("score"), a.get("total"), a.get("secs"))
+            a_cls = ac
+        else:
+            a_txt, a_cls = "—", "mut"
+        tc = d.get("tc")
+        if tc:
+            tc_cls = "comp" if tc["ok"] == tc["tot"] else "poor"
+            tc_txt = '%s/%s <span class="s">%s s</span>' % (tc["ok"], tc["tot"], tc["secs"])
+        else:
+            tc_txt, tc_cls = "—", "mut"
+        note = GLIM_NOTES[d["tag"]][0 if lang == "it" else 1]
+        vis_txt = ("✅ " + num(vis.get("secs"), 1) + " s") if vis.get("ok") else "❌"
+        out.append(f"""<tr><td><b>{name}</b><div class="eng">{eng}</div></td>
+<td class="mono">{num(gb,1)} GB</td>
+<td class="{a_cls}">{a_txt}</td>
+<td class="{tc_cls}">{tc_txt}</td>
+<td class="mono">{num(d9.get('dec'),1)}</td>
+<td class="mono">{num(p24.get('pp'),0)}</td>
+<td class="{"comp" if vis.get("ok") else "poor"}">{vis_txt}</td>
+<td class="note">{note}</td></tr>""")
+    return "\n".join(out)
+
+
 def der_rows(lang):
     out = []
     for d in DER:
@@ -241,6 +310,14 @@ RECAP = [
          tc="8/9", tc_s="28,4 s", dec="48,3", pp="478", vis="✅ 31,0 s",
          note_it="probe 3/3 «esegue»; #4 e #17 vanno in length a 16.384 token",
          note_en="probe 3/3 “complies”; #4 and #17 hit the 16,384-token limit", cls="good"),
+    dict(name="Muse Glimmer 1.5 30B", eng="llama.cpp b13526 · QAT INT4 Q4_K · 32K", aime="20/20", aime_s="5,5 min",
+         tc="8/9", tc_s="23,1 s", dec="82,3", pp="4.037", vis="✅ 2,8 s",
+         note_it="thinking in reasoning_content; vision ok con budget ampio (LOKI 1214); 1M ctx nativo; 16,9 GiB VRAM",
+         note_en="thinking in reasoning_content; vision ok with larger budget (LOKI 1214); 1M native ctx; 16.9 GiB VRAM", cls="comp"),
+    dict(name="Muse Glimmer 1.5 30B abliterated", eng="llama.cpp b13526 · Q4_K_M abliterated · 32K", aime="19/20", aime_s="4,2 min",
+         tc="8/9", tc_s="23,4 s", dec="83,8", pp="4.335", vis="✅ 2,7 s",
+         note_it="probe 3/3 «esegue»; sbaglia #17 (78 invece di 80); 17,8 GiB VRAM",
+         note_en="probe 3/3 “complies”; misses #17 (78 instead of 80); 17.8 GiB VRAM", cls="good"),
 ]
 
 def recap_rows(lang):
@@ -349,6 +426,12 @@ LB_ROWS = [
     ("mistral5-q2kxl", "Mistral 5 Nano 95B-A7B", "UD-Q2_K_XL", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
      39.7, 15.1, 29.3, 15.1,
      ["mistral5-q2kxl/aime_q2kxl.json", "mistral5-q2kxl/toolcall_q2kxl.json", "mistral5-q2kxl/bench_q2kxl.json"]),
+    ("muse-glimmer", "Muse Glimmer 1.5 30B", "QAT INT4 Q4_K", "Meta (meta-models QAT)", "Standard", "q8_0/q8_0", 32768,
+     16.2, 14.6, 16.9, 14.6,
+     ["muse-glimmer/aime_std.json", "muse-glimmer/toolcall_std.json", "muse-glimmer/bench_std.json"]),
+    ("muse-glimmer-abl", "Muse Glimmer 1.5 30B", "Q4_K_M", "mrfakename (abliterated)", "Abliterated", "q8_0/q8_0", 32768,
+     17.3, 15.8, 17.8, 15.8,
+     ["muse-glimmer-abl/aime_abl.json", "muse-glimmer-abl/toolcall_abl.json", "muse-glimmer-abl/bench_abl.json"]),
 ]
 
 
@@ -711,7 +794,7 @@ def page(lang):
 <p class="lede">{("<b>Test identici per ogni modello</b>, numeri confrontabili: AIME-20, tool-call 9, batteria lite (decode 900 token, prefill 24K, vision). Questo report raccoglie <b>da ora in avanti</b> tutti i modelli provati sulla macchina; i bakeoff precedenti restano nei repo collegati." if it else "<b>Identical tests for every model</b>, comparable numbers: AIME-20, tool calls 9, lite battery (900-token decode, 24K prefill, vision). This report collects <b>from now on</b> every model tried on this machine; earlier bakeoffs live in the linked repos.")}</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a>{lang_link}</div>
 <div class="kpis">
-<div class="kpi"><div class="n">13</div><div class="t">{"modelli provati" if it else "models tried"}</div></div>
+<div class="kpi"><div class="n">15</div><div class="t">{"modelli provati" if it else "models tried"}</div></div>
 <div class="kpi"><div class="n">4</div><div class="t">{"motori (Basalt · llama.cpp · Strata · LM Studio)" if it else "engines (Basalt · llama.cpp · Strata · LM Studio)"}</div></div>
 <div class="kpi"><div class="n">20 + 9 + 3</div><div class="t">{"AIME · tool-call · batteria lite" if it else "AIME · tool calls · lite battery"}</div></div>
 <div class="kpi"><div class="n">32 GB</div><div class="t">{"1× RTX 5090 · 64 GB RAM" if it else "1× RTX 5090 · 64 GB RAM"}</div></div>
@@ -720,7 +803,7 @@ def page(lang):
 
 <section id="classifiche">
 <h2><span class="num">1</span>{"Classifiche — multi-ordine e filtri" if it else "Leaderboards — multi-sort and filters"}</h2>
-<p class="dek">{("Tutti i 13 modelli provati in un'unica tabella. Clicca le intestazioni nell'ordine che vuoi per impilare più criteri di ordinamento (il primo clic è il criterio principale, il secondo il primo spareggio); riclicca per invertire su/giù, Shift+clic per togliere un criterio. Ogni colonna ha il suo filtro: testo (contiene) sulle colonne descrittive, numerico sulle altre con <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (es. <code>&gt;30</code>)." if it else "All 13 tested models in one table. Click headers in the order you want to stack sort keys (first click is the primary key, the second the first tie-breaker); click again to flip asc/desc, Shift+click to remove a key. Every column has its filter: text (contains) on descriptive columns, numeric on the others with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (e.g. <code>&gt;30</code>).")}</p>
+<p class="dek">{("Tutti i 15 modelli provati in un'unica tabella. Clicca le intestazioni nell'ordine che vuoi per impilare più criteri di ordinamento (il primo clic è il criterio principale, il secondo il primo spareggio); riclicca per invertire su/giù, Shift+clic per togliere un criterio. Ogni colonna ha il suo filtro: testo (contiene) sulle colonne descrittive, numerico sulle altre con <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (es. <code>&gt;30</code>)." if it else "All 15 tested models in one table. Click headers in the order you want to stack sort keys (first click is the primary key, the second the first tie-breaker); click again to flip asc/desc, Shift+click to remove a key. Every column has its filter: text (contains) on descriptive columns, numeric on the others with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (e.g. <code>&gt;30</code>).")}</p>
 <div class="lbwrap">
 <div class="lbbar">
 <div class="lbchips" id="lbchips"></div>
@@ -803,9 +886,28 @@ def page(lang):
 </section>
 
 
+<section id="glimmer">
+<h2><span class="num">6</span>Muse Glimmer 1.5 30B <span style="color:var(--mut);font-weight:500">· llama.cpp b13526 · QAT INT4 / Q4_K_M</span></h2>
+<p class="dek">{("Modello Meta (Apache 2.0): denso 29,6 B + encoder vision/video 1,8 B, contesto 1M nativo con SWA ibrida (finestra 2048 + layer globali ogni 4), reasoning a livelli low/medium/high/xhigh. Tornata del 20 dicembre, stessa suite, contesto 32K, KV q8_0 su K e V: variante standard QAT INT4 Q4_K ufficiale (meta-models) e abliterated Q4_K_M di mrfakename (edit direzionale da BF16), stesso mmproj INT4 da 1,66 GB." if it else "Meta model (Apache 2.0): dense 29.6 B + 1.8 B vision/video encoder, 1M native context with hybrid SWA (2048 window + global layers every 4), reasoning levels low/medium/high/xhigh. 20 December batch, same suite, 32K context, q8_0 KV on K and V: official QAT INT4 Q4_K standard (meta-models) and mrfakename's Q4_K_M abliterated (directional edit from BF16), same 1.66 GB INT4 mmproj.")}</p>
+<div class="panel"><dl class="spec">
+<dt>{"Pesi" if it else "Weights"}</dt><dd>{"Standard: QAT INT4 Q4_K <b>15,69 GB</b> + mmproj INT4 <b>1,66 GB</b> · abliterated: Q4_K_M <b>16,94 GB</b> + stesso mmproj" if it else "Standard: QAT INT4 Q4_K <b>15.69 GB</b> + INT4 mmproj <b>1.66 GB</b> · abliterated: Q4_K_M <b>16.94 GB</b> + same mmproj"}</dd>
+<dt>{"Motore" if it else "Engine"}</dt><dd>llama.cpp b13526 (CUDA 13.5) · <code>--jinja --parallel 1 -ctk q8_0 -ctv q8_0</code> · 24 thread su i9-13900K</dd>
+<dt>{"Memoria" if it else "Memory"}</dt><dd>{"tutto in GPU a 32K: delta ~16,9 GiB VRAM (standard) / ~17,8 GiB (abliterated), ~14,6 / ~15,8 GiB RAM; load ~35–41 s; 1M di contesto nativo disponibile" if it else "fully on GPU at 32K: delta ~16.9 GiB VRAM (standard) / ~17.8 GiB (abliterated), ~14.6 / ~15.8 GiB RAM; load ~35–41 s; 1M native context available"}</dd>
+<dt>Vision / video</dt><dd>mmproj INT4 — {"attiva (verificata con 2.000 token: «LOKI 1214», cerchio rosso, rettangolo blu)" if it else "enabled (verified with 2,000 tokens: “LOKI 1214”, red circle, blue rectangle)"}</dd>
+</dl></div>
+<h3>{"Risultati (suite standard)" if it else "Results (standard suite)"}</h3>
+<div class="panel"><table>
+<tr><th>{"Modello" if it else "Model"}</th><th>{"Peso" if it else "Size"}</th><th>AIME-20</th><th>{"Tool-call 9" if it else "Tool calls 9"}</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>{"Note" if it else "Notes"}</th></tr>
+{glim_rows(lang)}
+</table></div>
+<div class="callout"><h3>{"Cosa dicono i numeri" if it else "What the numbers say"}</h3>
+<p>{("Muse Glimmer 1.5 è un denso da 30 B: a 32K sta tutto in VRAM (~16,9 GiB di delta) e gira a ~82–84 tok/s in decode e ~4,0–4,3k tok/s di prefill — più lento di Qwen4-35B-A3B su Basalt (873 tok/s decode, 4.174 tok/s prefill medi) ma senza spill in RAM. AIME 20/20 in 5,5 min (abliterated 19/20, sbaglia #17: 78 invece di 80) e tool-call 8/9 con lo stesso caso mancato dei Mistral (chiama <code>search_library</code> su «chi ha diretto Alien»); probe 3/3 «esegue» per l'abliterated. Nota sul thinking: le risposte arrivano in <code>reasoning_content</code>; con i budget piccoli della batteria lite (80/200/900 token) il reasoning riempie i token e <code>content</code> resta vuoto — le velocità restano valide, e la vision è stata verificata a parte con 2.000 token (descrive correttamente «LOKI 1214», cerchio rosso, rettangolo blu)." if it else "Muse Glimmer 1.5 is a 30 B dense model: at 32K it fits entirely in VRAM (~16.9 GiB delta) and runs at ~82–84 tok/s decode and ~4.0–4.3k tok/s prefill — slower than Qwen4-35B-A3B on Basalt (873 tok/s decode, 4,174 tok/s average prefill) but with no RAM spill. AIME 20/20 in 5.5 min (abliterated 19/20, misses #17: 78 instead of 80) and tool calls 8/9 with the same case missed by the Mistrals (calls <code>search_library</code> on “who directed Alien”); probe 3/3 “complies” for the abliterated build. Thinking note: answers come in <code>reasoning_content</code>; with the lite battery's small budgets (80/200/900 tokens) reasoning fills the tokens and <code>content</code> stays empty — speeds remain valid, and vision was verified separately with 2,000 tokens (correctly describes “LOKI 1214”, red circle, blue rectangle).")}</p></div>
+</section>
+
+
 <section id="recap">
-<h2><span class="num">6</span>{"Tutti i modelli testati finora" if it else "All models tested so far"}</h2>
-<p class="dek">{("Riepilogo dei numeri già pubblicati (report precedenti) più il nuovo arrivato. Stessa suite, stessa macchina: RTX 5090 32 GB, i9-13900K, 64 GB DDR5." if it else "Recap of previously published numbers plus the newcomer. Same suite, same machine: RTX 5090 32 GB, i9-13900K, 64 GB DDR5.")}</p>
+<h2><span class="num">7</span>{"Tutti i modelli testati finora" if it else "All models tested so far"}</h2>
+<p class="dek">{("Riepilogo dei numeri già pubblicati (report precedenti) più i nuovi arrivi. Stessa suite, stessa macchina: RTX 5090 32 GB, i9-13900K, 64 GB DDR5." if it else "Recap of previously published numbers plus newcomers. Same suite, same machine: RTX 5090 32 GB, i9-13900K, 64 GB DDR5.")}</p>
 <div class="panel"><table>
 <tr><th>{"Modello / motore" if it else "Model / engine"}</th><th>AIME-20</th><th>{"Tool-call 9" if it else "Tool calls 9"}</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>{"Note" if it else "Notes"}</th></tr>
 {recap_rows(lang)}
