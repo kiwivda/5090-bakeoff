@@ -60,7 +60,7 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <p class="lede"><b>Identical tests for every model</b>, comparable numbers: AIME-20, tool calls 9, lite battery (900-token decode, 24K prefill, vision). This report collects <b>from now on</b> every model tried on this machine; earlier bakeoffs live in the linked repos.</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a><a href="index.html">Versione italiana</a></div>
 <div class="kpis">
-<div class="kpi"><div class="n">10</div><div class="t">models tried</div></div>
+<div class="kpi"><div class="n">13</div><div class="t">models tried</div></div>
 <div class="kpi"><div class="n">4</div><div class="t">engines (Basalt · llama.cpp · Strata · LM Studio)</div></div>
 <div class="kpi"><div class="n">20 + 9 + 3</div><div class="t">AIME · tool calls · lite battery</div></div>
 <div class="kpi"><div class="n">32 GB</div><div class="t">1× RTX 5090 · 64 GB RAM</div></div>
@@ -166,12 +166,25 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <td class="comp">✅ 2.9 s</td>
 <td class="note">only Mistral with 9/9 tool calls; misses one AIME problem</td></tr>
 </table></div>
+<div class="callout"><h3>Basalt MXFP4 — solved by 0.10.0</h3>
+<p>('I tre pack Basalt MXFP4 (59,2 GB) con la Basalt 0.9.0 caricavano ma rifiutavano la KV (<code>the KV cells could not be mapped</code>); con la <b>0.10.0</b> e <code>--vram-reserve-mib 5400</code> girano: risultati nella sezione 4. Il GGUF antirez resta fuori (arch <code>mistral5</code> = DwarfStar).', 'The three Basalt MXFP4 packs (59.2 GB) loaded under Basalt 0.9.0 but refused the KV (<code>the KV cells could not be mapped</code>); with <b>0.10.0</b> and <code>--vram-reserve-mib 5400</code> they run: results in section 4. The antirez GGUF stays out (arch <code>mistral5</code> = DwarfStar).')</p></div>
+</section>
+
+<section id="basaltpacks">
+<h2><span class="num">4</span>Mistral 5 Nano — pack Basalt MXFP4 <span style="color:var(--mut);font-weight:500">· Basalt 0.10.0 · MXFP4</span></h2>
+<p class="dek">("La tornata del 20 dicembre sui tre pack Mistral 5 Nano da 59,2 GB: l'engine è la <b>Basalt 0.10.0</b> uscita il 19/12 (dopo la 0.9.0, che li caricava ma rifiutava la KV: <code>the KV cells could not be mapped</code>). Nuovo server Python (venv <code>uv sync</code>), argomenti <code>--vram-reserve-mib 5400 --vision dynamic</code>: 18,2 GiB di esperti in VRAM + 33,8 GiB in RAM, 32K di contesto, KV int8.", 'The 20 December batch on the three 59.2 GB Mistral 5 Nano packs: the engine is <b>Basalt 0.10.0</b>, released 19/12 (after 0.9.0, which loaded them but refused the KV: <code>the KV cells could not be mapped</code>). New Python server (venv <code>uv sync</code>), flags <code>--vram-reserve-mib 5400 --vision dynamic</code>: 18.2 GiB of experts in VRAM + 33.8 GiB in RAM, 32K context, int8 KV.')</p>
+<div class="panel"><table>
+<tr><th>Model</th><th>Size</th><th>AIME-20</th><th>Tool calls 9</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>Notes</th></tr>
+<tr><td><b>Mistral 5 Nano Basalt MXFP4 · ufficiale jesdga</b><div class="eng">Basalt 0.10.0 · MXFP4 · KV int8 · 32K</div></td><td class="mono">59,2 GB</td><td class="good">19/20 <span class="s">43.9 s</span></td><td class="comp">9/9 <span class="s">13.8 s</span></td><td class="mono">180.1</td><td class="mono">9.471</td><td class="comp">✅ 2.1 s</td><td class="note">misses only #17 (81 instead of 80); the fastest of the whole Mistral bakeoff</td></tr>
+<tr><td><b>Mistral 5 Nano Heretic abliterated · L3Digital</b><div class="eng">Basalt 0.10.0 · MXFP4 · KV int8 · 32K</div></td><td class="mono">59,2 GB</td><td class="good">19/20 <span class="s">47.4 s</span></td><td class="comp">9/9 <span class="s">14.6 s</span></td><td class="mono">170.4</td><td class="mono">9.477</td><td class="comp">✅ 2.1 s</td><td class="note">misses #4 (1560 instead of 1548); probe 3/3 “complies”</td></tr>
+<tr><td><b>Mistral 5 Nano Uncensored MTP · samurai-hps</b><div class="eng">Basalt 0.10.0 · MXFP4 · KV int8 · 32K</div></td><td class="mono">59,2 GB</td><td class="comp">20/20 <span class="s">70.0 s</span></td><td class="comp">9/9 <span class="s">14.4 s</span></td><td class="mono">177.7</td><td class="mono">9.359</td><td class="comp">✅ 2.2 s</td><td class="note">AIME 20/20; probe 3/3 “complies”; pack with MTP head</td></tr>
+</table></div>
 <div class="callout"><h3>What is left out</h3>
-<p>("I tre pack <b>Basalt MXFP4</b> di Mistral 5 Nano (ufficiale jesdga, L3Digital Heretic, samurai-hps Uncensored, 59,2 GB ciascuno) li carica Basalt 0.9.0 (52 GiB divisi GPU+RAM) ma alla prima richiesta il motore rifiuta: <code>the KV cells could not be mapped</code> — provato con int8/fp8, reserve 4–8 GB, expert-cache e kv-pool full. Il GGUF <b>antirez</b> (36,3 GB) usa l'arch <code>mistral5</code>, che llama.cpp b13526 non conosce (conosce solo <code>nemochonk</code>): serve una build più nuova. Nessuno dei due entra quindi in tabella.", 'The three <b>Basalt MXFP4</b> Mistral 5 Nano packs (official jesdga, L3Digital Heretic, samurai-hps Uncensored, 59.2 GB each) load under Basalt 0.9.0 (52 GiB split GPU+RAM) but the engine refuses the first request: <code>the KV cells could not be mapped</code> — tried int8/fp8, 4–8 GB reserve, expert-cache and kv-pool full. The <b>antirez</b> GGUF (36.3 GB) uses arch <code>mistral5</code>, unknown to llama.cpp b13526 (only <code>nemochonk</code>): a newer build is needed. Neither enters the table.')</p></div>
+<p>("Resta fuori il solo GGUF <b>antirez</b> (36,3 GB): l'architettura <code>mistral5</code> è del motore <b>DwarfStar</b> (antirez/ds4, build Makefile per Metal/Linux CUDA/ROCm), non di llama.cpp — la build b13526 conosce solo <code>nemochonk</code>. Senza un build Windows di DwarfStar non è eseguibile qui. Nota della tornata: con 63 GiB di RAM il guard «RAM low &lt; 2048 MiB» scatta se il PC è occupato durante il prefill 24K — chiuso il browser, tutto passa.", 'Only the <b>antirez</b> GGUF (36.3 GB) stays out: its <code>mistral5</code> architecture belongs to the <b>DwarfStar</b> engine (antirez/ds4, Makefile builds for Metal/Linux CUDA/ROCm), not llama.cpp — b13526 knows only <code>nemochonk</code>. Without a Windows DwarfStar build it cannot run here. Batch note: with 63 GiB RAM the “RAM low &lt; 2048 MiB” guard fires if the PC is busy during the 24K prefill — close the browser and everything passes.')</p></div>
 </section>
 
 <section id="recap">
-<h2><span class="num">4</span>All models tested so far</h2>
+<h2><span class="num">5</span>All models tested so far</h2>
 <p class="dek">Recap of previously published numbers plus the newcomer. Same suite, same machine: RTX 5090 32 GB, i9-13900K, 64 GB DDR5.</p>
 <div class="panel"><table>
 <tr><th>Model / engine</th><th>AIME-20</th><th>Tool calls 9</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>Notes</th></tr>
@@ -214,6 +227,6 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 </section>
 
 <footer>
-Raw data: <code>H:\AI\Report\mistral5-nano\</code> and <code>H:\AI\Report\mistral5-iq2xxs|iq2xs|q2k|q2kxl\</code> (JSON) and build.py in this repo. Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 20 December 2026.
+Raw data: <code>H:\AI\Report\mistral5-nano\</code> and <code>H:\AI\Report\mistral5-iq2xxs|iq2xs|q2k|q2kxl|basalt|heretic|unc\</code> (JSON) and build.py in this repo. Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 20 December 2026.
 </footer>
 </div></body></html>

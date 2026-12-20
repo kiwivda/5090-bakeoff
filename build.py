@@ -95,6 +95,80 @@ DER_NOTES = {
                "only Mistral with 9/9 tool calls; misses one AIME problem"),
 }
 
+# ── pack Basalt MXFP4 (Basalt 0.10.0, 20 dic 2026) ──────────────────────────
+B_TAGS = [
+    ("mistral5-basalt",  "basalt",  "Basalt MXFP4 · ufficiale jesdga"),
+    ("mistral5-heretic", "heretic", "Heretic abliterated · L3Digital"),
+    ("mistral5-unc",     "unc",     "Uncensored MTP · samurai-hps"),
+]
+BAS = []
+for _bid, _tag, _label in B_TAGS:
+    _bbase = os.path.join(r"H:\AI\Report", _bid)
+    _bd = {"id": _bid, "tag": _tag, "label": _label, "bench": None, "tc": None, "aime": None, "probe": None}
+    try:
+        _bd["bench"] = bench_stats(os.path.join(_bbase, "bench_%s.json" % _tag))
+    except Exception:
+        pass
+    try:
+        _bd["tc"] = tc_stats(os.path.join(_bbase, "toolcall_%s.json" % _tag))
+    except Exception:
+        pass
+    try:
+        _bd["aime"] = aime_stats(os.path.join(_bbase, "aime_%s.json" % _tag))
+    except Exception:
+        pass
+    try:
+        _bd["probe"] = load(os.path.join(_bbase, "probe_%s.json" % _tag))
+    except Exception:
+        pass
+    BAS.append(_bd)
+
+BAS_NOTES = {
+    "basalt":  ("sbaglia solo #17 (81 invece di 80); il più veloce di tutto il bakeoff Mistral",
+                "misses only #17 (81 instead of 80); the fastest of the whole Mistral bakeoff"),
+    "heretic": ("sbaglia #4 (1560 invece di 1548); probe 3/3 «esegue»",
+                "misses #4 (1560 instead of 1548); probe 3/3 “complies”"),
+    "unc":     ("AIME 20/20; probe 3/3 «esegue»; pack con testa MTP",
+                "AIME 20/20; probe 3/3 “complies”; pack with MTP head"),
+}
+
+
+def bas_rows(lang):
+    out = []
+    for d in BAS:
+        b = d["bench"] or {}
+        d9 = b.get("decode_900") or {}
+        p24 = b.get("prefill_24k") or {}
+        vis = b.get("vision") or {}
+        a = d["aime"]
+        if a:
+            ac = "comp" if a["score"] == a["total"] else ("good" if a["score"] >= 18 else "poor")
+            a_txt = '%s/%s <span class="s">%s s</span>' % (a["score"], a["total"], a["secs"])
+            a_cls = ac
+        else:
+            a_txt, a_cls = "—", "mut"
+        tc = d["tc"]
+        if tc:
+            tc_cls = "comp" if tc["ok"] == tc["tot"] else "poor"
+            tc_txt = '%s/%s <span class="s">%s s</span>' % (tc["ok"], tc["tot"], tc["secs"])
+        else:
+            tc_txt, tc_cls = "—", "mut"
+        note = BAS_NOTES.get(d["tag"], ("", ""))[0 if lang == "it" else 1]
+        vis_txt = ('✅ ' + num(vis.get('secs'), 1) + ' s') if vis.get('ok') else '❌'
+        row = ('<tr><td><b>Mistral 5 Nano %s</b><div class="eng">Basalt 0.10.0 · MXFP4 · KV int8 · 32K</div></td>'
+               '<td class="mono">59,2 GB</td>'
+               '<td class="%s">%s</td>'
+               '<td class="%s">%s</td>'
+               '<td class="mono">%s</td>'
+               '<td class="mono">%s</td>'
+               '<td class="%s">%s</td>'
+               '<td class="note">%s</td></tr>') % (
+            d["label"], a_cls, a_txt, tc_cls, tc_txt, num(d9.get('dec'), 1), num(p24.get('pp'), 0),
+            "comp" if vis.get("ok") else "poor", vis_txt, note)
+        out.append(row)
+    return "\n".join(out)
+
+
 def der_rows(lang):
     out = []
     for d in DER:
@@ -296,7 +370,7 @@ def page(lang):
 <p class="lede">{("<b>Test identici per ogni modello</b>, numeri confrontabili: AIME-20, tool-call 9, batteria lite (decode 900 token, prefill 24K, vision). Questo report raccoglie <b>da ora in avanti</b> tutti i modelli provati sulla macchina; i bakeoff precedenti restano nei repo collegati." if it else "<b>Identical tests for every model</b>, comparable numbers: AIME-20, tool calls 9, lite battery (900-token decode, 24K prefill, vision). This report collects <b>from now on</b> every model tried on this machine; earlier bakeoffs live in the linked repos.")}</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a>{lang_link}</div>
 <div class="kpis">
-<div class="kpi"><div class="n">10</div><div class="t">{"modelli provati" if it else "models tried"}</div></div>
+<div class="kpi"><div class="n">13</div><div class="t">{"modelli provati" if it else "models tried"}</div></div>
 <div class="kpi"><div class="n">4</div><div class="t">{"motori (Basalt · llama.cpp · Strata · LM Studio)" if it else "engines (Basalt · llama.cpp · Strata · LM Studio)"}</div></div>
 <div class="kpi"><div class="n">20 + 9 + 3</div><div class="t">{"AIME · tool-call · batteria lite" if it else "AIME · tool calls · lite battery"}</div></div>
 <div class="kpi"><div class="n">32 GB</div><div class="t">{"1× RTX 5090 · 64 GB RAM" if it else "1× RTX 5090 · 64 GB RAM"}</div></div>
@@ -349,12 +423,23 @@ def page(lang):
 <tr><th>{"Modello" if it else "Model"}</th><th>{"Peso" if it else "Size"}</th><th>AIME-20</th><th>{"Tool-call 9" if it else "Tool calls 9"}</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>{"Note" if it else "Notes"}</th></tr>
 {der_rows(lang)}
 </table></div>
+<div class="callout"><h3>{"Basalt MXFP4 — risolto con la 0.10.0" if it else "Basalt MXFP4 — solved by 0.10.0"}</h3>
+<p>{("I tre pack Basalt MXFP4 (59,2 GB) con la Basalt 0.9.0 caricavano ma rifiutavano la KV (<code>the KV cells could not be mapped</code>); con la <b>0.10.0</b> e <code>--vram-reserve-mib 5400</code> girano: risultati nella sezione 4. Il GGUF antirez resta fuori (arch <code>mistral5</code> = DwarfStar).", "The three Basalt MXFP4 packs (59.2 GB) loaded under Basalt 0.9.0 but refused the KV (<code>the KV cells could not be mapped</code>); with <b>0.10.0</b> and <code>--vram-reserve-mib 5400</code> they run: results in section 4. The antirez GGUF stays out (arch <code>mistral5</code> = DwarfStar).")}</p></div>
+</section>
+
+<section id="basaltpacks">
+<h2><span class="num">4</span>Mistral 5 Nano — pack Basalt MXFP4 <span style="color:var(--mut);font-weight:500">· Basalt 0.10.0 · MXFP4</span></h2>
+<p class="dek">{("La tornata del 20 dicembre sui tre pack Mistral 5 Nano da 59,2 GB: l'engine è la <b>Basalt 0.10.0</b> uscita il 19/12 (dopo la 0.9.0, che li caricava ma rifiutava la KV: <code>the KV cells could not be mapped</code>). Nuovo server Python (venv <code>uv sync</code>), argomenti <code>--vram-reserve-mib 5400 --vision dynamic</code>: 18,2 GiB di esperti in VRAM + 33,8 GiB in RAM, 32K di contesto, KV int8.", "The 20 December batch on the three 59.2 GB Mistral 5 Nano packs: the engine is <b>Basalt 0.10.0</b>, released 19/12 (after 0.9.0, which loaded them but refused the KV: <code>the KV cells could not be mapped</code>). New Python server (venv <code>uv sync</code>), flags <code>--vram-reserve-mib 5400 --vision dynamic</code>: 18.2 GiB of experts in VRAM + 33.8 GiB in RAM, 32K context, int8 KV.")}</p>
+<div class="panel"><table>
+<tr><th>{"Modello" if it else "Model"}</th><th>{"Peso" if it else "Size"}</th><th>AIME-20</th><th>{"Tool-call 9" if it else "Tool calls 9"}</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>{"Note" if it else "Notes"}</th></tr>
+{bas_rows(lang)}
+</table></div>
 <div class="callout"><h3>{"Cosa resta fuori" if it else "What is left out"}</h3>
-<p>{("I tre pack <b>Basalt MXFP4</b> di Mistral 5 Nano (ufficiale jesdga, L3Digital Heretic, samurai-hps Uncensored, 59,2 GB ciascuno) li carica Basalt 0.9.0 (52 GiB divisi GPU+RAM) ma alla prima richiesta il motore rifiuta: <code>the KV cells could not be mapped</code> — provato con int8/fp8, reserve 4–8 GB, expert-cache e kv-pool full. Il GGUF <b>antirez</b> (36,3 GB) usa l'arch <code>mistral5</code>, che llama.cpp b13526 non conosce (conosce solo <code>nemochonk</code>): serve una build più nuova. Nessuno dei due entra quindi in tabella.", "The three <b>Basalt MXFP4</b> Mistral 5 Nano packs (official jesdga, L3Digital Heretic, samurai-hps Uncensored, 59.2 GB each) load under Basalt 0.9.0 (52 GiB split GPU+RAM) but the engine refuses the first request: <code>the KV cells could not be mapped</code> — tried int8/fp8, 4–8 GB reserve, expert-cache and kv-pool full. The <b>antirez</b> GGUF (36.3 GB) uses arch <code>mistral5</code>, unknown to llama.cpp b13526 (only <code>nemochonk</code>): a newer build is needed. Neither enters the table.")}</p></div>
+<p>{("Resta fuori il solo GGUF <b>antirez</b> (36,3 GB): l'architettura <code>mistral5</code> è del motore <b>DwarfStar</b> (antirez/ds4, build Makefile per Metal/Linux CUDA/ROCm), non di llama.cpp — la build b13526 conosce solo <code>nemochonk</code>. Senza un build Windows di DwarfStar non è eseguibile qui. Nota della tornata: con 63 GiB di RAM il guard «RAM low &lt; 2048 MiB» scatta se il PC è occupato durante il prefill 24K — chiuso il browser, tutto passa.", "Only the <b>antirez</b> GGUF (36.3 GB) stays out: its <code>mistral5</code> architecture belongs to the <b>DwarfStar</b> engine (antirez/ds4, Makefile builds for Metal/Linux CUDA/ROCm), not llama.cpp — b13526 knows only <code>nemochonk</code>. Without a Windows DwarfStar build it cannot run here. Batch note: with 63 GiB RAM the “RAM low &lt; 2048 MiB” guard fires if the PC is busy during the 24K prefill — close the browser and everything passes.")}</p></div>
 </section>
 
 <section id="recap">
-<h2><span class="num">4</span>{"Tutti i modelli testati finora" if it else "All models tested so far"}</h2>
+<h2><span class="num">5</span>{"Tutti i modelli testati finora" if it else "All models tested so far"}</h2>
 <p class="dek">{("Riepilogo dei numeri già pubblicati (report precedenti) più il nuovo arrivato. Stessa suite, stessa macchina: RTX 5090 32 GB, i9-13900K, 64 GB DDR5." if it else "Recap of previously published numbers plus the newcomer. Same suite, same machine: RTX 5090 32 GB, i9-13900K, 64 GB DDR5.")}</p>
 <div class="panel"><table>
 <tr><th>{"Modello / motore" if it else "Model / engine"}</th><th>AIME-20</th><th>{"Tool-call 9" if it else "Tool calls 9"}</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>{"Note" if it else "Notes"}</th></tr>
@@ -363,7 +448,7 @@ def page(lang):
 </section>
 
 <footer>
-{("Dati grezzi: <code>H:\\AI\\Report\\mistral5-nano\\</code> e <code>H:\\AI\\Report\\mistral5-iq2xxs|iq2xs|q2k|q2kxl\\</code> (JSON) e build.py in questo repo. Report precedenti: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Aggiornato il 20 dicembre 2026." if it else "Raw data: <code>H:\\AI\\Report\\mistral5-nano\\</code> and <code>H:\\AI\\Report\\mistral5-iq2xxs|iq2xs|q2k|q2kxl\\</code> (JSON) and build.py in this repo. Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 20 December 2026.")}
+{("Dati grezzi: <code>H:\\AI\\Report\\mistral5-nano\\</code> e <code>H:\\AI\\Report\\mistral5-iq2xxs|iq2xs|q2k|q2kxl|basalt|heretic|unc\\</code> (JSON) e build.py in questo repo. Report precedenti: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Aggiornato il 20 dicembre 2026." if it else "Raw data: <code>H:\\AI\\Report\\mistral5-nano\\</code> and <code>H:\\AI\\Report\\mistral5-iq2xxs|iq2xs|q2k|q2kxl|basalt|heretic|unc\\</code> (JSON) and build.py in this repo. Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 20 December 2026.")}
 </footer>
 </div></body></html>"""
     return s
