@@ -1,0 +1,173 @@
+{
+ "qwen4-35b": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 25.0,
+  "gpu_used_mib": 22544.5,
+  "gpu_base_mib": 1385.5,
+  "gpu_delta_gib": 20.66,
+  "ram_avail_gib": 20.31,
+  "ram_base_avail_gib": 47.17,
+  "ram_delta_gib": 26.87,
+  "log": [
+   "[server] placed   cuda0 19.1GiB 6.6s",
+   "[server] placed   ram 11.8GiB 9.2s",
+   "[server] loaded   41.7GiB 11.0s  cuda0=19.1GiB ram=11.8GiB n-gram table=10.8GiB"
+  ]
+ },
+ "qwen4-abl": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 20.9,
+  "gpu_used_mib": 22736.0,
+  "gpu_base_mib": 1385.5,
+  "gpu_delta_gib": 20.85,
+  "ram_avail_gib": 20.34,
+  "ram_base_avail_gib": 47.17,
+  "ram_delta_gib": 26.83,
+  "log": [
+   "[server] placed   cuda0 19.1GiB 6.6s",
+   "[server] placed   ram 11.8GiB 9.2s",
+   "[server] loaded   41.7GiB 10.6s  cuda0=19.1GiB ram=11.8GiB n-gram table=10.8GiB"
+  ]
+ },
+ "qwen38-27b": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 10.0,
+  "gpu_used_mib": 20868.0,
+  "gpu_base_mib": 1385.5,
+  "gpu_delta_gib": 19.03,
+  "ram_avail_gib": 41.74,
+  "ram_base_avail_gib": 47.17,
+  "ram_delta_gib": 5.43,
+  "log": [
+   "[server] placed   ram 2.4GiB 0.8s",
+   "[server] placed   cuda0 16.0GiB 3.1s",
+   "[server] loaded   18.4GiB 3.6s  cuda0=16.0GiB ram=2.4GiB"
+  ]
+ },
+ "mistral5-nano": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 62.9,
+  "gpu_used_mib": 31429.0,
+  "gpu_base_mib": 1385.5,
+  "gpu_delta_gib": 29.34,
+  "ram_avail_gib": 29.18,
+  "ram_base_avail_gib": 47.17,
+  "ram_delta_gib": 17.99,
+  "log": []
+ },
+ "mistral5-abl": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 58.8,
+  "gpu_used_mib": 31433.0,
+  "gpu_base_mib": 1385.5,
+  "gpu_delta_gib": 29.34,
+  "ram_avail_gib": 29.03,
+  "ram_base_avail_gib": 47.17,
+  "ram_delta_gib": 18.14,
+  "log": []
+ },
+ "mistral5-iq2xxs": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 65.8,
+  "gpu_used_mib": 31590.5,
+  "gpu_base_mib": 1385.5,
+  "gpu_delta_gib": 29.5,
+  "ram_avail_gib": 42.85,
+  "ram_base_avail_gib": 47.17,
+  "ram_delta_gib": 4.32,
+  "log": []
+ },
+ "mistral5-iq2xs": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 81.0,
+  "gpu_used_mib": 31525.5,
+  "gpu_base_mib": 1385.5,
+  "gpu_delta_gib": 29.43,
+  "ram_avail_gib": 40.76,
+  "ram_base_avail_gib": 47.17,
+  "ram_delta_gib": 6.41,
+  "log": []
+ },
+ "mistral5-q2k": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 80.2,
+  "gpu_used_mib": 31658.0,
+  "gpu_base_mib": 1385.5,
+  "gpu_delta_gib": 29.56,
+  "ram_avail_gib": 37.53,
+  "ram_base_avail_gib": 47.17,
+  "ram_delta_gib": 9.64,
+  "log": []
+ },
+ "mistral5-q2kxl": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 89.0,
+  "gpu_used_mib": 31360.5,
+  "gpu_base_mib": 1385.5,
+  "gpu_delta_gib": 29.27,
+  "ram_avail_gib": 32.09,
+  "ram_base_avail_gib": 47.17,
+  "ram_delta_gib": 15.08,
+  "log": []
+ },
+ "mistral5-basalt": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 60.4,
+  "gpu_used_mib": 21574,
+  "gpu_base_mib": 1466,
+  "gpu_delta_gib": 19.6,
+  "ram_avail_gib": 7.76,
+  "ram_base_avail_gib": 46.23,
+  "ram_delta_gib": 38.5,
+  "log": [
+   "[server] placed   cuda0 4.3GiB 4.8s",
+   "[server] placed   ram 34.6GiB 39.0s",
+   "[server] loaded   38.9GiB 40.2s  cuda0=4.3GiB ram=34.6GiB"
+  ],
+  "note": "misura con placement 18.3 GiB experts (reserve 5000/5400, GPU desktop scarica) - stato identico per i 3 pack"
+ },
+ "mistral5-heretic": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 47.1,
+  "gpu_used_mib": 21574,
+  "gpu_base_mib": 1466,
+  "gpu_delta_gib": 19.6,
+  "ram_avail_gib": 7.76,
+  "ram_base_avail_gib": 46.23,
+  "ram_delta_gib": 38.5,
+  "log": [
+   "[server] placed   cuda0 4.3GiB 4.9s",
+   "[server] placed   ram 34.9GiB 31.3s",
+   "[server] loaded   39.2GiB 32.5s  cuda0=4.3GiB ram=34.9GiB"
+  ],
+  "note": "misura con placement 18.3 GiB experts (reserve 5000/5400, GPU desktop scarica) - stato identico per i 3 pack"
+ },
+ "mistral5-unc": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 33.4,
+  "gpu_used_mib": 21574,
+  "gpu_base_mib": 1466,
+  "gpu_delta_gib": 19.6,
+  "ram_avail_gib": 7.76,
+  "ram_base_avail_gib": 46.23,
+  "ram_delta_gib": 38.5,
+  "log": [
+   "[server] placed   cuda0 4.3GiB 1.0s",
+   "[server] placed   ram 35.2GiB 15.5s",
+   "[server] loaded   39.5GiB 16.7s  cuda0=4.3GiB ram=35.2GiB"
+  ],
+  "note": "misura con placement 18.3 GiB experts (reserve 5000/5400, GPU desktop scarica) - stato identico per i 3 pack"
+ }
+}

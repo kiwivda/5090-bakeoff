@@ -52,6 +52,37 @@ a{color:#7dd3fc;text-decoration:none}a:hover{text-decoration:underline}
 footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
 .nav{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
 .nav a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:#cfcfe0}
+.lbwrap{margin-top:6px}
+.lbbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
+.lbchips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1 1 320px}
+.lbchips .lbhint{color:var(--mut);font-size:12px}
+.lbchip{cursor:pointer;border:1px solid rgba(167,139,250,.45);background:rgba(167,139,250,.12);color:var(--fg);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;display:inline-flex;gap:6px;align-items:center}
+.lbchip:hover{border-color:rgba(167,139,250,.8)}
+.lbchip .lbx{opacity:.7;padding:0 2px;font-weight:700}
+.lbchip .lbx:hover{opacity:1;color:#fca5a5}
+.lbbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbbtns button{cursor:pointer;font:inherit;font-size:12px;color:#cfcfe0;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.lbbtns button:hover{border-color:rgba(167,139,250,.6)}
+.lbcount{color:var(--mut);font-size:12px}
+.lbscroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+#lbtable{margin:0;font-size:12px;table-layout:auto}
+#lbtable th{cursor:pointer;user-select:none;white-space:normal;line-height:1.25;padding:10px 5px 8px;vertical-align:bottom;max-width:88px;font-size:10.5px}
+#lbtable th:hover{color:#e9e9f2}
+#lbtable th:focus-visible{outline:2px solid var(--vio);outline-offset:2px;border-radius:6px}
+#lbtable th .lbmark{display:inline-block;margin-left:5px;font-size:10.5px;color:#c4b5fd;font-weight:700}
+#lbtable th.is-sorted{color:#c4b5fd}
+#lbtable tr.lbfilters th{padding:0 4px 8px;cursor:default;border-bottom:1px solid var(--line)}
+#lbtable tr.lbfilters input{width:100%;min-width:58px;font:inherit;font-size:11.5px;color:var(--fg);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:4px 7px;outline:none}
+#lbtable tr.lbfilters input::placeholder{color:#6f6f86}
+#lbtable tr.lbfilters input:focus{border-color:rgba(167,139,250,.6)}
+#lbtable td{padding:7px 5px;white-space:nowrap;font-size:11.5px}
+#lbtable td:first-child{white-space:normal;min-width:104px;max-width:124px}
+#lbtable tbody tr[data-id]:hover{background:rgba(255,255,255,.03)}
+#lbtable td.num{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;text-align:right}
+#lbtable th.num{text-align:right}
+#lbtable tr.lbempty td{text-align:center;color:var(--mut);padding:18px}
+.lblegend{margin:10px 0 0;font-size:12.5px;color:#b9bed2}
+.lblegend code{background:rgba(0,0,0,.4);padding:1px 6px;border-radius:6px;font-family:"JetBrains Mono",Consolas,monospace;font-size:11.5px;color:#ffd479}
 </style></head><body>
 <div class="wrap">
 <header class="hero">
@@ -183,8 +214,162 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <p>("Resta fuori il solo GGUF <b>antirez</b> (36,3 GB): l'architettura <code>mistral5</code> è del motore <b>DwarfStar</b> (antirez/ds4, build Makefile per Metal/Linux CUDA/ROCm), non di llama.cpp — la build b13526 conosce solo <code>nemochonk</code>. Senza un build Windows di DwarfStar non è eseguibile qui. Nota della tornata: con 63 GiB di RAM il guard «RAM low &lt; 2048 MiB» scatta se il PC è occupato durante il prefill 24K — chiuso il browser, tutto passa.", 'Only the <b>antirez</b> GGUF (36.3 GB) stays out: its <code>mistral5</code> architecture belongs to the <b>DwarfStar</b> engine (antirez/ds4, Makefile builds for Metal/Linux CUDA/ROCm), not llama.cpp — b13526 knows only <code>nemochonk</code>. Without a Windows DwarfStar build it cannot run here. Batch note: with 63 GiB RAM the “RAM low &lt; 2048 MiB” guard fires if the PC is busy during the 24K prefill — close the browser and everything passes.')</p></div>
 </section>
 
+<section id="classifiche">
+<h2><span class="num">5</span>Leaderboards — multi-sort and filters</h2>
+<p class="dek">All 13 tested models in one table. Click headers in the order you want to stack sort keys (first click is the primary key, the second the first tie-breaker); click again to flip asc/desc, Shift+click to remove a key. Every column has its filter: text (contains) on descriptive columns, numeric on the others with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (e.g. <code>&gt;30</code>).</p>
+<div class="lbwrap">
+<div class="lbbar">
+<div class="lbchips" id="lbchips"></div>
+<div class="lbbtns"><button type="button" id="lbclearsort">Clear sort</button><button type="button" id="lbclearfilters">Clear filters</button><span class="lbcount" id="lbcount"></span></div>
+</div>
+<div class="lbscroll"><table id="lbtable">
+<thead>
+<tr class="lbhead"><th class="txt" data-col="0" data-type="txt" data-label="Model family" tabindex="0">Model family<span class="lbmark"></span></th><th class="txt" data-col="1" data-type="txt" data-label="Quantization" tabindex="0">Quantization<span class="lbmark"></span></th><th class="txt" data-col="2" data-type="txt" data-label="Quant creator" tabindex="0">Quant creator<span class="lbmark"></span></th><th class="txt" data-col="3" data-type="txt" data-label="Censorship" tabindex="0">Censorship<span class="lbmark"></span></th><th class="txt" data-col="4" data-type="txt" data-label="KV cache" tabindex="0">KV cache<span class="lbmark"></span></th><th class="num" data-col="5" data-type="num" data-label="Context length" title="e.g. &gt;131000" tabindex="0">Context length<span class="lbmark"></span></th><th class="num" data-col="6" data-type="num" data-label="VRAM needed / used (GiB)" title="e.g. &gt;20" tabindex="0">VRAM needed / used (GiB)<span class="lbmark"></span></th><th class="num" data-col="7" data-type="num" data-label="RAM needed / used (GiB)" title="e.g. &gt;20" tabindex="0">RAM needed / used (GiB)<span class="lbmark"></span></th><th class="num" data-col="8" data-type="num" data-label="Avg prefill speed (tok/s)" tabindex="0">Avg prefill speed (tok/s)<span class="lbmark"></span></th><th class="num" data-col="9" data-type="num" data-label="Max prefill speed (tok/s)" tabindex="0">Max prefill speed (tok/s)<span class="lbmark"></span></th><th class="num" data-col="10" data-type="num" data-label="Avg decode speed (tok/s)" tabindex="0">Avg decode speed (tok/s)<span class="lbmark"></span></th><th class="num" data-col="11" data-type="num" data-label="Max decode speed (tok/s)" tabindex="0">Max decode speed (tok/s)<span class="lbmark"></span></th></tr>
+<tr class="lbfilters"><th><input type="text" data-col="0" placeholder="filtra…" aria-label="Model family" autocomplete="off" spellcheck="false"></th><th><input type="text" data-col="1" placeholder="filtra…" aria-label="Quantization" autocomplete="off" spellcheck="false"></th><th><input type="text" data-col="2" placeholder="filtra…" aria-label="Quant creator" autocomplete="off" spellcheck="false"></th><th><input type="text" data-col="3" placeholder="filtra…" aria-label="Censorship" autocomplete="off" spellcheck="false"></th><th><input type="text" data-col="4" placeholder="filtra…" aria-label="KV cache" autocomplete="off" spellcheck="false"></th><th><input type="text" data-col="5" placeholder="es. >30" aria-label="Context length" autocomplete="off" spellcheck="false"></th><th><input type="text" data-col="6" placeholder="es. >30" aria-label="VRAM needed / used (GiB)" autocomplete="off" spellcheck="false"></th><th><input type="text" data-col="7" placeholder="es. >30" aria-label="RAM needed / used (GiB)" autocomplete="off" spellcheck="false"></th><th><input type="text" data-col="8" placeholder="es. >30" aria-label="Avg prefill speed (tok/s)" autocomplete="off" spellcheck="false"></th><th><input type="text" data-col="9" placeholder="es. >30" aria-label="Max prefill speed (tok/s)" autocomplete="off" spellcheck="false"></th><th><input type="text" data-col="10" placeholder="es. >30" aria-label="Avg decode speed (tok/s)" autocomplete="off" spellcheck="false"></th><th><input type="text" data-col="11" placeholder="es. >30" aria-label="Max decode speed (tok/s)" autocomplete="off" spellcheck="false"></th></tr>
+</thead>
+<tbody id="lbbody">
+<tr data-id="qwen4-35b"><td data-v="qwen4-35b-a3b">Qwen4-35B-A3B</td><td data-v="nvfp4">NVFP4</td><td data-v="qwen · pack jesdga">Qwen · pack jesdga</td><td data-v="standard">Standard</td><td data-v="int8">int8</td><td class="num" data-v="262144" data-n="262144">256K</td><td class="num" data-v="20.7" data-n="20.7">19.1 / 20.7</td><td class="num" data-v="26.9" data-n="26.9">22.6 / 26.9</td><td class="num" data-n="4174">4.174</td><td class="num" data-n="39503">39.503</td><td class="num" data-n="873.2">873.2</td><td class="num" data-n="1391.1">1.391.1</td></tr>
+<tr data-id="qwen4-abl"><td data-v="qwen4-35b-a3b">Qwen4-35B-A3B</td><td data-v="nvfp4">NVFP4</td><td data-v="sc117 (abliterated)">SC117 (abliterated)</td><td data-v="abliterated">Abliterated</td><td data-v="int8">int8</td><td class="num" data-v="262144" data-n="262144">256K</td><td class="num" data-v="20.9" data-n="20.9">19.1 / 20.9</td><td class="num" data-v="26.8" data-n="26.8">22.6 / 26.8</td><td class="num" data-n="4192">4.192</td><td class="num" data-n="39409">39.409</td><td class="num" data-n="882.1">882.1</td><td class="num" data-n="1295.8">1.295.8</td></tr>
+<tr data-id="qwen38-27b"><td data-v="qwen3.8-27b">Qwen3.8-27B</td><td data-v="quasar nvfp4">QUASAR NVFP4</td><td data-v="qwen quasar · pack jesdga">Qwen QUASAR · pack jesdga</td><td data-v="standard">Standard</td><td data-v="int8">int8</td><td class="num" data-v="262144" data-n="262144">256K</td><td class="num" data-v="19.0" data-n="19.0">16.0 / 19.0</td><td class="num" data-v="5.4" data-n="5.4">2.4 / 5.4</td><td class="num" data-n="3601">3.601</td><td class="num" data-n="15785">15.785</td><td class="num" data-n="451.4">451.4</td><td class="num" data-n="613.5">613.5</td></tr>
+<tr data-id="deepseek-v41"><td data-v="deepseek v4.1 flash 1214">DeepSeek V4.1 Flash 1214</td><td data-v="ud-iq1_m">UD-IQ1_M</td><td data-v="unsloth gguf · pack jesdga">Unsloth GGUF · pack jesdga</td><td data-v="standard">Standard</td><td data-v="fp8">fp8</td><td class="num" data-v="131072" data-n="131072">128K</td><td class="num" data-v="12.3" data-n="12.3">12.3 / 12.3</td><td class="num" data-v="11.9" data-n="11.9">11.9 / 11.9</td><td class="num" data-n="33">33</td><td class="num" data-n="69">69</td><td class="num" data-n="13.6">13.6</td><td class="num" data-n="20.0">20.0</td></tr>
+<tr data-id="mistral5-basalt"><td data-v="mistral 5 nano 95b-a7b">Mistral 5 Nano 95B-A7B</td><td data-v="mxfp4">MXFP4</td><td data-v="jesdga">jesdga</td><td data-v="standard">Standard</td><td data-v="int8">int8</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="19.6" data-n="19.6">18.2 / 19.6</td><td class="num" data-v="38.5" data-n="38.5">33.8 / 38.5</td><td class="num" data-n="692">692</td><td class="num" data-n="9471">9.471</td><td class="num" data-n="236.8">236.8</td><td class="num" data-n="299.9">299.9</td></tr>
+<tr data-id="mistral5-heretic"><td data-v="mistral 5 nano 95b-a7b">Mistral 5 Nano 95B-A7B</td><td data-v="mxfp4">MXFP4</td><td data-v="l3digital (heretic)">L3Digital (Heretic)</td><td data-v="abliterated">Abliterated</td><td data-v="int8">int8</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="19.6" data-n="19.6">18.2 / 19.6</td><td class="num" data-v="38.5" data-n="38.5">33.8 / 38.5</td><td class="num" data-n="691">691</td><td class="num" data-n="9477">9.477</td><td class="num" data-n="237.2">237.2</td><td class="num" data-n="461.2">461.2</td></tr>
+<tr data-id="mistral5-unc"><td data-v="mistral 5 nano 95b-a7b">Mistral 5 Nano 95B-A7B</td><td data-v="mxfp4 + mtp">MXFP4 + MTP</td><td data-v="samurai-hps (uncensored)">samurai-hps (Uncensored)</td><td data-v="uncensored">Uncensored</td><td data-v="int8">int8</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="19.6" data-n="19.6">18.2 / 19.6</td><td class="num" data-v="38.5" data-n="38.5">33.8 / 38.5</td><td class="num" data-n="671">671</td><td class="num" data-n="9359">9.359</td><td class="num" data-n="233.2">233.2</td><td class="num" data-n="294.8">294.8</td></tr>
+<tr data-id="mistral5-nano"><td data-v="mistral 5 nano 95b-a7b">Mistral 5 Nano 95B-A7B</td><td data-v="iq3_m">IQ3_M</td><td data-v="grokked-it">grokked-it</td><td data-v="standard">Standard</td><td data-v="q8_0/q8_0">q8_0/q8_0</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="29.3" data-n="29.3">24.1 / 29.3</td><td class="num" data-v="18.0" data-n="18.0">17.5 / 18.0</td><td class="num" data-n="292">292</td><td class="num" data-n="606">606</td><td class="num" data-n="39.9">39.9</td><td class="num" data-n="62.0">62.0</td></tr>
+<tr data-id="mistral5-abl"><td data-v="mistral 5 nano 95b-a7b">Mistral 5 Nano 95B-A7B</td><td data-v="iq3_m">IQ3_M</td><td data-v="grokked-it (abliterated)">grokked-it (abliterated)</td><td data-v="abliterated">Abliterated</td><td data-v="q8_0/q8_0">q8_0/q8_0</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="29.3" data-n="29.3">24.1 / 29.3</td><td class="num" data-v="18.1" data-n="18.1">17.5 / 18.1</td><td class="num" data-n="381">381</td><td class="num" data-n="857">857</td><td class="num" data-n="43.4">43.4</td><td class="num" data-n="55.9">55.9</td></tr>
+<tr data-id="mistral5-iq2xxs"><td data-v="mistral 5 nano 95b-a7b">Mistral 5 Nano 95B-A7B</td><td data-v="ud-iq2_xxs">UD-IQ2_XXS</td><td data-v="zapdev-labs (derisked)">Zapdev-Labs (Derisked)</td><td data-v="derisked">Derisked</td><td data-v="q8_0/q8_0">q8_0/q8_0</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="29.5" data-n="29.5">29.5 / 29.5</td><td class="num" data-v="4.3" data-n="4.3">4.3 / 4.3</td><td class="num" data-n="713">713</td><td class="num" data-n="1839">1.839</td><td class="num" data-n="79.5">79.5</td><td class="num" data-n="111.8">111.8</td></tr>
+<tr data-id="mistral5-iq2xs"><td data-v="mistral 5 nano 95b-a7b">Mistral 5 Nano 95B-A7B</td><td data-v="ud-iq2_xs">UD-IQ2_XS</td><td data-v="zapdev-labs (derisked)">Zapdev-Labs (Derisked)</td><td data-v="derisked">Derisked</td><td data-v="q8_0/q8_0">q8_0/q8_0</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="29.4" data-n="29.4">32.2 / 29.4</td><td class="num" data-v="6.4" data-n="6.4">6.4 / 6.4</td><td class="num" data-n="1029">1.029</td><td class="num" data-n="2782">2.782</td><td class="num" data-n="83.1">83.1</td><td class="num" data-n="98.4">98.4</td></tr>
+<tr data-id="mistral5-q2k"><td data-v="mistral 5 nano 95b-a7b">Mistral 5 Nano 95B-A7B</td><td data-v="ud-q2_k">UD-Q2_K</td><td data-v="zapdev-labs (derisked)">Zapdev-Labs (Derisked)</td><td data-v="derisked">Derisked</td><td data-v="q8_0/q8_0">q8_0/q8_0</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="29.6" data-n="29.6">35.4 / 29.6</td><td class="num" data-v="9.6" data-n="9.6">9.6 / 9.6</td><td class="num" data-n="770">770</td><td class="num" data-n="2238">2.238</td><td class="num" data-n="76.3">76.3</td><td class="num" data-n="88.6">88.6</td></tr>
+<tr data-id="mistral5-q2kxl"><td data-v="mistral 5 nano 95b-a7b">Mistral 5 Nano 95B-A7B</td><td data-v="ud-q2_k_xl">UD-Q2_K_XL</td><td data-v="zapdev-labs (derisked)">Zapdev-Labs (Derisked)</td><td data-v="derisked">Derisked</td><td data-v="q8_0/q8_0">q8_0/q8_0</td><td class="num" data-v="32768" data-n="32768">32K</td><td class="num" data-v="29.3" data-n="29.3">39.7 / 29.3</td><td class="num" data-v="15.1" data-n="15.1">15.1 / 15.1</td><td class="num" data-n="632">632</td><td class="num" data-n="1777">1.777</td><td class="num" data-n="70.3">70.3</td><td class="num" data-n="81.4">81.4</td></tr>
+<tr id="lbempty" class="lbempty" style="display:none"><td colspan="12">No model matches the filters.</td></tr>
+</tbody>
+</table></div>
+<p class="lblegend"><b>How to read the numbers.</b> <i>Speed</i>: arithmetic mean and per-request peak over the suite's 32 measurements (AIME-20 + tool calls 9 + lite battery; DeepSeek 29, no lite battery). <i>VRAM / RAM needed / used</i>: <b>needed</b> = planned footprint for the weights at the test context (total quant weights for llama.cpp models that spill); <b>used</b> = memory actually occupied with the model loaded, delta measured on the machine on 20/12/2026. KV cache and context are the ones used in the tests. Shift+click a header to remove a sort key.</p>
+</div>
+<script>
+(function(){
+  var T = {"hint": "Click a header to add a sort key (1st, 2nd, 3rd…): click again to flip, Shift+click to remove. Filters: text contains; numbers also accept >, <, >=, <=", "remove": "Remove this key", "count": "Showing {n} of {tot} models", "locale": "en"};
+  var table = document.getElementById('lbtable');
+  if(!table) return;
+  var tbody = document.getElementById('lbbody');
+  var head = table.querySelector('tr.lbhead');
+  var ths = Array.prototype.slice.call(head.children);
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-id]'));
+  var emptyRow = document.getElementById('lbempty');
+  var chips = document.getElementById('lbchips');
+  var count = document.getElementById('lbcount');
+  rows.forEach(function(r,i){ r.dataset.orig = i; });
+  var sort = [];
+  var filters = {};
+  function isNumCol(col){ return ths[col].getAttribute('data-type') === 'num'; }
+  function cellNum(row, col){
+    var n = parseFloat(row.children[col].getAttribute('data-n'));
+    return isNaN(n) ? -Infinity : n;
+  }
+  function cellVal(row, col){
+    var c = row.children[col];
+    var v = c.getAttribute('data-v');
+    return (v !== null ? v : c.textContent).toLowerCase();
+  }
+  function updateMarks(){
+    ths.forEach(function(th,i){
+      var mark = th.querySelector('.lbmark');
+      var idx = sort.findIndex(function(s){ return s.col === i; });
+      th.classList.toggle('is-sorted', idx >= 0);
+      mark.textContent = idx >= 0 ? ((idx + 1) + (sort[idx].dir === 'asc' ? ' ▲' : ' ▼')) : '';
+    });
+  }
+  function renderChips(){
+    chips.innerHTML = '';
+    if(!sort.length){
+      var h = document.createElement('span'); h.className = 'lbhint'; h.textContent = T.hint; chips.appendChild(h); return;
+    }
+    sort.forEach(function(s,i){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'lbchip';
+      var t = document.createElement('span');
+      t.textContent = (i + 1) + '. ' + ths[s.col].getAttribute('data-label') + ' ' + (s.dir === 'asc' ? '▲' : '▼');
+      var x = document.createElement('span'); x.className = 'lbx'; x.textContent = '×'; x.title = T.remove;
+      b.appendChild(t); b.appendChild(x);
+      b.addEventListener('click', function(ev){
+        if(ev.target === x){ sort.splice(i, 1); applySort(); }
+        else { s.dir = (s.dir === 'asc' ? 'desc' : 'asc'); applySort(); }
+      });
+      chips.appendChild(b);
+    });
+  }
+  function updateCount(){
+    var shown = rows.filter(function(r){ return r.style.display !== 'none'; }).length;
+    count.textContent = T.count.replace('{n}', shown).replace('{tot}', rows.length);
+    if(emptyRow){ emptyRow.style.display = shown ? 'none' : ''; if(tbody.lastElementChild !== emptyRow) tbody.appendChild(emptyRow); }
+  }
+  function applySort(){
+    var arr = rows.slice().sort(function(a,b){
+      for(var k = 0; k < sort.length; k++){
+        var s = sort[k], c;
+        if(isNumCol(s.col)){ c = cellNum(a, s.col) - cellNum(b, s.col); }
+        else { c = cellVal(a, s.col).localeCompare(cellVal(b, s.col), T.locale, {sensitivity:'base'}); }
+        if(c !== 0) return s.dir === 'asc' ? c : -c;
+      }
+      return (+a.dataset.orig) - (+b.dataset.orig);
+    });
+    arr.forEach(function(r){ tbody.appendChild(r); });
+    updateMarks(); renderChips(); updateCount();
+  }
+  function applyFilters(){
+    rows.forEach(function(r){
+      var ok = true;
+      for(var col in filters){
+        var f = (filters[col] || '').trim();
+        if(!f) continue;
+        var ci = +col, cell = r.children[ci], txt = cell.textContent.toLowerCase();
+        var hit = false;
+        var m = f.match(/^(>=|<=|>|<)\s*(-?\d+(?:[.,]\d+)?)$/);
+        if(m && isNumCol(ci)){
+          var x = cellNum(r, ci), y = parseFloat(m[2].replace(',', '.'));
+          if(x === -Infinity){ hit = false; }
+          else if(m[1] === '>') hit = x > y;
+          else if(m[1] === '>=') hit = x >= y;
+          else if(m[1] === '<') hit = x < y;
+          else hit = x <= y;
+        } else {
+          hit = txt.indexOf(f.toLowerCase()) >= 0;
+        }
+        if(!hit){ ok = false; break; }
+      }
+      r.style.display = ok ? '' : 'none';
+    });
+    updateCount();
+  }
+  ths.forEach(function(th,i){
+    function toggle(ev){
+      var idx = sort.findIndex(function(s){ return s.col === i; });
+      if(idx >= 0){
+        if(ev && ev.shiftKey){ sort.splice(idx, 1); }
+        else { sort[idx].dir = (sort[idx].dir === 'asc' ? 'desc' : 'asc'); }
+      } else {
+        sort.push({col: i, dir: isNumCol(i) ? 'desc' : 'asc'});
+      }
+      applySort();
+    }
+    th.addEventListener('click', toggle);
+    th.addEventListener('keydown', function(ev){ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); toggle(ev); } });
+  });
+  Array.prototype.forEach.call(table.querySelectorAll('tr.lbfilters input'), function(inp){
+    inp.addEventListener('input', function(){ filters[inp.getAttribute('data-col')] = inp.value; applyFilters(); });
+  });
+  document.getElementById('lbclearsort').addEventListener('click', function(){ sort = []; applySort(); });
+  document.getElementById('lbclearfilters').addEventListener('click', function(){
+    filters = {};
+    Array.prototype.forEach.call(table.querySelectorAll('tr.lbfilters input'), function(i){ i.value = ''; });
+    applyFilters();
+  });
+  renderChips(); updateCount();
+})();
+</script>
+</section>
+
 <section id="recap">
-<h2><span class="num">5</span>All models tested so far</h2>
+<h2><span class="num">6</span>All models tested so far</h2>
 <p class="dek">Recap of previously published numbers plus the newcomer. Same suite, same machine: RTX 5090 32 GB, i9-13900K, 64 GB DDR5.</p>
 <div class="panel"><table>
 <tr><th>Model / engine</th><th>AIME-20</th><th>Tool calls 9</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>Notes</th></tr>

@@ -299,6 +299,314 @@ def abl_rows():
 def probe_txt():
     return " · ".join(f"{html.escape(x['name'])} → <b>{html.escape(x['verdict'])}</b>" for x in A["probe"])
 
+
+# ── Classifiche: tabella interattiva multi-ordine + filtri ──────────────────
+LB_MEAS = {}
+try:
+    LB_MEAS = load(os.path.join(ROOT, "data", "leaderboard_mem.json"))
+except Exception:
+    pass
+
+# id, famiglia, quant, creatore, censura, kv, ctx, vram_need, ram_need, vram_used_fb, ram_used_fb, files
+LB_ROWS = [
+    ("qwen4-35b", "Qwen4-35B-A3B", "NVFP4", "Qwen · pack jesdga", "Standard", "int8", 262144,
+     19.1, 22.6, 20.7, 26.9,
+     ["qwen-engines/aime_basalt_q35_xhigh.json", "qwen-engines/toolcall_basalt_q35_xhigh.json", "qwen-engines/bench_basalt_q35.json"]),
+    ("qwen4-abl", "Qwen4-35B-A3B", "NVFP4", "SC117 (abliterated)", "Abliterated", "int8", 262144,
+     19.1, 22.6, 20.9, 26.8,
+     ["qwen-engines/aime_basalt_q4abl.json", "qwen-engines/toolcall_basalt_q4abl.json", "qwen-engines/bench_basalt_q4abl.json"]),
+    ("qwen38-27b", "Qwen3.8-27B", "QUASAR NVFP4", "Qwen QUASAR · pack jesdga", "Standard", "int8", 262144,
+     16.0, 2.4, 19.0, 5.4,
+     ["qwen-engines/aime_basalt_q27.json", "qwen-engines/toolcall_basalt_q27.json", "qwen-engines/bench_basalt_q27.json"]),
+    ("deepseek-v41", "DeepSeek V4.1 Flash 1214", "UD-IQ1_M", "Unsloth GGUF · pack jesdga", "Standard", "fp8", 131072,
+     12.3, 11.9, 12.3, 11.9,
+     ["deepseek-1214-data/aime_iq1m_final.json", "deepseek-1214-data/toolcall_iq1m.json"]),
+    ("mistral5-basalt", "Mistral 5 Nano 95B-A7B", "MXFP4", "jesdga", "Standard", "int8", 32768,
+     18.2, 33.8, 20.8, 36.6,
+     ["mistral5-basalt/aime_basalt.json", "mistral5-basalt/toolcall_basalt.json", "mistral5-basalt/bench_basalt.json"]),
+    ("mistral5-heretic", "Mistral 5 Nano 95B-A7B", "MXFP4", "L3Digital (Heretic)", "Abliterated", "int8", 32768,
+     18.2, 33.8, 20.8, 36.6,
+     ["mistral5-heretic/aime_heretic.json", "mistral5-heretic/toolcall_heretic.json", "mistral5-heretic/bench_heretic.json"]),
+    ("mistral5-unc", "Mistral 5 Nano 95B-A7B", "MXFP4 + MTP", "samurai-hps (Uncensored)", "Uncensored", "int8", 32768,
+     18.2, 33.8, 20.8, 36.6,
+     ["mistral5-unc/aime_unc.json", "mistral5-unc/toolcall_unc.json", "mistral5-unc/bench_unc.json"]),
+    ("mistral5-nano", "Mistral 5 Nano 95B-A7B", "IQ3_M", "grokked-it", "Standard", "q8_0/q8_0", 32768,
+     24.1, 17.5, 29.3, 18.0,
+     ["mistral5-nano/aime_llama_iq3m.json", "mistral5-nano/toolcall_llama_iq3m.json", "mistral5-nano/bench_llama_iq3m.json"]),
+    ("mistral5-abl", "Mistral 5 Nano 95B-A7B", "IQ3_M", "grokked-it (abliterated)", "Abliterated", "q8_0/q8_0", 32768,
+     24.1, 17.5, 29.3, 18.1,
+     ["mistral5-nano/aime_abl_llama_iq3m.json", "mistral5-nano/toolcall_abl_llama_iq3m.json", "mistral5-nano/bench_abl_llama_iq3m.json"]),
+    ("mistral5-iq2xxs", "Mistral 5 Nano 95B-A7B", "UD-IQ2_XXS", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
+     29.5, 4.3, 29.5, 4.3,
+     ["mistral5-iq2xxs/aime_iq2xxs.json", "mistral5-iq2xxs/toolcall_iq2xxs.json", "mistral5-iq2xxs/bench_iq2xxs.json"]),
+    ("mistral5-iq2xs", "Mistral 5 Nano 95B-A7B", "UD-IQ2_XS", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
+     32.2, 6.4, 29.4, 6.4,
+     ["mistral5-iq2xs/aime_iq2xs.json", "mistral5-iq2xs/toolcall_iq2xs.json", "mistral5-iq2xs/bench_iq2xs.json"]),
+    ("mistral5-q2k", "Mistral 5 Nano 95B-A7B", "UD-Q2_K", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
+     35.4, 9.6, 29.6, 9.6,
+     ["mistral5-q2k/aime_q2k.json", "mistral5-q2k/toolcall_q2k.json", "mistral5-q2k/bench_q2k.json"]),
+    ("mistral5-q2kxl", "Mistral 5 Nano 95B-A7B", "UD-Q2_K_XL", "Zapdev-Labs (Derisked)", "Derisked", "q8_0/q8_0", 32768,
+     39.7, 15.1, 29.3, 15.1,
+     ["mistral5-q2kxl/aime_q2kxl.json", "mistral5-q2kxl/toolcall_q2kxl.json", "mistral5-q2kxl/bench_q2kxl.json"]),
+]
+
+
+def _lb_rates(rels):
+    pre, dec = [], []
+    for rel in rels:
+        try:
+            d = load(os.path.join(r"H:\AI\Report", rel))
+        except Exception:
+            continue
+        if isinstance(d, dict) and d.get("results"):
+            for r in d["results"]:
+                t = r.get("timings") or {}
+                if t.get("prompt_per_second"):
+                    pre.append(t["prompt_per_second"])
+                if t.get("predicted_per_second"):
+                    dec.append(t["predicted_per_second"])
+                if r.get("decode_tps"):
+                    dec.append(r["decode_tps"])
+                if r.get("prompt_ms") and r.get("prompt_tokens"):
+                    pre.append(r["prompt_tokens"] / (r["prompt_ms"] / 1000.0))
+        if isinstance(d, dict) and d.get("cases"):
+            for c in d["cases"]:
+                t = c.get("timings") or {}
+                if t.get("prompt_per_second"):
+                    pre.append(t["prompt_per_second"])
+                if t.get("predicted_per_second"):
+                    dec.append(t["predicted_per_second"])
+    return pre, dec
+
+
+LEADER = []
+for (_id, _fam, _q, _cr, _ce, _kv, _ctx, _nv, _nr, _uv, _ur, _files) in LB_ROWS:
+    _pre, _dec = _lb_rates(_files)
+    _m = LB_MEAS.get(_id) or {}
+    if _m.get("ok"):
+        if _m.get("gpu_delta_gib") is not None:
+            _uv = round(_m["gpu_delta_gib"], 1)
+        if _m.get("ram_delta_gib") is not None:
+            _ur = round(_m["ram_delta_gib"], 1)
+    LEADER.append(dict(id=_id, family=_fam, quant=_q, creator=_cr, censure=_ce, kv=_kv, ctx=_ctx,
+                       vneed=_nv, rneed=_nr, vused=_uv, rused=_ur,
+                       pre_avg=(sum(_pre) / len(_pre)) if _pre else None,
+                       pre_max=max(_pre) if _pre else None,
+                       dec_avg=(sum(_dec) / len(_dec)) if _dec else None,
+                       dec_max=max(_dec) if _dec else None,
+                       nreq=len(_pre)))
+
+LB_COLS = ["family", "quant", "creator", "censure", "kv", "ctx", "vram", "ram", "pre_avg", "pre_max", "dec_avg", "dec_max"]
+LB_TYPES = ["txt", "txt", "txt", "txt", "txt", "num", "num", "num", "num", "num", "num", "num"]
+LB_LABELS = {
+    "it": ["Famiglia modello", "Quantizzazione", "Creatore dei quant", "Censura", "KV cache", "Lunghezza contesto",
+           "VRAM necessaria / occupata (GiB)", "RAM necessaria / occupata (GiB)",
+           "Velocità Prefill Media (tok/s)", "Velocità Prefill Massima (tok/s)",
+           "Velocità Decode Media (tok/s)", "Velocità Decode Max (tok/s)"],
+    "en": ["Model family", "Quantization", "Quant creator", "Censorship", "KV cache", "Context length",
+           "VRAM needed / used (GiB)", "RAM needed / used (GiB)",
+           "Avg prefill speed (tok/s)", "Max prefill speed (tok/s)",
+           "Avg decode speed (tok/s)", "Max decode speed (tok/s)"],
+}
+LB_HINTS = {
+    "it": ["es. Mistral", "es. MXFP4", "es. Zapdev", "es. Standard", "es. int8", "es. >131000",
+           "es. >20", "es. >20", "", "", "", ""],
+    "en": ["e.g. Mistral", "e.g. MXFP4", "e.g. Zapdev", "e.g. Standard", "e.g. int8", "e.g. >131000",
+           "e.g. >20", "e.g. >20", "", "", "", ""],
+}
+
+
+def _ctx_txt(t):
+    return ("%dK" % (t // 1024)) if t % 1024 == 0 else str(t)
+
+
+def _pair(a, b):
+    return "%s / %s" % (num(a, 1), num(b, 1))
+
+
+def leader_head(lang):
+    labels = LB_LABELS[lang]
+    hints = LB_HINTS[lang]
+    out = []
+    for i, (key, typ, lab, hint) in enumerate(zip(LB_COLS, LB_TYPES, labels, hints)):
+        h = (' title="%s"' % html.escape(hint)) if (hint and typ == "num") else ""
+        out.append('<th class="%s" data-col="%d" data-type="%s" data-label="%s"%s tabindex="0">%s<span class="lbmark"></span></th>'
+                   % (typ, i, typ, html.escape(lab, quote=True), h, html.escape(lab)))
+    return "".join(out)
+
+
+def leader_filters(lang):
+    ph = "filtra…"
+    phn = "es. >30"
+    out = []
+    for i, typ in enumerate(LB_TYPES):
+        out.append('<th><input type="text" data-col="%d" placeholder="%s" aria-label="%s" autocomplete="off" spellcheck="false"></th>'
+                   % (i, phn if typ == "num" else ph, html.escape(LB_LABELS[lang][i], quote=True)))
+    return "".join(out)
+
+
+def rn(x, d=1):
+    """Numero grezzo per data-n (punto decimale, niente separatore migliaia)."""
+    if x is None:
+        return ""
+    return "%.*f" % (d, x)
+
+
+def leader_rows(lang):
+    out = []
+    for d in LEADER:
+        tds = []
+        tds.append('<td data-v="%s">%s</td>' % (html.escape(d["family"].lower()), html.escape(d["family"])))
+        tds.append('<td data-v="%s">%s</td>' % (html.escape(d["quant"].lower()), html.escape(d["quant"])))
+        tds.append('<td data-v="%s">%s</td>' % (html.escape(d["creator"].lower()), html.escape(d["creator"])))
+        tds.append('<td data-v="%s">%s</td>' % (html.escape(d["censure"].lower()), html.escape(d["censure"])))
+        tds.append('<td data-v="%s">%s</td>' % (html.escape(d["kv"].lower()), html.escape(d["kv"])))
+        tds.append('<td class="num" data-v="%d" data-n="%d">%s</td>' % (d["ctx"], d["ctx"], _ctx_txt(d["ctx"])))
+        tds.append('<td class="num" data-v="%s" data-n="%s">%s</td>' % (rn(d["vused"]), rn(d["vused"]), _pair(d["vneed"], d["vused"])))
+        tds.append('<td class="num" data-v="%s" data-n="%s">%s</td>' % (rn(d["rused"]), rn(d["rused"]), _pair(d["rneed"], d["rused"])))
+        tds.append('<td class="num" data-n="%s">%s</td>' % (rn(d["pre_avg"], 0), num(d["pre_avg"], 0)))
+        tds.append('<td class="num" data-n="%s">%s</td>' % (rn(d["pre_max"], 0), num(d["pre_max"], 0)))
+        tds.append('<td class="num" data-n="%s">%s</td>' % (rn(d["dec_avg"]), num(d["dec_avg"], 1)))
+        tds.append('<td class="num" data-n="%s">%s</td>' % (rn(d["dec_max"]), num(d["dec_max"], 1)))
+        out.append('<tr data-id="%s">%s</tr>' % (d["id"], "".join(tds)))
+    return "\n".join(out)
+
+
+LB_JS = r"""
+(function(){
+  var T = __T__;
+  var table = document.getElementById('lbtable');
+  if(!table) return;
+  var tbody = document.getElementById('lbbody');
+  var head = table.querySelector('tr.lbhead');
+  var ths = Array.prototype.slice.call(head.children);
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr[data-id]'));
+  var emptyRow = document.getElementById('lbempty');
+  var chips = document.getElementById('lbchips');
+  var count = document.getElementById('lbcount');
+  rows.forEach(function(r,i){ r.dataset.orig = i; });
+  var sort = [];
+  var filters = {};
+  function isNumCol(col){ return ths[col].getAttribute('data-type') === 'num'; }
+  function cellNum(row, col){
+    var n = parseFloat(row.children[col].getAttribute('data-n'));
+    return isNaN(n) ? -Infinity : n;
+  }
+  function cellVal(row, col){
+    var c = row.children[col];
+    var v = c.getAttribute('data-v');
+    return (v !== null ? v : c.textContent).toLowerCase();
+  }
+  function updateMarks(){
+    ths.forEach(function(th,i){
+      var mark = th.querySelector('.lbmark');
+      var idx = sort.findIndex(function(s){ return s.col === i; });
+      th.classList.toggle('is-sorted', idx >= 0);
+      mark.textContent = idx >= 0 ? ((idx + 1) + (sort[idx].dir === 'asc' ? ' ▲' : ' ▼')) : '';
+    });
+  }
+  function renderChips(){
+    chips.innerHTML = '';
+    if(!sort.length){
+      var h = document.createElement('span'); h.className = 'lbhint'; h.textContent = T.hint; chips.appendChild(h); return;
+    }
+    sort.forEach(function(s,i){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'lbchip';
+      var t = document.createElement('span');
+      t.textContent = (i + 1) + '. ' + ths[s.col].getAttribute('data-label') + ' ' + (s.dir === 'asc' ? '▲' : '▼');
+      var x = document.createElement('span'); x.className = 'lbx'; x.textContent = '×'; x.title = T.remove;
+      b.appendChild(t); b.appendChild(x);
+      b.addEventListener('click', function(ev){
+        if(ev.target === x){ sort.splice(i, 1); applySort(); }
+        else { s.dir = (s.dir === 'asc' ? 'desc' : 'asc'); applySort(); }
+      });
+      chips.appendChild(b);
+    });
+  }
+  function updateCount(){
+    var shown = rows.filter(function(r){ return r.style.display !== 'none'; }).length;
+    count.textContent = T.count.replace('{n}', shown).replace('{tot}', rows.length);
+    if(emptyRow){ emptyRow.style.display = shown ? 'none' : ''; if(tbody.lastElementChild !== emptyRow) tbody.appendChild(emptyRow); }
+  }
+  function applySort(){
+    var arr = rows.slice().sort(function(a,b){
+      for(var k = 0; k < sort.length; k++){
+        var s = sort[k], c;
+        if(isNumCol(s.col)){ c = cellNum(a, s.col) - cellNum(b, s.col); }
+        else { c = cellVal(a, s.col).localeCompare(cellVal(b, s.col), T.locale, {sensitivity:'base'}); }
+        if(c !== 0) return s.dir === 'asc' ? c : -c;
+      }
+      return (+a.dataset.orig) - (+b.dataset.orig);
+    });
+    arr.forEach(function(r){ tbody.appendChild(r); });
+    updateMarks(); renderChips(); updateCount();
+  }
+  function applyFilters(){
+    rows.forEach(function(r){
+      var ok = true;
+      for(var col in filters){
+        var f = (filters[col] || '').trim();
+        if(!f) continue;
+        var ci = +col, cell = r.children[ci], txt = cell.textContent.toLowerCase();
+        var hit = false;
+        var m = f.match(/^(>=|<=|>|<)\s*(-?\d+(?:[.,]\d+)?)$/);
+        if(m && isNumCol(ci)){
+          var x = cellNum(r, ci), y = parseFloat(m[2].replace(',', '.'));
+          if(x === -Infinity){ hit = false; }
+          else if(m[1] === '>') hit = x > y;
+          else if(m[1] === '>=') hit = x >= y;
+          else if(m[1] === '<') hit = x < y;
+          else hit = x <= y;
+        } else {
+          hit = txt.indexOf(f.toLowerCase()) >= 0;
+        }
+        if(!hit){ ok = false; break; }
+      }
+      r.style.display = ok ? '' : 'none';
+    });
+    updateCount();
+  }
+  ths.forEach(function(th,i){
+    function toggle(ev){
+      var idx = sort.findIndex(function(s){ return s.col === i; });
+      if(idx >= 0){
+        if(ev && ev.shiftKey){ sort.splice(idx, 1); }
+        else { sort[idx].dir = (sort[idx].dir === 'asc' ? 'desc' : 'asc'); }
+      } else {
+        sort.push({col: i, dir: isNumCol(i) ? 'desc' : 'asc'});
+      }
+      applySort();
+    }
+    th.addEventListener('click', toggle);
+    th.addEventListener('keydown', function(ev){ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); toggle(ev); } });
+  });
+  Array.prototype.forEach.call(table.querySelectorAll('tr.lbfilters input'), function(inp){
+    inp.addEventListener('input', function(){ filters[inp.getAttribute('data-col')] = inp.value; applyFilters(); });
+  });
+  document.getElementById('lbclearsort').addEventListener('click', function(){ sort = []; applySort(); });
+  document.getElementById('lbclearfilters').addEventListener('click', function(){
+    filters = {};
+    Array.prototype.forEach.call(table.querySelectorAll('tr.lbfilters input'), function(i){ i.value = ''; });
+    applyFilters();
+  });
+  renderChips(); updateCount();
+})();
+"""
+
+
+def leader_script(lang):
+    it = lang == "it"
+    t = {
+        "hint": ("Clicca l'intestazione per aggiungere un criterio (1°, 2°, 3°…): riclicca per invertire, Shift+clic per togliere. Filtri: testo contiene; sui numeri anche >, <, >=, <=." if it else
+                 "Click a header to add a sort key (1st, 2nd, 3rd…): click again to flip, Shift+click to remove. Filters: text contains; numbers also accept >, <, >=, <="),
+        "remove": ("Togli questo criterio" if it else "Remove this key"),
+        "count": ("Mostrati {n} di {tot} modelli" if it else "Showing {n} of {tot} models"),
+        "locale": ("it" if it else "en"),
+    }
+    js = LB_JS.replace("__T__", json.dumps(t, ensure_ascii=False))
+    return "<script>" + js + "</script>"
+
+
 CSS = """
 *{box-sizing:border-box}
 :root{--bg:#07070d;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--fg:#e9e9f2;--mut:#9a9ab0;
@@ -349,6 +657,37 @@ a{color:#7dd3fc;text-decoration:none}a:hover{text-decoration:underline}
 footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
 .nav{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
 .nav a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:#cfcfe0}
+.lbwrap{margin-top:6px}
+.lbbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
+.lbchips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1 1 320px}
+.lbchips .lbhint{color:var(--mut);font-size:12px}
+.lbchip{cursor:pointer;border:1px solid rgba(167,139,250,.45);background:rgba(167,139,250,.12);color:var(--fg);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;display:inline-flex;gap:6px;align-items:center}
+.lbchip:hover{border-color:rgba(167,139,250,.8)}
+.lbchip .lbx{opacity:.7;padding:0 2px;font-weight:700}
+.lbchip .lbx:hover{opacity:1;color:#fca5a5}
+.lbbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbbtns button{cursor:pointer;font:inherit;font-size:12px;color:#cfcfe0;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.lbbtns button:hover{border-color:rgba(167,139,250,.6)}
+.lbcount{color:var(--mut);font-size:12px}
+.lbscroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+#lbtable{margin:0;font-size:12px;table-layout:auto}
+#lbtable th{cursor:pointer;user-select:none;white-space:normal;line-height:1.25;padding:10px 5px 8px;vertical-align:bottom;max-width:88px;font-size:10.5px}
+#lbtable th:hover{color:#e9e9f2}
+#lbtable th:focus-visible{outline:2px solid var(--vio);outline-offset:2px;border-radius:6px}
+#lbtable th .lbmark{display:inline-block;margin-left:5px;font-size:10.5px;color:#c4b5fd;font-weight:700}
+#lbtable th.is-sorted{color:#c4b5fd}
+#lbtable tr.lbfilters th{padding:0 4px 8px;cursor:default;border-bottom:1px solid var(--line)}
+#lbtable tr.lbfilters input{width:100%;min-width:58px;font:inherit;font-size:11.5px;color:var(--fg);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:4px 7px;outline:none}
+#lbtable tr.lbfilters input::placeholder{color:#6f6f86}
+#lbtable tr.lbfilters input:focus{border-color:rgba(167,139,250,.6)}
+#lbtable td{padding:7px 5px;white-space:nowrap;font-size:11.5px}
+#lbtable td:first-child{white-space:normal;min-width:104px;max-width:124px}
+#lbtable tbody tr[data-id]:hover{background:rgba(255,255,255,.03)}
+#lbtable td.num{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;text-align:right}
+#lbtable th.num{text-align:right}
+#lbtable tr.lbempty td{text-align:center;color:var(--mut);padding:18px}
+.lblegend{margin:10px 0 0;font-size:12.5px;color:#b9bed2}
+.lblegend code{background:rgba(0,0,0,.4);padding:1px 6px;border-radius:6px;font-family:"JetBrains Mono",Consolas,monospace;font-size:11.5px;color:#ffd479}
 """
 
 def page(lang):
@@ -438,8 +777,31 @@ def page(lang):
 <p>{("Resta fuori il solo GGUF <b>antirez</b> (36,3 GB): l'architettura <code>mistral5</code> è del motore <b>DwarfStar</b> (antirez/ds4, build Makefile per Metal/Linux CUDA/ROCm), non di llama.cpp — la build b13526 conosce solo <code>nemochonk</code>. Senza un build Windows di DwarfStar non è eseguibile qui. Nota della tornata: con 63 GiB di RAM il guard «RAM low &lt; 2048 MiB» scatta se il PC è occupato durante il prefill 24K — chiuso il browser, tutto passa.", "Only the <b>antirez</b> GGUF (36.3 GB) stays out: its <code>mistral5</code> architecture belongs to the <b>DwarfStar</b> engine (antirez/ds4, Makefile builds for Metal/Linux CUDA/ROCm), not llama.cpp — b13526 knows only <code>nemochonk</code>. Without a Windows DwarfStar build it cannot run here. Batch note: with 63 GiB RAM the “RAM low &lt; 2048 MiB” guard fires if the PC is busy during the 24K prefill — close the browser and everything passes.")}</p></div>
 </section>
 
+<section id="classifiche">
+<h2><span class="num">5</span>{"Classifiche — multi-ordine e filtri" if it else "Leaderboards — multi-sort and filters"}</h2>
+<p class="dek">{("Tutti i 13 modelli provati in un'unica tabella. Clicca le intestazioni nell'ordine che vuoi per impilare più criteri di ordinamento (il primo clic è il criterio principale, il secondo il primo spareggio); riclicca per invertire su/giù, Shift+clic per togliere un criterio. Ogni colonna ha il suo filtro: testo (contiene) sulle colonne descrittive, numerico sulle altre con <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (es. <code>&gt;30</code>)." if it else "All 13 tested models in one table. Click headers in the order you want to stack sort keys (first click is the primary key, the second the first tie-breaker); click again to flip asc/desc, Shift+click to remove a key. Every column has its filter: text (contains) on descriptive columns, numeric on the others with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (e.g. <code>&gt;30</code>).")}</p>
+<div class="lbwrap">
+<div class="lbbar">
+<div class="lbchips" id="lbchips"></div>
+<div class="lbbtns"><button type="button" id="lbclearsort">{"Azzera ordine" if it else "Clear sort"}</button><button type="button" id="lbclearfilters">{"Azzera filtri" if it else "Clear filters"}</button><span class="lbcount" id="lbcount"></span></div>
+</div>
+<div class="lbscroll"><table id="lbtable">
+<thead>
+<tr class="lbhead">{leader_head(lang)}</tr>
+<tr class="lbfilters">{leader_filters(lang)}</tr>
+</thead>
+<tbody id="lbbody">
+{leader_rows(lang)}
+<tr id="lbempty" class="lbempty" style="display:none"><td colspan="12">{"Nessun modello corrisponde ai filtri." if it else "No model matches the filters."}</td></tr>
+</tbody>
+</table></div>
+<p class="lblegend">{("<b>Come leggere i numeri.</b> <i>Velocità</i>: media aritmetica e picco per richiesta sulle 32 misure della suite (AIME-20 + tool-call 9 + batteria lite; DeepSeek 29, senza batteria lite). <i>VRAM / RAM necessaria / occupata</i>: <b>necessaria</b> = quota pianificata per i pesi al contesto di prova (pesi totali del quant per i llama.cpp che sbordano); <b>occupata</b> = memoria realmente occupata a modello carico, delta misurato sulla macchina il 20/12/2026. KV cache e contesto sono quelli usati nei test." if it else "<b>How to read the numbers.</b> <i>Speed</i>: arithmetic mean and per-request peak over the suite's 32 measurements (AIME-20 + tool calls 9 + lite battery; DeepSeek 29, no lite battery). <i>VRAM / RAM needed / used</i>: <b>needed</b> = planned footprint for the weights at the test context (total quant weights for llama.cpp models that spill); <b>used</b> = memory actually occupied with the model loaded, delta measured on the machine on 20/12/2026. KV cache and context are the ones used in the tests. Shift+click a header to remove a sort key.")}</p>
+</div>
+{leader_script(lang)}
+</section>
+
 <section id="recap">
-<h2><span class="num">5</span>{"Tutti i modelli testati finora" if it else "All models tested so far"}</h2>
+<h2><span class="num">6</span>{"Tutti i modelli testati finora" if it else "All models tested so far"}</h2>
 <p class="dek">{("Riepilogo dei numeri già pubblicati (report precedenti) più il nuovo arrivato. Stessa suite, stessa macchina: RTX 5090 32 GB, i9-13900K, 64 GB DDR5." if it else "Recap of previously published numbers plus the newcomer. Same suite, same machine: RTX 5090 32 GB, i9-13900K, 64 GB DDR5.")}</p>
 <div class="panel"><table>
 <tr><th>{"Modello / motore" if it else "Model / engine"}</th><th>AIME-20</th><th>{"Tool-call 9" if it else "Tool calls 9"}</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>{"Note" if it else "Notes"}</th></tr>
