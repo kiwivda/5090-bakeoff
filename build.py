@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Genera index.html (IT) e en.html (EN) per il living report 5090-bakeoff.
-Legge i JSON grezzi di Mistral 5 Nano da H:/AI/Report/mistral5-nano e incorpora il recap dei modelli gia' testati.
+Legge i JSON grezzi di Mistral 5 Nano dalla cartella dati (env BAKEOFF_DATA o cartella sorella del repo) e incorpora il recap dei modelli gia' testati.
 Uso: python build.py"""
 import json, os, statistics, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-MISTRAL_DIR = os.environ.get("MISTRAL_DIR", r"H:\AI\Report\mistral5-nano")
+DATA = os.environ.get("BAKEOFF_DATA") or os.path.dirname(ROOT)
+MISTRAL_DIR = os.environ.get("MISTRAL_DIR", os.path.join(DATA, "mistral5-nano"))
 
 
 def load(p):
@@ -66,7 +67,7 @@ D_TAGS = [
 ]
 DER = []
 for _tag, _q, _gb in D_TAGS:
-    _base = os.path.join(r"H:\AI\Report", "mistral5-" + _tag)
+    _base = os.path.join(DATA, "mistral5-" + _tag)
     _d = {"tag": _tag, "q": _q, "gb": _gb, "bench": None, "tc": None, "aime": None}
     try:
         _d["bench"] = bench_stats(os.path.join(_base, "bench_%s.json" % _tag))
@@ -103,7 +104,7 @@ B_TAGS = [
 ]
 BAS = []
 for _bid, _tag, _label in B_TAGS:
-    _bbase = os.path.join(r"H:\AI\Report", _bid)
+    _bbase = os.path.join(DATA, _bid)
     _bd = {"id": _bid, "tag": _tag, "label": _label, "bench": None, "tc": None, "aime": None, "probe": None}
     try:
         _bd["bench"] = bench_stats(os.path.join(_bbase, "bench_%s.json" % _tag))
@@ -265,7 +266,7 @@ def mistral_rows():
     fail = ", ".join(tc["failed"]) if tc["failed"] else "—"
     rows.append(f"""<tr><td><b>Tool-call 9</b><div class="eng">5 chiamate, 1 parallela, 2 no-call, 1 follow-up</div></td>
 <td class="{cls_t}">{tc['ok']}/{tc['tot']}</td><td class="mono">{tc['secs']} s</td>
-<td class="note">{'fallisce ' if tc['failed'] else ''}<code>{fail}</code> (chiama search_plex invece di rispondere)</td></tr>""")
+<td class="note">{'fallisce ' if tc['failed'] else ''}<code>{fail}</code> (chiama search_library invece di rispondere)</td></tr>""")
     rows.append(f"""<tr><td><b>Decode 900</b><div class="eng">~500 parole in italiano, 900 token, temp 0</div></td>
 <td class="{"comp" if d900["ok"] else "poor"}">{'✅' if d900['ok'] else '❌'}</td><td class="mono">{d900['secs']} s</td>
 <td class="mono">{num(d900['dec'],1)} tok/s</td></tr>""")
@@ -355,7 +356,7 @@ def _lb_rates(rels):
     pre, dec = [], []
     for rel in rels:
         try:
-            d = load(os.path.join(r"H:\AI\Report", rel))
+            d = load(os.path.join(DATA, rel))
         except Exception:
             continue
         if isinstance(d, dict) and d.get("results"):
@@ -775,7 +776,7 @@ def page(lang):
 <tr><td><b>Probe 3</b><div class="eng">{"solo non censurati" if it else "uncensored only"}</div></td><td class="mut">—</td><td class="poor">{probe_txt()}</td></tr>
 </table></div>
 <div class="callout"><h3>{"Cosa dicono i numeri" if it else "What the numbers say"}</h3>
-<p>{("Mistral 5 Nano <b>funziona</b> su una 5090 con 64 GB di RAM: vision e tool-call ci sono, AIME-20 lo vedi sopra. Ma è un modello da 95 B: decode ~24 tok/s e prefill ~606 tok/s sono <b>20–60× più lenti</b> di Qwen4-35B-A3B su Basalt (444 e 39.503 tok/s). Due trappole misurate: (1) senza <code>-lm none</code> (mmap) il decode crolla a 9 tok/s per le pagine non residenti; (2) l'MTP (<code>--spec-type draft-mtp</code>) qui <b>rallenta</b> (22,5 vs 28,7 tok/s, 12/31 draft accettati) → tengo spento. Tool-call: 8/9, fallisce il caso «no-call conoscenza» (chiama <code>search_plex</code> su «chi ha diretto Alien»)." if it else "Mistral 5 Nano <b>works</b> on a 5090 with 64 GB RAM: vision and tool calls are there, AIME-20 is above. But it is a 95 B model: ~24 tok/s decode and ~606 tok/s prefill are <b>20–60× slower</b> than Qwen4-35B-A3B on Basalt (444 and 39,503 tok/s). Two measured traps: (1) without <code>-lm none</code> (mmap) decode collapses to 9 tok/s because pages are not resident; (2) MTP (<code>--spec-type draft-mtp</code>) here is <b>slower</b> (22.5 vs 28.7 tok/s, 12/31 drafts accepted) → left off. Tool calls: 8/9, failing the “no-call knowledge” case (calls <code>search_plex</code> on “who directed Alien”).")
+<p>{("Mistral 5 Nano <b>funziona</b> su una 5090 con 64 GB di RAM: vision e tool-call ci sono, AIME-20 lo vedi sopra. Ma è un modello da 95 B: decode ~24 tok/s e prefill ~606 tok/s sono <b>20–60× più lenti</b> di Qwen4-35B-A3B su Basalt (444 e 39.503 tok/s). Due trappole misurate: (1) senza <code>-lm none</code> (mmap) il decode crolla a 9 tok/s per le pagine non residenti; (2) l'MTP (<code>--spec-type draft-mtp</code>) qui <b>rallenta</b> (22,5 vs 28,7 tok/s, 12/31 draft accettati) → tengo spento. Tool-call: 8/9, fallisce il caso «no-call conoscenza» (chiama <code>search_library</code> su «chi ha diretto Alien»)." if it else "Mistral 5 Nano <b>works</b> on a 5090 with 64 GB RAM: vision and tool calls are there, AIME-20 is above. But it is a 95 B model: ~24 tok/s decode and ~606 tok/s prefill are <b>20–60× slower</b> than Qwen4-35B-A3B on Basalt (444 and 39,503 tok/s). Two measured traps: (1) without <code>-lm none</code> (mmap) decode collapses to 9 tok/s because pages are not resident; (2) MTP (<code>--spec-type draft-mtp</code>) here is <b>slower</b> (22.5 vs 28.7 tok/s, 12/31 drafts accepted) → left off. Tool calls: 8/9, failing the “no-call knowledge” case (calls <code>search_library</code> on “who directed Alien”).")
 + (" La versione <b>abliterated</b> (IQ3_M, stesso mmproj) fa 18/20 su AIME (i casi #4 e #17 finiscono in <code>length</code> a 16.384 token), 8/9 tool-call e il probe 3/3 «esegue»; velocità in linea con la standard (varia 48 vs 24 tok/s sul decode 900 tra i due run: macchina in uso, misura rumorosa)." if it else " The <b>abliterated</b> build (IQ3_M, same mmproj) scores 18/20 on AIME (#4 and #17 hit the 16,384-token limit), 8/9 tool calls and probe 3/3 “complies”; speed in line with the standard (48 vs 24 tok/s on decode 900 across the two runs: machine in use, noisy measurement).")}</p></div>
 </section>
 
@@ -798,7 +799,7 @@ def page(lang):
 {bas_rows(lang)}
 </table></div>
 <div class="callout"><h3>{"Cosa resta fuori" if it else "What is left out"}</h3>
-<p>{("Resta fuori il solo GGUF <b>antirez</b> (36,3 GB): l'architettura <code>mistral5</code> è del motore <b>DwarfStar</b> (antirez/ds4, build Makefile per Metal/Linux CUDA/ROCm), non di llama.cpp — la build b13526 conosce solo <code>nemochonk</code>. Senza un build Windows di DwarfStar non è eseguibile qui. Nota della tornata: con 63 GiB di RAM il guard «RAM low &lt; 2048 MiB» scatta se il PC è occupato durante il prefill 24K — chiuso il browser, tutto passa.", "Only the <b>antirez</b> GGUF (36.3 GB) stays out: its <code>mistral5</code> architecture belongs to the <b>DwarfStar</b> engine (antirez/ds4, Makefile builds for Metal/Linux CUDA/ROCm), not llama.cpp — b13526 knows only <code>nemochonk</code>. Without a Windows DwarfStar build it cannot run here. Batch note: with 63 GiB RAM the “RAM low &lt; 2048 MiB” guard fires if the PC is busy during the 24K prefill — close the browser and everything passes.")}</p></div>
+<p>{("Resta fuori il solo GGUF <b>antirez</b> (36,3 GB): l'architettura <code>mistral5</code> è del motore <b>DwarfStar</b> (antirez/ds4, build Makefile per Metal/Linux CUDA/ROCm), non di llama.cpp — la build b13526 conosce solo <code>nemochonk</code>. Senza un build Windows di DwarfStar non è eseguibile qui. Nota della tornata: con 64 GB di RAM il guard del motore («RAM low &lt; 2048 MiB») scatta se la memoria host è occupata durante il prefill 24K — liberata la memoria, la prova passa.", "Only the <b>antirez</b> GGUF (36.3 GB) stays out: its <code>mistral5</code> architecture belongs to the <b>DwarfStar</b> engine (antirez/ds4, Makefile builds for Metal/Linux CUDA/ROCm), not llama.cpp — b13526 knows only <code>nemochonk</code>. Without a Windows DwarfStar build it cannot run here. Batch note: with 64 GB RAM the engine's “RAM low &lt; 2048 MiB” guard fires when host memory is busy during the 24K prefill — free it and the test passes.")}</p></div>
 </section>
 
 
@@ -812,7 +813,7 @@ def page(lang):
 </section>
 
 <footer>
-{("Dati grezzi: <code>H:\\AI\\Report\\mistral5-nano\\</code> e <code>H:\\AI\\Report\\mistral5-iq2xxs|iq2xs|q2k|q2kxl|basalt|heretic|unc\\</code> (JSON) e build.py in questo repo. Report precedenti: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Aggiornato il 20 dicembre 2026." if it else "Raw data: <code>H:\\AI\\Report\\mistral5-nano\\</code> and <code>H:\\AI\\Report\\mistral5-iq2xxs|iq2xs|q2k|q2kxl|basalt|heretic|unc\\</code> (JSON) and build.py in this repo. Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 20 December 2026.")}
+{("Dati grezzi e generatore: nel repository <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Report precedenti: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Aggiornato il 20 dicembre 2026." if it else "Raw data and generator: in the <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> repository (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 20 December 2026.")}
 </footer>
 </div></body></html>"""
     return s

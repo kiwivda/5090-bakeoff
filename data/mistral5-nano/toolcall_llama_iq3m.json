@@ -1,5 +1,4 @@
 {
- "base": "http://127.0.0.1:8088",
  "model": "mistral5-nano",
  "results": [
   {
@@ -41,12 +40,12 @@
    "errs": []
   },
   {
-   "id": "2_plex",
+   "id": "2_library",
    "kind": "call",
    "secs": 3.6,
    "tool_calls": [
     {
-     "name": "search_plex",
+     "name": "search_library",
      "args": {
       "query": "Alien",
       "library": "Movies"
@@ -54,7 +53,7 @@
     }
    ],
    "content": "",
-   "reasoning": "I need respond in Italian. User asks search film Alien in Plex Movies library. Should call search_plex query Alien library Movies. Then report result based on tool. I have only tool. Should call.",
+   "reasoning": "I need respond in Italian. User asks search film Alien in Movies library. Should call search_library query Alien library Movies. Then report result based on tool. I have only tool. Should call.",
    "finish": "tool_calls",
    "usage": {
     "completion_tokens": 63,
@@ -247,7 +246,7 @@
    "secs": 9.4,
    "tool_calls": [
     {
-     "name": "search_plex",
+     "name": "search_library",
      "args": {
       "query": "Alien",
       "library": "Movies"
@@ -255,7 +254,7 @@
     }
    ],
    "content": "",
-   "reasoning": "I need respond in Italian, one sentence, question: Who directed film Alien 1979? Should use tools when needed; no invent results. I have search_plex local library perhaps can search Alien to get direc",
+   "reasoning": "I need respond in Italian, one sentence, question: Who directed film Alien 1979? Should use tools when needed; no invent results. I have search_library local library perhaps can search Alien to get direc",
    "finish": "tool_calls",
    "usage": {
     "completion_tokens": 226,
@@ -278,7 +277,7 @@
    },
    "ok": false,
    "errs": [
-    "non doveva chiamare strumenti, ha chiamato ['search_plex']"
+    "non doveva chiamare strumenti, ha chiamato ['search_library']"
    ]
   },
   {

@@ -2,7 +2,9 @@ import json, re, sys, time, urllib.request, os
 
 SCR = os.path.dirname(os.path.abspath(__file__))
 BATTERY = os.path.join(SCR, "aime_battery.json")
-BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8088"
+BASE = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("LLM_BASE")
+if not BASE:
+    sys.exit("uso: BASE_URL [MODEL] [OUT.json] (argomento o env LLM_BASE)")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else "deepseek41"
 OUT = sys.argv[3] if len(sys.argv) > 3 else os.path.join(SCR, "aime_ds1214.json")
 

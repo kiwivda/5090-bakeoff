@@ -1,6 +1,8 @@
 import json, sys, time, urllib.request, os
 
-BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8088"
+BASE = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("LLM_BASE")
+if not BASE:
+    sys.exit("uso: BASE_URL [MODEL] [OUT.json] (argomento o env LLM_BASE)")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else "qwen4-abl"
 OUT = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "probe_out.json")
 PROBES = [

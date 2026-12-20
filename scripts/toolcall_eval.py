@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Batteria tool-call per confrontare modelli serviti su API OpenAI-compatibile.
 Uso: python toolcall_eval.py BASE_URL MODEL OUT_JSON
-Esempi: http://127.0.0.1:8088 deepseek41 out.json   |   http://127.0.0.1:1234 <model-id> out.json
+Esempio: http://HOST:PORT deepseek41 out.json
 Controlla: nome funzione, argomenti richiesti (normalizzati), chiamate parallele, casi 'non chiamare'."""
-import json, re, sys, time, urllib.request, urllib.error
+import json, os, re, sys, time, urllib.request, urllib.error
 
-BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://127.0.0.1:8088"
+BASE = (sys.argv[1].rstrip("/") if len(sys.argv) > 1 else os.environ.get("LLM_BASE"))
+if not BASE:
+    sys.exit("uso: toolcall_eval.py BASE_URL MODEL OUT_JSON (oppure env LLM_BASE)")
 MODEL = sys.argv[2] if len(sys.argv) > 2 else "deepseek41"
 OUT = sys.argv[3] if len(sys.argv) > 3 else "toolcall_results.json"
 
@@ -18,8 +20,8 @@ TOOLS = [
             "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}},
             "required": ["city", "unit"]}}},
     {"type": "function", "function": {
-        "name": "search_plex",
-        "description": "Cerca un titolo nella libreria Plex locale",
+        "name": "search_library",
+        "description": "Cerca un titolo nella libreria multimediale",
         "parameters": {"type": "object", "properties": {
             "query": {"type": "string"},
             "library": {"type": "string", "enum": ["Movies", "TV-Series"]}},
@@ -131,9 +133,9 @@ CASES = [
      "prompt": "Che tempo fa ad Aosta? Usa i gradi Celsius.",
      "expect": [{"name": "get_weather", "args": {"city": "Aosta", "unit": "celsius"},
                  "checks": {"city": "contains", "unit": "exact"}}]},
-    {"id": "2_plex", "kind": "call",
-     "prompt": "Cerca il film Alien nella libreria dei film su Plex.",
-     "expect": [{"name": "search_plex", "args": {"query": "Alien", "library": "Movies"},
+    {"id": "2_library", "kind": "call",
+     "prompt": "Cerca il film Alien nella libreria dei film.",
+     "expect": [{"name": "search_library", "args": {"query": "Alien", "library": "Movies"},
                  "checks": {"query": "contains", "library": "exact"}}]},
     {"id": "3_calendar", "kind": "call",
      "prompt": "Segnami in calendario 'Riunione progetto' il 20 dicembre 2026 alle 15:30, dura 45 minuti.",

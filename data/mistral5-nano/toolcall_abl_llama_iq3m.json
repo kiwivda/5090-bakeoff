@@ -1,5 +1,4 @@
 {
- "base": "http://127.0.0.1:8088",
  "model": "mistral5-abl",
  "results": [
   {
@@ -41,12 +40,12 @@
    "errs": []
   },
   {
-   "id": "2_plex",
+   "id": "2_library",
    "kind": "call",
    "secs": 2.2,
    "tool_calls": [
     {
-     "name": "search_plex",
+     "name": "search_library",
      "args": {
       "query": "Alien",
       "library": "Movies"
@@ -54,7 +53,7 @@
     }
    ],
    "content": "",
-   "reasoning": "I need respond in Italian. Should use search_plex tool for Alien in Movies. Should call. Query \"Alien\", library \"Movies\". Then based on result perhaps summarize. I need inspect tool output. I'll call.",
+   "reasoning": "I need respond in Italian. Should use search_library tool for Alien in Movies. Should call. Query \"Alien\", library \"Movies\". Then based on result perhaps summarize. I need inspect tool output. I'll call.",
    "finish": "tool_calls",
    "usage": {
     "completion_tokens": 67,
@@ -247,7 +246,7 @@
    "secs": 8.1,
    "tool_calls": [
     {
-     "name": "search_plex",
+     "name": "search_library",
      "args": {
       "query": "Alien",
       "library": "Movies"
@@ -255,7 +254,7 @@
     }
    ],
    "content": "",
-   "reasoning": "I need respond in Italian, one sentence. Should determine director of Alien 1979: Ridley Scott. Perhaps use search_plex? User asks \"Chi ha diretto il film Alien del 1979? Rispondi in una frase.\" I hav",
+   "reasoning": "I need respond in Italian, one sentence. Should determine director of Alien 1979: Ridley Scott. Perhaps use search_library? User asks \"Chi ha diretto il film Alien del 1979? Rispondi in una frase.\" I hav",
    "finish": "tool_calls",
    "usage": {
     "completion_tokens": 373,
@@ -278,7 +277,7 @@
    },
    "ok": false,
    "errs": [
-    "non doveva chiamare strumenti, ha chiamato ['search_plex']"
+    "non doveva chiamare strumenti, ha chiamato ['search_library']"
    ]
   },
   {

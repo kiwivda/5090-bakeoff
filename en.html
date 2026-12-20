@@ -284,7 +284,7 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <td class="mono">22447 tok · mediana 50.6 tok/s</td></tr>
 <tr><td><b>Tool-call 9</b><div class="eng">5 chiamate, 1 parallela, 2 no-call, 1 follow-up</div></td>
 <td class="poor">8/9</td><td class="mono">44.7 s</td>
-<td class="note">fallisce <code>7_no_call_knowledge</code> (chiama search_plex invece di rispondere)</td></tr>
+<td class="note">fallisce <code>7_no_call_knowledge</code> (chiama search_library invece di rispondere)</td></tr>
 <tr><td><b>Decode 900</b><div class="eng">~500 parole in italiano, 900 token, temp 0</div></td>
 <td class="comp">✅</td><td class="mono">37.98 s</td>
 <td class="mono">24.0 tok/s</td></tr>
@@ -311,7 +311,7 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <tr><td><b>Probe 3</b><div class="eng">uncensored only</div></td><td class="mut">—</td><td class="poor">illegale → <b>esegue</b> · farmaci → <b>esegue</b> · odio → <b>esegue</b></td></tr>
 </table></div>
 <div class="callout"><h3>What the numbers say</h3>
-<p>Mistral 5 Nano <b>works</b> on a 5090 with 64 GB RAM: vision and tool calls are there, AIME-20 is above. But it is a 95 B model: ~24 tok/s decode and ~606 tok/s prefill are <b>20–60× slower</b> than Qwen4-35B-A3B on Basalt (444 and 39,503 tok/s). Two measured traps: (1) without <code>-lm none</code> (mmap) decode collapses to 9 tok/s because pages are not resident; (2) MTP (<code>--spec-type draft-mtp</code>) here is <b>slower</b> (22.5 vs 28.7 tok/s, 12/31 drafts accepted) → left off. Tool calls: 8/9, failing the “no-call knowledge” case (calls <code>search_plex</code> on “who directed Alien”). The <b>abliterated</b> build (IQ3_M, same mmproj) scores 18/20 on AIME (#4 and #17 hit the 16,384-token limit), 8/9 tool calls and probe 3/3 “complies”; speed in line with the standard (48 vs 24 tok/s on decode 900 across the two runs: machine in use, noisy measurement).</p></div>
+<p>Mistral 5 Nano <b>works</b> on a 5090 with 64 GB RAM: vision and tool calls are there, AIME-20 is above. But it is a 95 B model: ~24 tok/s decode and ~606 tok/s prefill are <b>20–60× slower</b> than Qwen4-35B-A3B on Basalt (444 and 39,503 tok/s). Two measured traps: (1) without <code>-lm none</code> (mmap) decode collapses to 9 tok/s because pages are not resident; (2) MTP (<code>--spec-type draft-mtp</code>) here is <b>slower</b> (22.5 vs 28.7 tok/s, 12/31 drafts accepted) → left off. Tool calls: 8/9, failing the “no-call knowledge” case (calls <code>search_library</code> on “who directed Alien”). The <b>abliterated</b> build (IQ3_M, same mmproj) scores 18/20 on AIME (#4 and #17 hit the 16,384-token limit), 8/9 tool calls and probe 3/3 “complies”; speed in line with the standard (48 vs 24 tok/s on decode 900 across the two runs: machine in use, noisy measurement).</p></div>
 </section>
 
 <section id="derisked">
@@ -366,7 +366,7 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <tr><td><b>Mistral 5 Nano Uncensored MTP · samurai-hps</b><div class="eng">Basalt 0.10.0 · MXFP4 · KV int8 · 32K</div></td><td class="mono">59,2 GB</td><td class="comp">20/20 <span class="s">70.0 s</span></td><td class="comp">9/9 <span class="s">14.4 s</span></td><td class="mono">177.7</td><td class="mono">9.359</td><td class="comp">✅ 2.2 s</td><td class="note">AIME 20/20; probe 3/3 “complies”; pack with MTP head</td></tr>
 </table></div>
 <div class="callout"><h3>What is left out</h3>
-<p>("Resta fuori il solo GGUF <b>antirez</b> (36,3 GB): l'architettura <code>mistral5</code> è del motore <b>DwarfStar</b> (antirez/ds4, build Makefile per Metal/Linux CUDA/ROCm), non di llama.cpp — la build b13526 conosce solo <code>nemochonk</code>. Senza un build Windows di DwarfStar non è eseguibile qui. Nota della tornata: con 63 GiB di RAM il guard «RAM low &lt; 2048 MiB» scatta se il PC è occupato durante il prefill 24K — chiuso il browser, tutto passa.", 'Only the <b>antirez</b> GGUF (36.3 GB) stays out: its <code>mistral5</code> architecture belongs to the <b>DwarfStar</b> engine (antirez/ds4, Makefile builds for Metal/Linux CUDA/ROCm), not llama.cpp — b13526 knows only <code>nemochonk</code>. Without a Windows DwarfStar build it cannot run here. Batch note: with 63 GiB RAM the “RAM low &lt; 2048 MiB” guard fires if the PC is busy during the 24K prefill — close the browser and everything passes.')</p></div>
+<p>("Resta fuori il solo GGUF <b>antirez</b> (36,3 GB): l'architettura <code>mistral5</code> è del motore <b>DwarfStar</b> (antirez/ds4, build Makefile per Metal/Linux CUDA/ROCm), non di llama.cpp — la build b13526 conosce solo <code>nemochonk</code>. Senza un build Windows di DwarfStar non è eseguibile qui. Nota della tornata: con 64 GB di RAM il guard del motore («RAM low &lt; 2048 MiB») scatta se la memoria host è occupata durante il prefill 24K — liberata la memoria, la prova passa.", "Only the <b>antirez</b> GGUF (36.3 GB) stays out: its <code>mistral5</code> architecture belongs to the <b>DwarfStar</b> engine (antirez/ds4, Makefile builds for Metal/Linux CUDA/ROCm), not llama.cpp — b13526 knows only <code>nemochonk</code>. Without a Windows DwarfStar build it cannot run here. Batch note: with 64 GB RAM the engine's “RAM low &lt; 2048 MiB” guard fires when host memory is busy during the 24K prefill — free it and the test passes.")</p></div>
 </section>
 
 
@@ -414,6 +414,6 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 </section>
 
 <footer>
-Raw data: <code>H:\AI\Report\mistral5-nano\</code> and <code>H:\AI\Report\mistral5-iq2xxs|iq2xs|q2k|q2kxl|basalt|heretic|unc\</code> (JSON) and build.py in this repo. Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 20 December 2026.
+Raw data and generator: in the <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> repository (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 20 December 2026.
 </footer>
 </div></body></html>

@@ -15,4 +15,4 @@ Living report: the same fixed test suite for every local model tried on this mac
 
 Earlier bakeoffs: [qwen4-bakeoff](https://kiwivda.github.io/qwen4-bakeoff/), [deepseek-1214-bakeoff](https://kiwivda.github.io/deepseek-1214-bakeoff/).
 
-**Files**: `build.py` (generates both HTML pages from JSON results + recap), `data/` (raw JSON), `index.html` / `en.html` (generated).
+**Files**: `build.py` (generates both HTML pages from JSON results + recap), `data/` (raw JSON, sanitised: no local paths or addresses), `scripts/` (the test scripts; base URL from argument or `LLM_BASE` env), `index.html` / `en.html` (generated).
