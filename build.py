@@ -657,7 +657,9 @@ a{color:#7dd3fc;text-decoration:none}a:hover{text-decoration:underline}
 footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
 .nav{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
 .nav a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:#cfcfe0}
+#classifiche{--lbw:min(1440px,calc(100vw - 24px));width:var(--lbw);margin-left:calc(50% - var(--lbw) / 2);margin-right:0}
 .lbwrap{margin-top:6px}
+.lblegend{max-width:118ch}
 .lbbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
 .lbchips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1 1 320px}
 .lbchips .lbhint{color:var(--mut);font-size:12px}
@@ -670,21 +672,21 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 .lbbtns button:hover{border-color:rgba(167,139,250,.6)}
 .lbcount{color:var(--mut);font-size:12px}
 .lbscroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
-#lbtable{margin:0;font-size:12px;table-layout:auto}
-#lbtable th{cursor:pointer;user-select:none;white-space:normal;line-height:1.25;padding:10px 5px 8px;vertical-align:bottom;max-width:88px;font-size:10.5px}
+#lbtable{margin:0;font-size:12px;table-layout:auto;width:100%}
+#lbtable th{cursor:pointer;user-select:none;white-space:normal;line-height:1.25;padding:12px 10px 9px;vertical-align:bottom;font-size:10.5px;text-align:left}
 #lbtable th:hover{color:#e9e9f2}
 #lbtable th:focus-visible{outline:2px solid var(--vio);outline-offset:2px;border-radius:6px}
 #lbtable th .lbmark{display:inline-block;margin-left:5px;font-size:10.5px;color:#c4b5fd;font-weight:700}
 #lbtable th.is-sorted{color:#c4b5fd}
-#lbtable tr.lbfilters th{padding:0 4px 8px;cursor:default;border-bottom:1px solid var(--line)}
+#lbtable tr.lbfilters th{padding:0 8px 9px;cursor:default;border-bottom:1px solid var(--line);text-align:left}
 #lbtable tr.lbfilters input{width:100%;min-width:58px;font:inherit;font-size:11.5px;color:var(--fg);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:4px 7px;outline:none}
 #lbtable tr.lbfilters input::placeholder{color:#6f6f86}
 #lbtable tr.lbfilters input:focus{border-color:rgba(167,139,250,.6)}
-#lbtable td{padding:7px 5px;white-space:nowrap;font-size:11.5px}
-#lbtable td:first-child{white-space:normal;min-width:104px;max-width:124px}
+#lbtable td{padding:8px 10px;white-space:nowrap;font-size:12px;text-align:left}
+#lbtable td:first-child{white-space:nowrap;min-width:auto}
 #lbtable tbody tr[data-id]:hover{background:rgba(255,255,255,.03)}
-#lbtable td.num{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;text-align:right}
-#lbtable th.num{text-align:right}
+#lbtable td.num{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;text-align:left}
+#lbtable th.num{text-align:left}
 #lbtable tr.lbempty td{text-align:center;color:var(--mut);padding:18px}
 .lblegend{margin:10px 0 0;font-size:12.5px;color:#b9bed2}
 .lblegend code{background:rgba(0,0,0,.4);padding:1px 6px;border-radius:6px;font-family:"JetBrains Mono",Consolas,monospace;font-size:11.5px;color:#ffd479}
@@ -716,8 +718,31 @@ def page(lang):
 </div>
 </header>
 
+<section id="classifiche">
+<h2><span class="num">1</span>{"Classifiche — multi-ordine e filtri" if it else "Leaderboards — multi-sort and filters"}</h2>
+<p class="dek">{("Tutti i 13 modelli provati in un'unica tabella. Clicca le intestazioni nell'ordine che vuoi per impilare più criteri di ordinamento (il primo clic è il criterio principale, il secondo il primo spareggio); riclicca per invertire su/giù, Shift+clic per togliere un criterio. Ogni colonna ha il suo filtro: testo (contiene) sulle colonne descrittive, numerico sulle altre con <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (es. <code>&gt;30</code>)." if it else "All 13 tested models in one table. Click headers in the order you want to stack sort keys (first click is the primary key, the second the first tie-breaker); click again to flip asc/desc, Shift+click to remove a key. Every column has its filter: text (contains) on descriptive columns, numeric on the others with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (e.g. <code>&gt;30</code>).")}</p>
+<div class="lbwrap">
+<div class="lbbar">
+<div class="lbchips" id="lbchips"></div>
+<div class="lbbtns"><button type="button" id="lbclearsort">{"Azzera ordine" if it else "Clear sort"}</button><button type="button" id="lbclearfilters">{"Azzera filtri" if it else "Clear filters"}</button><span class="lbcount" id="lbcount"></span></div>
+</div>
+<div class="lbscroll"><table id="lbtable">
+<thead>
+<tr class="lbhead">{leader_head(lang)}</tr>
+<tr class="lbfilters">{leader_filters(lang)}</tr>
+</thead>
+<tbody id="lbbody">
+{leader_rows(lang)}
+<tr id="lbempty" class="lbempty" style="display:none"><td colspan="12">{"Nessun modello corrisponde ai filtri." if it else "No model matches the filters."}</td></tr>
+</tbody>
+</table></div>
+<p class="lblegend">{("<b>Come leggere i numeri.</b> <i>Velocità</i>: media aritmetica e picco per richiesta sulle 32 misure della suite (AIME-20 + tool-call 9 + batteria lite; DeepSeek 29, senza batteria lite). <i>VRAM / RAM necessaria / occupata</i>: <b>necessaria</b> = quota pianificata per i pesi al contesto di prova (pesi totali del quant per i llama.cpp che sbordano); <b>occupata</b> = memoria realmente occupata a modello carico, delta misurato sulla macchina il 20/12/2026. KV cache e contesto sono quelli usati nei test." if it else "<b>How to read the numbers.</b> <i>Speed</i>: arithmetic mean and per-request peak over the suite's 32 measurements (AIME-20 + tool calls 9 + lite battery; DeepSeek 29, no lite battery). <i>VRAM / RAM needed / used</i>: <b>needed</b> = planned footprint for the weights at the test context (total quant weights for llama.cpp models that spill); <b>used</b> = memory actually occupied with the model loaded, delta measured on the machine on 20/12/2026. KV cache and context are the ones used in the tests. Shift+click a header to remove a sort key.")}</p>
+</div>
+{leader_script(lang)}
+</section>
+
 <section id="suite">
-<h2><span class="num">1</span>{"La suite, sempre la stessa" if it else "The suite, always the same"}</h2>
+<h2><span class="num">2</span>{"La suite, sempre la stessa" if it else "The suite, always the same"}</h2>
 <p class="dek">{("Tutti i modelli passano dalle stesse prove, con gli stessi script e a temperatura 0. I token di prompt non sono identici tra tokenizer (il documento di 24K fa 21.130 token a Qwen4 e 15.288 a Mistral) e lo si annota." if it else "Every model runs the same tests, same scripts, temperature 0. Prompt tokens differ between tokenizers (the 24K document is 21,130 tokens for Qwen4 and 15,288 for Mistral); noted where relevant.")}</p>
 <div class="panel">
 <ul class="sp">
@@ -730,7 +755,7 @@ def page(lang):
 </section>
 
 <section id="mistral">
-<h2><span class="num">2</span>Mistral 5 Nano 95B-A7B <span style="color:var(--mut);font-weight:500">· llama.cpp b13504 · IQ3_M</span></h2>
+<h2><span class="num">3</span>Mistral 5 Nano 95B-A7B <span style="color:var(--mut);font-weight:500">· llama.cpp b13504 · IQ3_M</span></h2>
 <p class="dek">{("Release del 17/12 (pesi aperti, licenza MIT modificata), 95,2 B parametri totali e 6,7 B attivi per token, MoE con 512 esperti top-10 in 72 blocchi, contesto 1M nativo, vision Pixtral, tool call nativi, reasoning low/high/max. Su questa macchina gira con llama.cpp (build giornaliero b13504, CUDA 13.5) e il quant GGUF IQ3_M di grokked-it." if it else "Released 17/12 (open weights, modified MIT), 95.2 B total parameters and 6.7 B active per token, MoE with 512 top-10 experts across 72 blocks, 1M native context, Pixtral vision, native tool calls, low/high/max reasoning. On this machine it runs on llama.cpp (daily build b13504, CUDA 13.5) with grokked-it's IQ3_M GGUF quant.")}</p>
 <div class="panel"><dl class="spec">
 <dt>{"Pesi" if it else "Weights"}</dt><dd>IQ3_M <b>45,14 GB</b> (esperti IQ3_S 3,44 bit + imatrix) + mmproj F16 <b>3,34 GB</b> · sha256 verificati</dd>
@@ -756,18 +781,18 @@ def page(lang):
 </section>
 
 <section id="derisked">
-<h2><span class="num">3</span>Mistral 5 Nano — quant piccoli Derisked <span style="color:var(--mut);font-weight:500">· llama.cpp b13526 · GGUF</span></h2>
+<h2><span class="num">4</span>Mistral 5 Nano — quant piccoli Derisked <span style="color:var(--mut);font-weight:500">· llama.cpp b13526 · GGUF</span></h2>
 <p class="dek">{("Seconda tornata del 20 dicembre: quattro GGUF «Derisked» di Zapdev-Labs (arch nemochonk) sul motore llama.cpp aggiornato a b13526 (CUDA 13.5). Stessa suite, temperatura 0, contesto 32K, KV q8_0 su K e V; vision con mmproj BF16.", "Second batch of 20 December: four “Derisked” GGUFs by Zapdev-Labs (nemochonk arch) on llama.cpp updated to b13526 (CUDA 13.5). Same suite, temperature 0, 32K context, q8_0 KV on K and V; vision with BF16 mmproj.")}</p>
 <div class="panel"><table>
 <tr><th>{"Modello" if it else "Model"}</th><th>{"Peso" if it else "Size"}</th><th>AIME-20</th><th>{"Tool-call 9" if it else "Tool calls 9"}</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>{"Note" if it else "Notes"}</th></tr>
 {der_rows(lang)}
 </table></div>
 <div class="callout"><h3>{"Basalt MXFP4 — risolto con la 0.10.0" if it else "Basalt MXFP4 — solved by 0.10.0"}</h3>
-<p>{("I tre pack Basalt MXFP4 (59,2 GB) con la Basalt 0.9.0 caricavano ma rifiutavano la KV (<code>the KV cells could not be mapped</code>); con la <b>0.10.0</b> e <code>--vram-reserve-mib 5400</code> girano: risultati nella sezione 4. Il GGUF antirez resta fuori (arch <code>mistral5</code> = DwarfStar).", "The three Basalt MXFP4 packs (59.2 GB) loaded under Basalt 0.9.0 but refused the KV (<code>the KV cells could not be mapped</code>); with <b>0.10.0</b> and <code>--vram-reserve-mib 5400</code> they run: results in section 4. The antirez GGUF stays out (arch <code>mistral5</code> = DwarfStar).")}</p></div>
+<p>{("I tre pack Basalt MXFP4 (59,2 GB) con la Basalt 0.9.0 caricavano ma rifiutavano la KV (<code>the KV cells could not be mapped</code>); con la <b>0.10.0</b> e <code>--vram-reserve-mib 5400</code> girano: risultati nella sezione 5. Il GGUF antirez resta fuori (arch <code>mistral5</code> = DwarfStar).", "The three Basalt MXFP4 packs (59.2 GB) loaded under Basalt 0.9.0 but refused the KV (<code>the KV cells could not be mapped</code>); with <b>0.10.0</b> and <code>--vram-reserve-mib 5400</code> they run: results in section 5. The antirez GGUF stays out (arch <code>mistral5</code> = DwarfStar).")}</p></div>
 </section>
 
 <section id="basaltpacks">
-<h2><span class="num">4</span>Mistral 5 Nano — pack Basalt MXFP4 <span style="color:var(--mut);font-weight:500">· Basalt 0.10.0 · MXFP4</span></h2>
+<h2><span class="num">5</span>Mistral 5 Nano — pack Basalt MXFP4 <span style="color:var(--mut);font-weight:500">· Basalt 0.10.0 · MXFP4</span></h2>
 <p class="dek">{("La tornata del 20 dicembre sui tre pack Mistral 5 Nano da 59,2 GB: l'engine è la <b>Basalt 0.10.0</b> uscita il 19/12 (dopo la 0.9.0, che li caricava ma rifiutava la KV: <code>the KV cells could not be mapped</code>). Nuovo server Python (venv <code>uv sync</code>), argomenti <code>--vram-reserve-mib 5400 --vision dynamic</code>: 18,2 GiB di esperti in VRAM + 33,8 GiB in RAM, 32K di contesto, KV int8.", "The 20 December batch on the three 59.2 GB Mistral 5 Nano packs: the engine is <b>Basalt 0.10.0</b>, released 19/12 (after 0.9.0, which loaded them but refused the KV: <code>the KV cells could not be mapped</code>). New Python server (venv <code>uv sync</code>), flags <code>--vram-reserve-mib 5400 --vision dynamic</code>: 18.2 GiB of experts in VRAM + 33.8 GiB in RAM, 32K context, int8 KV.")}</p>
 <div class="panel"><table>
 <tr><th>{"Modello" if it else "Model"}</th><th>{"Peso" if it else "Size"}</th><th>AIME-20</th><th>{"Tool-call 9" if it else "Tool calls 9"}</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>{"Note" if it else "Notes"}</th></tr>
@@ -777,28 +802,6 @@ def page(lang):
 <p>{("Resta fuori il solo GGUF <b>antirez</b> (36,3 GB): l'architettura <code>mistral5</code> è del motore <b>DwarfStar</b> (antirez/ds4, build Makefile per Metal/Linux CUDA/ROCm), non di llama.cpp — la build b13526 conosce solo <code>nemochonk</code>. Senza un build Windows di DwarfStar non è eseguibile qui. Nota della tornata: con 63 GiB di RAM il guard «RAM low &lt; 2048 MiB» scatta se il PC è occupato durante il prefill 24K — chiuso il browser, tutto passa.", "Only the <b>antirez</b> GGUF (36.3 GB) stays out: its <code>mistral5</code> architecture belongs to the <b>DwarfStar</b> engine (antirez/ds4, Makefile builds for Metal/Linux CUDA/ROCm), not llama.cpp — b13526 knows only <code>nemochonk</code>. Without a Windows DwarfStar build it cannot run here. Batch note: with 63 GiB RAM the “RAM low &lt; 2048 MiB” guard fires if the PC is busy during the 24K prefill — close the browser and everything passes.")}</p></div>
 </section>
 
-<section id="classifiche">
-<h2><span class="num">5</span>{"Classifiche — multi-ordine e filtri" if it else "Leaderboards — multi-sort and filters"}</h2>
-<p class="dek">{("Tutti i 13 modelli provati in un'unica tabella. Clicca le intestazioni nell'ordine che vuoi per impilare più criteri di ordinamento (il primo clic è il criterio principale, il secondo il primo spareggio); riclicca per invertire su/giù, Shift+clic per togliere un criterio. Ogni colonna ha il suo filtro: testo (contiene) sulle colonne descrittive, numerico sulle altre con <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (es. <code>&gt;30</code>)." if it else "All 13 tested models in one table. Click headers in the order you want to stack sort keys (first click is the primary key, the second the first tie-breaker); click again to flip asc/desc, Shift+click to remove a key. Every column has its filter: text (contains) on descriptive columns, numeric on the others with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (e.g. <code>&gt;30</code>).")}</p>
-<div class="lbwrap">
-<div class="lbbar">
-<div class="lbchips" id="lbchips"></div>
-<div class="lbbtns"><button type="button" id="lbclearsort">{"Azzera ordine" if it else "Clear sort"}</button><button type="button" id="lbclearfilters">{"Azzera filtri" if it else "Clear filters"}</button><span class="lbcount" id="lbcount"></span></div>
-</div>
-<div class="lbscroll"><table id="lbtable">
-<thead>
-<tr class="lbhead">{leader_head(lang)}</tr>
-<tr class="lbfilters">{leader_filters(lang)}</tr>
-</thead>
-<tbody id="lbbody">
-{leader_rows(lang)}
-<tr id="lbempty" class="lbempty" style="display:none"><td colspan="12">{"Nessun modello corrisponde ai filtri." if it else "No model matches the filters."}</td></tr>
-</tbody>
-</table></div>
-<p class="lblegend">{("<b>Come leggere i numeri.</b> <i>Velocità</i>: media aritmetica e picco per richiesta sulle 32 misure della suite (AIME-20 + tool-call 9 + batteria lite; DeepSeek 29, senza batteria lite). <i>VRAM / RAM necessaria / occupata</i>: <b>necessaria</b> = quota pianificata per i pesi al contesto di prova (pesi totali del quant per i llama.cpp che sbordano); <b>occupata</b> = memoria realmente occupata a modello carico, delta misurato sulla macchina il 20/12/2026. KV cache e contesto sono quelli usati nei test." if it else "<b>How to read the numbers.</b> <i>Speed</i>: arithmetic mean and per-request peak over the suite's 32 measurements (AIME-20 + tool calls 9 + lite battery; DeepSeek 29, no lite battery). <i>VRAM / RAM needed / used</i>: <b>needed</b> = planned footprint for the weights at the test context (total quant weights for llama.cpp models that spill); <b>used</b> = memory actually occupied with the model loaded, delta measured on the machine on 20/12/2026. KV cache and context are the ones used in the tests. Shift+click a header to remove a sort key.")}</p>
-</div>
-{leader_script(lang)}
-</section>
 
 <section id="recap">
 <h2><span class="num">6</span>{"Tutti i modelli testati finora" if it else "All models tested so far"}</h2>
