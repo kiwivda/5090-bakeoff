@@ -623,6 +623,12 @@ def _lb_rates(rels):
 
 
 LEADER = []
+_CENS_MAP = {
+    "Standard": ("censored", "Censurato", "Censored"),
+    "Uncensored": ("uncensored", "Non censurato", "Uncensored"),
+    "Abliterated": ("abliterated", "Abliterato", "Abliterated"),
+    "Derisked": ("abliterated", "Abliterato", "Abliterated"),
+}
 for (_id, _fam, _eng, _q, _cr, _ce, _kv, _ctx, _nv, _nr, _uv, _ur, _files) in LB_ROWS:
     _pre, _dec = _lb_rates(_files)
     _m = LB_MEAS.get(_id) or {}
@@ -631,7 +637,9 @@ for (_id, _fam, _eng, _q, _cr, _ce, _kv, _ctx, _nv, _nr, _uv, _ur, _files) in LB
             _uv = round(_m["gpu_delta_gib"], 1)
         if _m.get("ram_delta_gib") is not None:
             _ur = round(_m["ram_delta_gib"], 1)
-    LEADER.append(dict(id=_id, family=_fam, engine=_eng, quant=_q, creator=_cr, censure=_ce, kv=_kv, ctx=_ctx,
+    _ck, _cit, _cen = _CENS_MAP.get(_ce, (_ce.lower(), _ce, _ce))
+    LEADER.append(dict(id=_id, family=_fam, engine=_eng, quant=_q, creator=_cr, censure=_ce,
+                       censure_key=_ck, censure_it=_cit, censure_en=_cen, censure_raw=_ce, kv=_kv, ctx=_ctx,
                        vneed=_nv, rneed=_nr, vused=_uv, rused=_ur,
                        pre_avg=(sum(_pre) / len(_pre)) if _pre else None,
                        pre_max=max(_pre) if _pre else None,
@@ -652,9 +660,9 @@ LB_LABELS = {
            "Avg decode speed (tok/s)", "Max decode speed (tok/s)"],
 }
 LB_HINTS = {
-    "it": ["es. Mistral", "es. Basalt", "es. MXFP4", "es. Zapdev", "es. Standard", "es. int8", "es. >131000",
+    "it": ["es. Mistral", "es. Basalt", "es. MXFP4", "es. Zapdev", "es. Abliterato", "es. int8", "es. >131000",
            "es. >20", "es. >20", "", "", "", ""],
-    "en": ["e.g. Mistral", "e.g. Basalt", "e.g. MXFP4", "e.g. Zapdev", "e.g. Standard", "e.g. int8", "e.g. >131000",
+    "en": ["e.g. Mistral", "e.g. Basalt", "e.g. MXFP4", "e.g. Zapdev", "e.g. Abliterated", "e.g. int8", "e.g. >131000",
            "e.g. >20", "e.g. >20", "", "", "", ""],
 }
 
@@ -699,11 +707,15 @@ def leader_rows(lang):
     out = []
     for d in LEADER:
         tds = []
+        cv = d["censure_it"] if lang == "it" else d["censure_en"]
+        cv_title = ""
+        if d.get("censure_raw") == "Derisked":
+            cv_title = " title=\"Derisked (DWM) → %s\"" % html.escape(cv, quote=True)
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["family"].lower()), html.escape(d["family"])))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["engine"].lower()), html.escape(d["engine"])))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["quant"].lower()), html.escape(d["quant"])))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["creator"].lower()), html.escape(d["creator"])))
-        tds.append('<td data-v="%s">%s</td>' % (html.escape(d["censure"].lower()), html.escape(d["censure"])))
+        tds.append('<td data-v="%s"%s>%s</td>' % (html.escape(cv.lower()), cv_title, html.escape(cv)))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["kv"].lower()), html.escape(d["kv"])))
         tds.append('<td class="num" data-v="%d" data-n="%d">%s</td>' % (d["ctx"], d["ctx"], _ctx_txt(d["ctx"])))
         tds.append('<td class="num" data-v="%s" data-n="%s">%s</td>' % (rn(d["vused"]), rn(d["vused"]), _pair(d["vneed"], d["vused"])))
@@ -712,7 +724,8 @@ def leader_rows(lang):
         tds.append('<td class="num" data-n="%s">%s</td>' % (rn(d["pre_max"], 0), num(d["pre_max"], 0)))
         tds.append('<td class="num" data-n="%s">%s</td>' % (rn(d["dec_avg"]), num(d["dec_avg"], 1)))
         tds.append('<td class="num" data-n="%s">%s</td>' % (rn(d["dec_max"]), num(d["dec_max"], 1)))
-        out.append('<tr data-id="%s">%s</tr>' % (d["id"], "".join(tds)))
+        _cls = ' class="row-free"' if d["censure_key"] != "censored" else ""
+        out.append('<tr data-id="%s"%s>%s</tr>' % (d["id"], _cls, "".join(tds)))
     return "\n".join(out)
 
 
@@ -1131,6 +1144,9 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 #lbtable td{padding:8px 10px;white-space:nowrap;font-size:12px;text-align:left}
 #lbtable td:first-child{white-space:nowrap;min-width:auto}
 #lbtable tbody tr[data-id]:hover{background:rgba(255,255,255,.03)}
+#lbtable tbody tr.row-free{background:rgba(52,211,153,.085)}
+#lbtable tbody tr.row-free td:first-child{box-shadow:inset 3px 0 0 rgba(52,211,153,.7)}
+#lbtable tbody tr[data-id].row-free:hover{background:rgba(52,211,153,.14)}
 #lbtable td.num{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;text-align:left}
 #lbtable th.num{text-align:left}
 #lbtable tr.lbempty td{text-align:center;color:var(--mut);padding:18px}
@@ -1186,6 +1202,7 @@ def page(lang):
 </tbody>
 </table></div>
 <p class="lblegend">{("<b>Come leggere i numeri.</b> <i>Velocità</i>: media aritmetica e picco per richiesta sulle 32 misure della suite (AIME-20 + tool-call 9 + batteria lite; DeepSeek 29, senza batteria lite). <i>VRAM / RAM necessaria / occupata</i>: <b>necessaria</b> = quota pianificata per i pesi al contesto di prova (pesi totali del quant per i llama.cpp che sbordano); <b>occupata</b> = memoria realmente occupata a modello carico, delta misurato sulla macchina il 20/12/2026. KV cache e contesto sono quelli usati nei test." if it else "<b>How to read the numbers.</b> <i>Speed</i>: arithmetic mean and per-request peak over the suite's 32 measurements (AIME-20 + tool calls 9 + lite battery; DeepSeek 29, no lite battery). <i>VRAM / RAM needed / used</i>: <b>needed</b> = planned footprint for the weights at the test context (total quant weights for llama.cpp models that spill); <b>used</b> = memory actually occupied with the model loaded, delta measured on the machine on 20/12/2026. KV cache and context are the ones used in the tests. Shift+click a header to remove a sort key.")}</p>
+<p class="lblegend">{("<b>Censura.</b> <b>Censurato</b> = modello standard con safety alignment; <b>Non censurato</b> = build uncensored dichiarata; <b>Abliterato</b> = rifiuti rimossi modificando i pesi. I quattro quant <b>Derisked</b> di Zapdev-Labs/Blackfrost (DWM chirurgico su 68 pesi; rifiuti ridotti ma non azzerati) sono conteggiati tra gli <b>Abliterato</b> e restano riconoscibili nella colonna «Creatore dei quant». Le righe verdi sono i modelli non censurati/abliterati." if it else "<b>Censorship.</b> <b>Censored</b> = standard model with safety alignment; <b>Uncensored</b> = declared uncensored build; <b>Abliterated</b> = refusals removed by weight editing. Zapdev-Labs/Blackfrost's four <b>Derisked</b> quants (surgical DWM on 68 weights; refusals reduced but not eliminated) are counted as <b>Abliterated</b> and stay recognisable in the “Quant creator” column. Green rows are the uncensored/abliterated models.")}</p>
 </div>
 {leader_script(lang)}
 </section>
