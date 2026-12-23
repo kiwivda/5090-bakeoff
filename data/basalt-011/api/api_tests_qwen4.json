@@ -1,0 +1,78 @@
+{
+ "tool_choice_required": {
+  "http": 200,
+  "elapsed_s": 0.396,
+  "finish": "tool_calls",
+  "content": "\n\n",
+  "n_tool_calls": 1,
+  "tool_names": [
+   "get_weather"
+  ],
+  "tool_args": [
+   "{\"city\": \"Roma\", \"unit\": \"celsius\"}"
+  ],
+  "usage": {
+   "prompt_tokens": 286,
+   "completion_tokens": 58,
+   "total_tokens": 344,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 18
+   }
+  }
+ },
+ "tool_choice_auto": {
+  "http": 200,
+  "finish": "stop",
+  "n_tool_calls": 0,
+  "content": "Ciao! Tutto bene, grazie 😊 Come posso aiutarti?"
+ },
+ "tool_stream": {
+  "http": 200,
+  "elapsed_s": 0.172,
+  "n_events": 26,
+  "first_tool_delta_s": 0.172,
+  "assembled": [
+   {
+    "id": "call_c45357c1ef0947a6bd55f63e",
+    "name": "get_weather",
+    "arguments": "{\"city\":\"Milano\",\"unit\":\"celsius\"}"
+   }
+  ],
+  "raw_head": "data: {\"id\": \"chatcmpl-62e8a5e3ddd44c8295c203ec\", \"object\": \"chat.completion.chunk\", \"created\": 1798035250, \"model\": \"qwen4-35b\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-62e8a5e3ddd44c8295c203ec\", \"object\": \"chat.completion.chunk\", \"created\": 1798035250, \"model\": \"qwen4-35b\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-62e8a5e3ddd44c8295c203ec\", \"object\": \"chat.completion.chunk\", \"created\": 1798035250, \"model\": \"qwen4-35b\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_re",
+  "err": null
+ },
+ "tool_truncated": {
+  "http": 200,
+  "finish": "length",
+  "n_tool_calls": 0,
+  "content": "",
+  "content_len": 0
+ },
+ "json_reasoned": {
+  "http": 200,
+  "finish": "stop",
+  "elapsed_s": 0.175,
+  "reasoning_len": 318,
+  "content_len": 53,
+  "valid": true,
+  "content": "{\"nome\": \"Mario Rossi\", \"eta\": 35, \"citta\": \"Milano\"}",
+  "usage": {
+   "prompt_tokens": 48,
+   "completion_tokens": 107,
+   "total_tokens": 155,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 84
+   }
+  },
+  "timings": {
+   "predicted_per_second": 858.7,
+   "prompt_per_second": 2412.1
+  }
+ }
+}

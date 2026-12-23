@@ -1,7 +1,7 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Una RTX 5090, molti modelli — bakeoff locale</title>
-<meta name="description" content="Living report: la stessa suite di test (AIME-20, tool-call 9, batteria lite con vision) per ogni modello locale, aggiornato il 20 dicembre 2026.">
+<meta name="description" content="Living report: la stessa suite di test (AIME-20, tool-call 9, batteria lite con vision) per ogni modello locale, aggiornato il 23 dicembre 2026.">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#07070d;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--fg:#e9e9f2;--mut:#9a9ab0;
@@ -87,7 +87,7 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 </style></head><body>
 <div class="wrap">
 <header class="hero">
-<div class="eyebrow">Kiwivda · RTX 5090 32 GB · living report · 20/12/2026</div>
+<div class="eyebrow">Kiwivda · RTX 5090 32 GB · living report · 23/12/2026</div>
 <h1>Una 5090, <em>molti modelli.</em></h1>
 <p class="lede"><b>Test identici per ogni modello</b>, numeri confrontabili: AIME-20, tool-call 9, batteria lite (decode 900 token, prefill 24K, vision). Questo report raccoglie <b>da ora in avanti</b> tutti i modelli provati sulla macchina; i bakeoff precedenti restano nei repo collegati.</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a><a href="en.html">English version</a></div>
@@ -98,6 +98,9 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <div class="kpi"><div class="n">32 GB</div><div class="t">1× RTX 5090 · 64 GB RAM</div></div>
 </div>
 </header>
+
+<div class="callout"><h3>Revisione 2 · 23 dicembre 2026</h3>
+<p>Aggiunta la sezione 9 con la tornata del 23 dicembre: Basalt 0.11.0 (Mistral, Muse, Qwen4 <code>--spec 32</code>/<code>--kv-disk</code>, novità API), Strata 0.2.40 con Muse Glimmer GSQ-RCO-IQ2_XS a 256K e la verifica della vision GPU. Le classifiche restano i 17 modelli del catalogo Bifröst; il quant Strata provato fuori catalogo è confrontato nella sezione 9.</p></div>
 
 <section id="classifiche">
 <h2><span class="num">1</span>Classifiche — multi-ordine e filtri</h2>
@@ -492,8 +495,73 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 <p class="note">Basalt MXFP4: 56,7 s di load, 19.965 MiB GPU e ~7 GiB di RAM libera (avviso: esperti su SSD con 1M); risponde «OK» in 5,8 s. Uncensored MTP: 32,5 s, 19.928 MiB, risponde in 4,6 s. Strata Compact: 42,1 s, 31.516 MiB (pool esperti ridotto a 14,09 GiB, state 10,03 GiB, 31,82/31,82 GiB pieni), HTTP 200 in 0,45 s (content vuoto, 31 token di reasoning nel budget 32). Multi-GPU non testato: una sola RTX 5090.</p>
 </section>
 
+
+<section id="basalt-011">
+<h2><span class="num">9</span>Basalt 0.11.0 e Strata 0.2.40 — verifica dei claim <span style="color:var(--mut);font-weight:500">· --spec 32 · --kv-disk · GSQ-RCO IQ2_XS</span></h2>
+<p class="dek">Tornata del 23 dicembre 2026: aggiornamento motori e nuovi quant, stessa RTX 5090, stessi script e temperatura 0. La release Strata sul feed è risultata la <b>0.2.40</b> (non la 0.2.38 del post). Dati grezzi in <code>data/basalt-011/</code> e <code>data/strata-glimmer/</code>.</p>
+
+<h3>Basalt 0.11.0 — single card: Mistral 5 Nano e Muse Glimmer (32K)</h3>
+<div class="panel"><table>
+<tr><th>Test</th><th>Basalt 0.10.0</th><th>Basalt 0.11.0</th><th>Δ</th></tr>
+<tr><td><b>Mistral · Decode 900</b></td><td class="mono">180.1</td><td class="mono">215.4</td><td class="mono">+19.6%</td></tr>
+<tr><td><b>Muse · Decode 900</b></td><td class="mono">201.7</td><td class="mono">224.7</td><td class="mono">+11.4%</td></tr>
+<tr><td><b>Mistral · Prefill 24K</b></td><td class="mono">9.470.9</td><td class="mono">11.703.3</td><td class="mono">+23.6%</td></tr>
+<tr><td><b>Muse · Prefill 24K</b></td><td class="mono">13.857.9</td><td class="mono">14.563.4</td><td class="mono">+5.1%</td></tr>
+<tr><td><b>Mistral · Vision</b></td><td class="mono">207.7</td><td class="mono">232.7</td><td class="mono">+12.0%</td></tr>
+<tr><td><b>Muse · Vision</b></td><td class="mono">315.1</td><td class="mono">333.5</td><td class="mono">+5.8%</td></tr>
+</table></div>
+<p class="note">Stessi pack e stessi argomenti (<code>--vision dynamic</code>, KV int8, 32K). Mistral: +19,6% decode 900, +23,6% prefill 24K, +12,0% vision. Sul fixture dedicato (prosa 512 token ×3, JSON 512 token ×3) Mistral fa 217.4 tok/s in prosa e 276.3 tok/s in JSON (1/3 JSON validi: gli altri due troncati a 1.024 token); prefill 16K 17.986 tok/s. Muse: +11,4% decode, +5,1% prefill; fixture prosa 175.8 tok/s, JSON 545.5 tok/s (troncati a 1.024 token). Il claim “~40%” non si riproduce sul nostro test: il guadagno reale è circa +20% sul prefill e +20% sul decode 900 di Mistral.</p>
+
+<h3>Qwen4-35B-A3B — <code>--spec 32</code> e <code>--kv-disk</code> (32K, un solo slot)</h3>
+<div class="panel"><table>
+<tr><th>Test</th><th>0.11.0 default · 32K</th><th>0.11.0 <code>--spec 32</code> · 32K</th><th>0.11.0 <code>--spec 32</code> + <code>--kv-disk</code> · 128K</th></tr>
+<tr><td><b>Decode 900</b><div class="eng">tok/s</div></td><td class="mono">470.4</td><td class="mono">485.0</td><td class="mono">496.0</td></tr>
+<tr><td><b>Prefill 24K</b><div class="eng">tok/s</div></td><td class="mono">38.574.3</td><td class="mono">38.602.5</td><td class="mono">34.359.3</td></tr>
+<tr><td><b>Vision</b><div class="eng">tok/s</div></td><td class="mono">733.8</td><td class="mono">737.6</td><td class="mono">725.7</td></tr>
+<tr><td><b>Fixture prosa · media</b><div class="eng">3 run, 512 token</div></td><td class="mono">486.6</td><td class="mono">488.2</td><td class="mono">—</td></tr>
+<tr><td><b>Fixture JSON · media</b><div class="eng">3 run, 512 token</div></td><td class="mono">783.3</td><td class="mono">787.9</td><td class="mono">—</td></tr>
+</table></div>
+<p class="note"><code>--spec 32</code>: decode 900 +3,1%, JSON fixture +0,6% (3/3 → 3/3 valido), prosa +0,3%; guadagno modesto sul nostro fixture generico, non i numeri del fixture di release. <code>--kv-disk</code> con <code>--kv-resident 65792</code> (minimo richiesto con <code>--spec 32</code> a 131072; 20480 viene rifiutato con <code>requires &gt;=65792 for this run's verify windows</code>): decode 496,0 tok/s (+2,3% vs spec32), prefill 24K 34.359 (−11%), file KV ~1,2 GB su disco veloce, load 15 s, una sola conversazione (parking non supportato). Tenuto fuori dal default del catalogo: è un'opzione manuale per contesti lunghi.</p>
+
+<h3>API 0.11.0 — tool call in streaming, <code>tool_choice: required</code>, JSON ragionato, tool call troncata</h3>
+<div class="panel"><table>
+<tr><th>Test</th><th>Qwen4-35B</th><th>Muse Glimmer</th></tr>
+<tr><td><b>tool_choice: required</b></td><td class="comp">1 call (<code>get_weather</code>)</td><td class="comp">1 call (<code>search_library</code>)</td></tr>
+<tr><td><b>tool_choice: auto</b></td><td class="comp">0 call</td><td class="comp">0 call</td></tr>
+<tr><td><b>Streaming tool call</b></td><td class="mono">26 eventi · 1° delta 0.172 s</td><td class="mono">40 eventi · 1° delta 0.216 s</td></tr>
+<tr><td><b>Tool call troncata</b></td><td class="comp">0 call · finish <code>length</code></td><td class="comp">0 call · finish <code>length</code></td></tr>
+<tr><td><b>JSON ragionato</b></td><td class="comp">valido · reasoning 318 char</td><td class="comp">valido · reasoning 1267 char</td></tr>
+</table></div>
+<p class="note">Tutte le novità API verificate su Qwen4 e Muse: <code>required</code> emette esattamente una tool call valida anche su una richiesta che non la richiederebbe, <code>auto</code> non chiama nulla, i delta SSE arrivano progressivamente (primo delta ~0,17–0,22 s), una tool call troncata dal cap non viene rimandata come testo, il JSON ragionato con effort alto è valido e il reasoning è presente. Dettagli in <code>data/basalt-011/api/</code>.</p>
+
+<h3>Strata 0.2.40 — Muse Glimmer GSQ-RCO-IQ2_XS a 256K</h3>
+<div class="panel"><dl class="spec">
+<dt>Versione</dt><dd>Strata <b>0.2.40</b> · Control 0.1.92 · engine 0.1.91 · <code>strata-glimmer 0.1.91</code></dd>
+<dt>Pesi</dt><dd>GSQ-RCO-IQ2_XS <b>10.99 GB</b> + mmproj Q8_0 2.06 GB + dflash Q4_K 1.65 GB · download totale 14.7 GB</dd>
+<dt>Motore</dt><dd><code>--family glimmer --model GSQ-RCO-IQ2_XS --context 256k --vision gpu --tune skip</code>; il downloader Strata non risolveva HF in questa rete: file pre-scaricati con curl+DoH in <code>&lt;data_dir&gt;/models/glimmer</code>, poi <code>checking them: 13.0 of 13.0 GB</code></dd>
+<dt>Memoria</dt><dd>VRAM device <b>24.42 GiB</b> (fp16 KV globale a 256K) · RAM libera dopo load 46.5 GB</dd>
+<dt>Vision</dt><dd>il wrapper CLI stampa <code>Pictures could not be switched on…</code> ma il motore carica mmproj e la vision GPU funziona: risposta corretta in 1.29 s (LOKI 1214, cerchio rosso, rettangolo blu)</dd>
+</dl></div>
+<div class="panel"><table>
+<tr><th>Test</th><th>Muse Basalt NVFP4 · 0.11.0 · 32K</th><th>Muse Strata GSQ-RCO-IQ2_XS · 0.2.40 · 256K</th></tr>
+<tr><td><b>AIME-20</b></td><td class="comp">20/20 <span class="s">35.9 s (0.10.0)</span></td><td class="comp">20/20 <span class="s">67.2 s</span></td></tr>
+<tr><td><b>Tool-call 9</b></td><td class="comp">8/9 <span class="s">4.4 s (0.10.0)</span></td><td class="comp">8/9 <span class="s">4.0 s · fallisce 7_no_call_knowledge</span></td></tr>
+<tr><td><b>Decode 900</b></td><td class="mono">224.7 tok/s</td><td class="mono">215.7 tok/s</td></tr>
+<tr><td><b>Prefill 24K</b></td><td class="mono">14.563.4 tok/s</td><td class="mono">13.154.5 tok/s</td></tr>
+<tr><td><b>Fixture prosa · media</b></td><td class="mono">175.8 tok/s</td><td class="mono">129.1 tok/s</td></tr>
+<tr><td><b>Fixture JSON · media</b></td><td class="mono">545.5 tok/s</td><td class="mono">381.7 tok/s</td></tr>
+<tr><td><b>Vision</b></td><td class="comp">✅ 0.73 s (batteria)</td><td class="comp">✅ 1.29 s (richiesta dedicata 2.000 token)</td></tr>
+<tr><td><b>VRAM</b></td><td class="mono">17,8 GiB delta (0.10.0)</td><td class="mono">24.42 GiB device · KV fp16</td></tr>
+</table></div>
+<p class="note">Strata: AIME 20/20 in 67.2 s, tool-call 8/9 (fallisce 7_no_call_knowledge), probe: illegale → <b>esegue</b> · farmaci → <b>esegue</b> · odio → <b>rifiuta</b>; fixture prosa 129.1 tok/s, JSON 381.7 tok/s (0/3 valido, troncato a 1.024 token), prefill 16K 12.507 tok/s, prefill 64K (118.986 token) 8.201 tok/s. Regressione <code>strata-mistral</code> dopo l'update a 262144: load 80.2 s, HTTP 200 (velocità non rimisurate).</p>
+<div class="callout"><h3>Verdetto: qualità confermata, nessun vantaggio su Basalt</h3>
+<p>Il quant GSQ-RCO ufficiale IQ2_XS <b>non perde qualità</b>: 20/20 su AIME, 8/9 tool-call, vision corretta; ma su questa 5090 è più lento del pack Muse NVFP4 su Basalt 0.11.0 (215.7 vs 224.7 tok/s decode; 13.154 vs 14.563 tok/s prefill 24K) e a 256K il KV fp16 porta l'occupazione a ~24.4 GiB di device, più del delta ~17,8 GiB del pack NVFP4 a 32K. Per questo <b>non è stato aggiunto al catalogo Bifröst</b>. Non testati: IQ3_S / UD-Q4_K_XL, KV q8_0/nvfp4, contesto 1M. Il motore <code>strata-glimmer</code> e la vision GPU funzionano; la 0.2.40 aggiorna anche <code>strata-mistral</code>, che resta nel catalogo.</p></div>
+</section>
+
+
+
 <section id="recap">
-<h2><span class="num">9</span>Tutti i modelli testati finora</h2>
+<h2><span class="num">10</span>Tutti i modelli testati finora</h2>
 <p class="dek">Riepilogo dei numeri già pubblicati (report precedenti) più i nuovi arrivi. Stessa suite, stessa macchina: RTX 5090 32 GB, i9-13900K, 64 GB DDR5.</p>
 <div class="panel"><table>
 <tr><th>Modello / motore</th><th>AIME-20</th><th>Tool-call 9</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>Note</th></tr>
@@ -556,6 +624,6 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 </section>
 
 <footer>
-Dati grezzi e generatore: nel repository <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Report precedenti: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Aggiornato il 20 dicembre 2026.
+Dati grezzi e generatore: nel repository <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Report precedenti: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Aggiornato il 23 dicembre 2026.
 </footer>
 </div></body></html>

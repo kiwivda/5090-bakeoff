@@ -1,0 +1,77 @@
+{
+ "model": "glimmer-gsq-rco-iq2_xs",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 4.5,
+   "prompt_tokens": 175,
+   "completion_tokens": 900,
+   "reasoning_tokens": 897,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "",
+   "reasoning": "We need to write a text of about 500 words in Italian on how cache of experts works in an LLM with experts on SSD. Do not use bullet lists.\n\nWe need to produce Italian text ~500 words. Probably 480-52",
+   "timings": {
+    "prompt_n": 175,
+    "prompt_ms": 294.2,
+    "prompt_per_second": 594.8,
+    "predicted_n": 900,
+    "predicted_ms": 4171.5,
+    "predicted_per_second": 215.7,
+    "draft_n": 3944,
+    "draft_n_accepted": 632
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 1.7,
+   "prompt_tokens": 18553,
+   "completion_tokens": 80,
+   "reasoning_tokens": 77,
+   "cached_tokens": 138,
+   "finish": "length",
+   "content": "",
+   "reasoning": "Documento di prova, righe numerate.\n0001 delta canale sorgente segnale protocollo memoria cifra segnale strato.\n...\n1120 indice indice canale archivio valvola tempo strato indice strato.\n\nQuante righe",
+   "timings": {
+    "prompt_n": 18415,
+    "prompt_ms": 1399.9,
+    "prompt_per_second": 13154.5,
+    "predicted_n": 80,
+    "predicted_ms": 252.3,
+    "predicted_per_second": 317.1,
+    "draft_n": 231,
+    "draft_n_accepted": 65
+   }
+  },
+  {
+   "name": "vision",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 4.03,
+   "prompt_tokens": 173,
+   "completion_tokens": 200,
+   "reasoning_tokens": 197,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "",
+   "reasoning": "Descrivi brevemente questa immagine: che testo e scritto, che forma e colore c'e a destra, e cosa c'e in basso a sinistra?\n\nWe need to describe briefly this image: what text is written, what shape and",
+   "timings": {
+    "prompt_n": 173,
+    "prompt_ms": 3244.2,
+    "prompt_per_second": 53.3,
+    "predicted_n": 200,
+    "predicted_ms": 652.3,
+    "predicted_per_second": 306.6,
+    "draft_n": 586,
+    "draft_n_accepted": 157
+   }
+  }
+ ]
+}

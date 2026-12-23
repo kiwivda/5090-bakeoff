@@ -1,0 +1,23 @@
+{
+ "strata_version": "0.2.40",
+ "control": "0.1.92",
+ "engine": "0.1.91",
+ "glimmer_engine": "0.1.91",
+ "family": "glimmer",
+ "model": "GSQ-RCO-IQ2_XS",
+ "ctx": 262144,
+ "kv_global": "fp16",
+ "vram_device_bytes": 26223269459,
+ "vram_device_gib": 24.42,
+ "weights_bytes": 10989277440,
+ "mmproj_bytes": 2055298080,
+ "dflash_bytes": 1645665280,
+ "download_bytes": 14690240800,
+ "ram_free_gb_loaded": 46.5,
+ "vision_check_elapsed_s": 1.29,
+ "strata_mistral_regression": {
+  "load_s": 80.2,
+  "http": 200,
+  "ctx": 262144
+ }
+}

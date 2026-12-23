@@ -1,0 +1,80 @@
+{
+ "model": "qwen4-35b",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 1.98,
+   "prompt_tokens": 60,
+   "completion_tokens": 900,
+   "reasoning_tokens": 450,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "## Come funziona la cache degli esperti in un LLM con esperti su SSD\n\nNegli architetti Mixture of Experts (MoE) ogni livello del transformer contiene molti blocchi FFN, detti esperti, ma solo una piccola frazione di essi viene attivata per ciascun token. La rete di gating, o router, valuta lo stato nascosto del token e seleziona i pochi esperti più rilevanti, tipicamente uno o due per livello. Que",
+   "reasoning": "The user wants a text of about 500 words in Italian about how the \"expert cache\" works in an LLM with experts on SSD (i.e., MoE models with expert offloading to SSD, expert caching). No bullet points.",
+   "timings": {
+    "prompt_n": 60,
+    "prompt_ms": 50.9,
+    "prompt_per_second": 1178.8,
+    "predicted_n": 900,
+    "predicted_ms": 1879.1,
+    "predicted_per_second": 470.4,
+    "decode_windows": 500,
+    "draft_n": 848,
+    "draft_n_accepted": 386
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 0.65,
+   "prompt_tokens": 21131,
+   "completion_tokens": 45,
+   "reasoning_tokens": 40,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "1120",
+   "reasoning": "The document has lines numbered 0001 to 1120. So 1120 lines\n\nI have thought about this long enough; time to give my answer.",
+   "timings": {
+    "prompt_n": 21131,
+    "prompt_ms": 547.8,
+    "prompt_per_second": 38574.3,
+    "predicted_n": 45,
+    "predicted_ms": 47.2,
+    "predicted_per_second": 614.4,
+    "decode_windows": 9,
+    "draft_n": 29,
+    "draft_n_accepted": 24
+   }
+  },
+  {
+   "name": "vision",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 0.43,
+   "prompt_tokens": 277,
+   "completion_tokens": 188,
+   "reasoning_tokens": 100,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "L'immagine contiene i seguenti elementi:\n\n- **Testo**: in alto a sinistra è scritto \"**LOKI 1214**\" in caratteri neri.\n- **A destra**: c'è un **cerchio rosso** di dimensioni medio-grandi.\n- **In basso a sinistra**: c'è un **rettangolo blu**.\n\nLo sfondo dell'immagine è bianco/chiaro.",
+   "reasoning": "Thinking Process:\nThe user is asking to describe the image in Italian. Let me look at the image carefully.\n\nThe image contains the following:\n- Top left: text \"LOKI 1214\" in black\n- Right side: a red ",
+   "timings": {
+    "prompt_n": 277,
+    "prompt_ms": 104.8,
+    "prompt_per_second": 2643.1,
+    "predicted_n": 188,
+    "predicted_ms": 234.4,
+    "predicted_per_second": 733.8,
+    "decode_windows": 58,
+    "draft_n": 229,
+    "draft_n_accepted": 116
+   }
+  }
+ ]
+}

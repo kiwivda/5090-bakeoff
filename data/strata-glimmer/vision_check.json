@@ -1,0 +1,22 @@
+{
+ "http": 200,
+ "elapsed_s": 1.29,
+ "finish": "stop",
+ "prompt_tokens": 162,
+ "completion_tokens": 191,
+ "reasoning_len": 463,
+ "content": "L'immagine ha un fondo bianco e contiene un testo e due forme colorate:\n\n**Testo:**\nIn alto a sinistra, scritto in caratteri maiuscoli neri, si legge:\n**LOKI 1214**\n\n**Forme colorate:**\n* **A destra:** un grande **ovale verticale di colore rosso**.\n* **In basso a sinistra:** un **rettangolo orizzontale di colore blu**.",
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 162,
+  "prompt_ms": 272.0,
+  "prompt_per_token_ms": 1.679,
+  "prompt_per_second": 595.6,
+  "predicted_n": 191,
+  "predicted_ms": 989.0,
+  "predicted_per_token_ms": 5.178,
+  "predicted_per_second": 193.1,
+  "draft_n": 945,
+  "draft_n_accepted": 128
+ }
+}

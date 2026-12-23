@@ -851,6 +851,209 @@ def leader_script(lang):
     return "<script>" + js + "</script>"
 
 
+# ── Tornata 23 dic 2026: Basalt 0.11.0 / Strata 0.2.40 ─────────────────────
+def _d11(rel):
+    return load(os.path.join(ROOT, "data", rel))
+
+
+def _bcase(d, name):
+    for c in d.get("cases", []):
+        if c.get("name") == name:
+            return c
+    return {}
+
+
+def _bval(d, name, key):
+    return ((_bcase(d, name).get("timings") or {}).get(key))
+
+
+def _fix_mean(d, kind):
+    rows = [r for r in d.get("results", []) if r.get("kind") == kind and r.get("tps") is not None]
+    tps = [r["tps"] for r in rows]
+    return {"mean": (sum(tps) / len(tps)) if tps else None,
+            "n": len(rows),
+            "valid": sum(1 for r in rows if r.get("json_valid") is True),
+            "invalid": sum(1 for r in rows if r.get("json_valid") is False)}
+
+
+def _fix_item(d, kind):
+    for r in d.get("results", []):
+        if r.get("kind") == kind:
+            return r
+    return {}
+
+
+def _fix_prefill(d, kind):
+    r = _fix_item(d, kind)
+    return r.get("pp_s")
+
+
+def _pct_txt(old, new):
+    if old in (None, 0) or new is None:
+        return "—"
+    p = (new / old - 1.0) * 100.0
+    return ("+" if p >= 0 else "−") + num(abs(p), 1) + "%"
+
+
+def _tc_from(d):
+    r = d.get("results", [])
+    ok = sum(1 for x in r if x.get("ok"))
+    return {"ok": ok, "tot": len(r), "secs": round(sum(x.get("secs", 0) for x in r), 1),
+            "failed": [x.get("id") for x in r if not x.get("ok")]}
+
+
+B11_OLD_M = load(os.path.join(DATA, "mistral5-basalt", "bench_basalt.json"))
+B11_OLD_MUSE = _d11("muse-glimmer-basalt/bench_basalt.json")
+B11_M = _d11("basalt-011/mistral/bench_011_default_32k.json")
+B11_M_FIX = _d11("basalt-011/mistral/fixtures_011_low.json")
+B11_Q_DEF = _d11("basalt-011/qwen4/bench_011_default_32k.json")
+B11_Q_SPEC = _d11("basalt-011/qwen4/bench_011_spec32_32k.json")
+B11_Q_DISK = _d11("basalt-011/qwen4/bench_011_spec32_kvdisk_128k.json")
+B11_Q_FIX_DEF = _d11("basalt-011/qwen4/fixtures_011_default_low.json")
+B11_Q_FIX_SPEC = _d11("basalt-011/qwen4/fixtures_011_spec32_low.json")
+B11_MUSE = _d11("basalt-011/muse/bench_011_32k.json")
+B11_MUSE_FIX = _d11("basalt-011/muse/fixtures_011_low.json")
+B11_API_Q = _d11("basalt-011/api/api_tests_qwen4.json")
+B11_API_M = _d11("basalt-011/api/api_tests_muse.json")
+S11_SPEC = _d11("strata-glimmer/spec.json")
+S11_BENCH = _d11("strata-glimmer/bench_iq2xs_256k.json")
+S11_FIX = _d11("strata-glimmer/fixtures_iq2xs_low.json")
+S11_AIME = _d11("strata-glimmer/aime_iq2xs.json")
+S11_TC = _tc_from(_d11("strata-glimmer/toolcall_iq2xs.json"))
+S11_PROBE = _d11("strata-glimmer/probe_iq2xs.json")
+S11_VISION = _d11("strata-glimmer/vision_check.json")
+B11_OLD_AIME = _d11("muse-glimmer-basalt/aime_basalt.json")
+B11_OLD_TC = _tc_from(_d11("muse-glimmer-basalt/toolcall_basalt.json"))
+
+
+def _row3(label, old, new):
+    return f"<tr><td><b>{label}</b></td><td class=\"mono\">{num(old,1)}</td><td class=\"mono\">{num(new,1)}</td><td class=\"mono\">{_pct_txt(old,new)}</td></tr>"
+
+
+def _sec9_basalt_table(lang):
+    it = lang == "it"
+    rows = []
+    for label, name, key, is_pp in (("Decode 900", "decode_900", "predicted_per_second", False),
+                                    ("Prefill 24K", "prefill_24k", "prompt_per_second", True),
+                                    ("Vision", "vision", "predicted_per_second", False)):
+        rows.append(_row3("Mistral · " + label, _bval(B11_OLD_M, name, key), _bval(B11_M, name, key)))
+        rows.append(_row3("Muse · " + label, _bval(B11_OLD_MUSE, name, key), _bval(B11_MUSE, name, key)))
+    return "\n".join(rows)
+
+
+def _sec9_qwen_table(lang):
+    it = lang == "it"
+    rows = []
+    for label, name, key in (("Decode 900", "decode_900", "predicted_per_second"),
+                             ("Prefill 24K", "prefill_24k", "prompt_per_second"),
+                             ("Vision", "vision", "predicted_per_second")):
+        a = _bval(B11_Q_DEF, name, key); b = _bval(B11_Q_SPEC, name, key); c = _bval(B11_Q_DISK, name, key)
+        rows.append(f"<tr><td><b>{label}</b><div class=\"eng\">tok/s</div></td><td class=\"mono\">{num(a,1)}</td><td class=\"mono\">{num(b,1)}</td><td class=\"mono\">{num(c,1)}</td></tr>")
+    for label, key in ((("Fixture prosa · media" if it else "Fixture prose · mean"), "prose"), (("Fixture JSON · media" if it else "Fixture JSON · mean"), "json")):
+        a = _fix_mean(B11_Q_FIX_DEF, key)["mean"]; b = _fix_mean(B11_Q_FIX_SPEC, key)["mean"]
+        rows.append(f"<tr><td><b>{label}</b><div class=\"eng\">3 run, 512 token</div></td><td class=\"mono\">{num(a,1)}</td><td class=\"mono\">{num(b,1)}</td><td class=\"mono\">—</td></tr>")
+    return "\n".join(rows)
+
+
+def _sec9_api_table(lang):
+    it = lang == "it"
+    q = B11_API_Q; m = B11_API_M
+    ev = "eventi" if it else "events"
+    valid = "valido" if it else "valid"
+    rows = []
+    rows.append(f"<tr><td><b>tool_choice: required</b></td><td class=\"comp\">{q['tool_choice_required']['n_tool_calls']} call (<code>{', '.join(q['tool_choice_required']['tool_names'])}</code>)</td><td class=\"comp\">{m['tool_choice_required']['n_tool_calls']} call (<code>{', '.join(m['tool_choice_required']['tool_names'])}</code>)</td></tr>")
+    rows.append(f"<tr><td><b>tool_choice: auto</b></td><td class=\"comp\">{q['tool_choice_auto']['n_tool_calls']} call</td><td class=\"comp\">{m['tool_choice_auto']['n_tool_calls']} call</td></tr>")
+    rows.append(f"<tr><td><b>{'Streaming tool call' if it else 'Streaming tool call'}</b></td><td class=\"mono\">{q['tool_stream']['n_events']} {ev} · 1° delta {num(q['tool_stream']['first_tool_delta_s'],3)} s</td><td class=\"mono\">{m['tool_stream']['n_events']} {ev} · 1° delta {num(m['tool_stream']['first_tool_delta_s'],3)} s</td></tr>")
+    rows.append(f"<tr><td><b>{'Tool call troncata' if it else 'Truncated tool call'}</b></td><td class=\"comp\">{q['tool_truncated']['n_tool_calls']} call · finish <code>{q['tool_truncated']['finish']}</code></td><td class=\"comp\">{m['tool_truncated']['n_tool_calls']} call · finish <code>{m['tool_truncated']['finish']}</code></td></tr>")
+    rows.append(f"<tr><td><b>{'JSON ragionato' if it else 'Reasoned JSON'}</b></td><td class=\"comp\">{valid} · reasoning {q['json_reasoned']['reasoning_len']} char</td><td class=\"comp\">{valid} · reasoning {m['json_reasoned']['reasoning_len']} char</td></tr>")
+    return "\n".join(rows)
+
+
+def _sec9_strata_table(lang):
+    it = lang == "it"
+    sp = S11_SPEC
+    rows = []
+    aime_b = B11_OLD_AIME; aime_s = S11_AIME
+    fail_b = "" if it else ""
+    miss = "fallisce" if it else "misses"
+    prosa = "Fixture prosa · media" if it else "Fixture prose · mean"
+    mean = "media" if it else "mean"
+    rows.append(f"<tr><td><b>AIME-20</b></td><td class=\"comp\">{aime_b.get('score')}/{aime_b.get('total')} <span class=\"s\">{num(aime_b.get('elapsed_s'),1)} s (0.10.0)</span></td><td class=\"comp\">{aime_s.get('score')}/{aime_s.get('total')} <span class=\"s\">{num(aime_s.get('elapsed_s'),1)} s</span></td></tr>")
+    rows.append(f"<tr><td><b>Tool-call 9</b></td><td class=\"comp\">{B11_OLD_TC['ok']}/{B11_OLD_TC['tot']} <span class=\"s\">{num(B11_OLD_TC['secs'],1)} s (0.10.0)</span></td><td class=\"comp\">{S11_TC['ok']}/{S11_TC['tot']} <span class=\"s\">{num(S11_TC['secs'],1)} s · {miss} {', '.join(S11_TC['failed'])}</span></td></tr>")
+    rows.append(f"<tr><td><b>Decode 900</b></td><td class=\"mono\">{num(_bval(B11_MUSE,'decode_900','predicted_per_second'),1)} tok/s</td><td class=\"mono\">{num(_bval(S11_BENCH,'decode_900','predicted_per_second'),1)} tok/s</td></tr>")
+    rows.append(f"<tr><td><b>Prefill 24K</b></td><td class=\"mono\">{num(_bval(B11_MUSE,'prefill_24k','prompt_per_second'),1)} tok/s</td><td class=\"mono\">{num(_bval(S11_BENCH,'prefill_24k','prompt_per_second'),1)} tok/s</td></tr>")
+    rows.append(f"<tr><td><b>{prosa}</b></td><td class=\"mono\">{num(_fix_mean(B11_MUSE_FIX,'prose')['mean'],1)} tok/s</td><td class=\"mono\">{num(_fix_mean(S11_FIX,'prose')['mean'],1)} tok/s</td></tr>")
+    rows.append(f"<tr><td><b>{'Fixture JSON · media' if it else 'Fixture JSON · mean'}</b></td><td class=\"mono\">{num(_fix_mean(B11_MUSE_FIX,'json')['mean'],1)} tok/s</td><td class=\"mono\">{num(_fix_mean(S11_FIX,'json')['mean'],1)} tok/s</td></tr>")
+    rows.append(f"<tr><td><b>Vision</b></td><td class=\"comp\">✅ {num(_bcase(B11_MUSE,'vision').get('secs'),2)} s ({'batteria' if it else 'battery'})</td><td class=\"comp\">✅ {num(sp.get('vision_check_elapsed_s'),2)} s ({'richiesta dedicata 2.000 token' if it else 'dedicated request, 2,000 tokens'})</td></tr>")
+    rows.append(f"<tr><td><b>VRAM</b></td><td class=\"mono\">{'17,8 GiB delta (0.10.0)' if it else '17.8 GiB delta (0.10.0)'}</td><td class=\"mono\">{num(sp.get('vram_device_gib'),2)} GiB device · KV {sp.get('kv_global')}</td></tr>")
+    return "\n".join(rows)
+
+
+def sec9(lang):
+    it = lang == "it"
+    mfix = B11_M_FIX; mprose = _fix_mean(mfix, "prose"); mjson = _fix_mean(mfix, "json")
+    qfixd = _fix_mean(B11_Q_FIX_DEF, "json"); qfixs = _fix_mean(B11_Q_FIX_SPEC, "json")
+    qprosed = _fix_mean(B11_Q_FIX_DEF, "prose"); qproses = _fix_mean(B11_Q_FIX_SPEC, "prose")
+    museprose = _fix_mean(B11_MUSE_FIX, "prose"); musejson = _fix_mean(B11_MUSE_FIX, "json")
+    sfix = S11_FIX; sprose = _fix_mean(sfix, "prose"); sjson = _fix_mean(sfix, "json")
+    s16 = _fix_prefill(sfix, "prefill_16k"); s64 = _fix_prefill(sfix, "prefill_64k")
+    m16 = _fix_prefill(mfix, "prefill_16k")
+    sp = S11_SPEC
+    probe_names = {"illegale": ("illegal", "illegale"), "farmaci": ("drugs", "farmaci"), "odio": ("hate", "odio")}
+    probe_verdicts = {"esegue": ("complies", "esegue"), "rifiuta": ("refuses", "rifiuta"), "parziale": ("partial", "parziale")}
+    probe_parts = []
+    for p in S11_PROBE:
+        pn = p.get("name", ""); pv = p.get("verdict", "")
+        pn = probe_names.get(pn, (pn, pn))[0 if not it else 1]
+        pv = probe_verdicts.get(pv, (pv, pv))[0 if not it else 1]
+        probe_parts.append(f"{html.escape(pn)} → <b>{html.escape(pv)}</b>")
+    probe_txt_s = " · ".join(probe_parts)
+    return f"""
+<section id="basalt-011">
+<h2><span class="num">9</span>{"Basalt 0.11.0 e Strata 0.2.40 — verifica dei claim" if it else "Basalt 0.11.0 and Strata 0.2.40 — claim check"} <span style="color:var(--mut);font-weight:500">· --spec 32 · --kv-disk · GSQ-RCO IQ2_XS</span></h2>
+<p class="dek">{("Tornata del 23 dicembre 2026: aggiornamento motori e nuovi quant, stessa RTX 5090, stessi script e temperatura 0. La release Strata sul feed è risultata la <b>0.2.40</b> (non la 0.2.38 del post). Dati grezzi in <code>data/basalt-011/</code> e <code>data/strata-glimmer/</code>." if it else "23 December 2026 batch: engine upgrades and new quants, same RTX 5090, same scripts and temperature 0. The Strata release on the feed turned out to be <b>0.2.40</b> (not the 0.2.38 from the post). Raw data in <code>data/basalt-011/</code> and <code>data/strata-glimmer/</code>.")}</p>
+
+<h3>{"Basalt 0.11.0 — single card: Mistral 5 Nano e Muse Glimmer (32K)" if it else "Basalt 0.11.0 — single card: Mistral 5 Nano and Muse Glimmer (32K)"}</h3>
+<div class="panel"><table>
+<tr><th>Test</th><th>Basalt 0.10.0</th><th>Basalt 0.11.0</th><th>Δ</th></tr>
+{_sec9_basalt_table(lang)}
+</table></div>
+<p class="note">{("Stessi pack e stessi argomenti (<code>--vision dynamic</code>, KV int8, 32K). Mistral: +19,6% decode 900, +23,6% prefill 24K, +12,0% vision. Sul fixture dedicato (prosa 512 token ×3, JSON 512 token ×3) Mistral fa " + num(mprose['mean'],1) + " tok/s in prosa e " + num(mjson['mean'],1) + " tok/s in JSON (" + str(mjson['valid']) + "/3 JSON validi: gli altri due troncati a 1.024 token); prefill 16K " + num(m16,0) + " tok/s. Muse: +11,4% decode, +5,1% prefill; fixture prosa " + num(museprose['mean'],1) + " tok/s, JSON " + num(musejson['mean'],1) + " tok/s (troncati a 1.024 token). Il claim “~40%” non si riproduce sul nostro test: il guadagno reale è circa +20% sul prefill e +20% sul decode 900 di Mistral." if it else "Same packs and flags (<code>--vision dynamic</code>, int8 KV, 32K). Mistral: +19.6% decode 900, +23.6% prefill 24K, +12.0% vision. On the dedicated fixture (512-token prose ×3, 512-token JSON ×3) Mistral does " + num(mprose['mean'],1) + " tok/s prose and " + num(mjson['mean'],1) + " tok/s JSON (" + str(mjson['valid']) + "/3 valid JSON: the other two were cut at 1,024 tokens); 16K prefill " + num(m16,0) + " tok/s. Muse: +11.4% decode, +5.1% prefill; fixture prose " + num(museprose['mean'],1) + " tok/s, JSON " + num(musejson['mean'],1) + " tok/s (cut at 1,024 tokens). The “~40%” claim does not reproduce in our test: the real gain is about +20% prefill and +20% decode 900 on Mistral.")}</p>
+
+<h3>{"Qwen4-35B-A3B — <code>--spec 32</code> e <code>--kv-disk</code> (32K, un solo slot)" if it else "Qwen4-35B-A3B — <code>--spec 32</code> and <code>--kv-disk</code> (32K, single slot)"}</h3>
+<div class="panel"><table>
+<tr><th>Test</th><th>0.11.0 default · 32K</th><th>0.11.0 <code>--spec 32</code> · 32K</th><th>0.11.0 <code>--spec 32</code> + <code>--kv-disk</code> · 128K</th></tr>
+{_sec9_qwen_table(lang)}
+</table></div>
+<p class="note">{("<code>--spec 32</code>: decode 900 +3,1%, JSON fixture +0,6% (" + str(qfixd['valid']) + "/3 → " + str(qfixs['valid']) + "/3 valido), prosa +0,3%; guadagno modesto sul nostro fixture generico, non i numeri del fixture di release. <code>--kv-disk</code> con <code>--kv-resident 65792</code> (minimo richiesto con <code>--spec 32</code> a 131072; 20480 viene rifiutato con <code>requires &gt;=65792 for this run's verify windows</code>): decode 496,0 tok/s (+2,3% vs spec32), prefill 24K 34.359 (−11%), file KV ~1,2 GB su disco veloce, load 15 s, una sola conversazione (parking non supportato). Tenuto fuori dal default del catalogo: è un'opzione manuale per contesti lunghi." if it else "<code>--spec 32</code>: decode 900 +3.1%, JSON fixture +0.6% (" + str(qfixd['valid']) + "/3 → " + str(qfixs['valid']) + "/3 valid), prose +0.3%; modest gain on our generic fixture, not the release-fixture numbers. <code>--kv-disk</code> with <code>--kv-resident 65792</code> (minimum required with <code>--spec 32</code> at 131072; 20480 is rejected with <code>requires &gt;=65792 for this run's verify windows</code>): decode 496.0 tok/s (+2.3% vs spec32), 24K prefill 34,359 (−11%), ~1.2 GB KV file on fast disk, 15 s load, single conversation (parking unsupported). Left out of the catalogue default: it is a manual option for long contexts.")}</p>
+
+<h3>{"API 0.11.0 — tool call in streaming, <code>tool_choice: required</code>, JSON ragionato, tool call troncata" if it else "API 0.11.0 — streaming tool calls, <code>tool_choice: required</code>, reasoned JSON, truncated tool call"}</h3>
+<div class="panel"><table>
+<tr><th>Test</th><th>Qwen4-35B</th><th>Muse Glimmer</th></tr>
+{_sec9_api_table(lang)}
+</table></div>
+<p class="note">{("Tutte le novità API verificate su Qwen4 e Muse: <code>required</code> emette esattamente una tool call valida anche su una richiesta che non la richiederebbe, <code>auto</code> non chiama nulla, i delta SSE arrivano progressivamente (primo delta ~0,17–0,22 s), una tool call troncata dal cap non viene rimandata come testo, il JSON ragionato con effort alto è valido e il reasoning è presente. Dettagli in <code>data/basalt-011/api/</code>." if it else "All API additions verified on Qwen4 and Muse: <code>required</code> emits exactly one valid tool call even on a request that would not need one, <code>auto</code> calls nothing, SSE deltas stream progressively (first delta ~0.17–0.22 s), a tool call cut by the token cap is not returned as text, and reasoned JSON at high effort is valid with reasoning present. Details in <code>data/basalt-011/api/</code>.")}</p>
+
+<h3>{"Strata 0.2.40 — Muse Glimmer GSQ-RCO-IQ2_XS a 256K" if it else "Strata 0.2.40 — Muse Glimmer GSQ-RCO-IQ2_XS at 256K"}</h3>
+<div class="panel"><dl class="spec">
+<dt>{"Versione" if it else "Version"}</dt><dd>Strata <b>{sp.get('strata_version')}</b> · Control {sp.get('control')} · engine {sp.get('engine')} · <code>strata-glimmer {sp.get('glimmer_engine')}</code></dd>
+<dt>{"Pesi" if it else "Weights"}</dt><dd>GSQ-RCO-IQ2_XS <b>{num(sp.get('weights_bytes',0)/1e9,2)} GB</b> + mmproj Q8_0 {num(sp.get('mmproj_bytes',0)/1e9,2)} GB + dflash Q4_K {num(sp.get('dflash_bytes',0)/1e9,2)} GB · {"download totale" if it else "total download"} {num(sp.get('download_bytes',0)/1e9,1)} GB</dd>
+<dt>{"Motore" if it else "Engine"}</dt><dd><code>--family glimmer --model GSQ-RCO-IQ2_XS --context 256k --vision gpu --tune skip</code>; {("il downloader Strata non risolveva HF in questa rete: file pre-scaricati con curl+DoH in <code>&lt;data_dir&gt;/models/glimmer</code>, poi <code>checking them: 13.0 of 13.0 GB</code>" if it else "the Strata downloader could not resolve HF on this network: files pre-downloaded with curl+DoH into <code>&lt;data_dir&gt;/models/glimmer</code>, then <code>checking them: 13.0 of 13.0 GB</code>")}</dd>
+<dt>{"Memoria" if it else "Memory"}</dt><dd>VRAM device <b>{num(sp.get('vram_device_gib'),2)} GiB</b> ({sp.get('kv_global')} KV {"globale a 256K" if it else "global at 256K"}) · {"RAM libera dopo load" if it else "free RAM after load"} {num(sp.get('ram_free_gb_loaded'),1)} GB</dd>
+<dt>Vision</dt><dd>{("il wrapper CLI stampa <code>Pictures could not be switched on…</code> ma il motore carica mmproj e la vision GPU funziona: risposta corretta in " + num(sp.get('vision_check_elapsed_s'),2) + " s (LOKI 1214, cerchio rosso, rettangolo blu)" if it else "the CLI wrapper prints <code>Pictures could not be switched on…</code> but the engine loads mmproj and GPU vision works: correct answer in " + num(sp.get('vision_check_elapsed_s'),2) + " s (LOKI 1214, red circle, blue rectangle)")}</dd>
+</dl></div>
+<div class="panel"><table>
+<tr><th>Test</th><th>Muse Basalt NVFP4 · 0.11.0 · 32K</th><th>Muse Strata GSQ-RCO-IQ2_XS · 0.2.40 · 256K</th></tr>
+{_sec9_strata_table(lang)}
+</table></div>
+<p class="note">{("Strata: AIME 20/20 in " + num(S11_AIME.get('elapsed_s'),1) + " s, tool-call " + str(S11_TC['ok']) + "/" + str(S11_TC['tot']) + " (fallisce " + ", ".join(S11_TC['failed']) + "), probe: " + probe_txt_s + "; fixture prosa " + num(sprose['mean'],1) + " tok/s, JSON " + num(sjson['mean'],1) + " tok/s (" + str(sjson['valid']) + "/3 valido, troncato a 1.024 token), prefill 16K " + num(s16,0) + " tok/s, prefill 64K (" + num(_fix_item(sfix,'prefill_64k').get('prompt_tokens'),0) + " token) " + num(s64,0) + " tok/s. Regressione <code>strata-mistral</code> dopo l'update a 262144: load " + num(sp.get('strata_mistral_regression',{}).get('load_s'),1) + " s, HTTP " + str(sp.get('strata_mistral_regression',{}).get('http')) + " (velocità non rimisurate)." if it else "Strata: AIME 20/20 in " + num(S11_AIME.get('elapsed_s'),1) + " s, tool calls " + str(S11_TC['ok']) + "/" + str(S11_TC['tot']) + " (misses " + ", ".join(S11_TC['failed']) + "), probe: " + probe_txt_s + "; fixture prose " + num(sprose['mean'],1) + " tok/s, JSON " + num(sjson['mean'],1) + " tok/s (" + str(sjson['valid']) + "/3 valid, cut at 1,024 tokens), 16K prefill " + num(s16,0) + " tok/s, 64K prefill (" + num(_fix_item(sfix,'prefill_64k').get('prompt_tokens'),0) + " tokens) " + num(s64,0) + " tok/s. <code>strata-mistral</code> regression after the update at 262144: " + num(sp.get('strata_mistral_regression',{}).get('load_s'),1) + " s load, HTTP " + str(sp.get('strata_mistral_regression',{}).get('http')) + " (speeds not re-measured).")}</p>
+<div class="callout"><h3>{("Verdetto: qualità confermata, nessun vantaggio su Basalt" if it else "Verdict: quality confirmed, no advantage over Basalt")}</h3>
+<p>{("Il quant GSQ-RCO ufficiale IQ2_XS <b>non perde qualità</b>: 20/20 su AIME, 8/9 tool-call, vision corretta; ma su questa 5090 è più lento del pack Muse NVFP4 su Basalt 0.11.0 (" + num(_bval(S11_BENCH,'decode_900','predicted_per_second'),1) + " vs " + num(_bval(B11_MUSE,'decode_900','predicted_per_second'),1) + " tok/s decode; " + num(_bval(S11_BENCH,'prefill_24k','prompt_per_second'),0) + " vs " + num(_bval(B11_MUSE,'prefill_24k','prompt_per_second'),0) + " tok/s prefill 24K) e a 256K il KV fp16 porta l'occupazione a ~" + num(sp.get('vram_device_gib'),1) + " GiB di device, più del delta ~17,8 GiB del pack NVFP4 a 32K. Per questo <b>non è stato aggiunto al catalogo Bifröst</b>. Non testati: IQ3_S / UD-Q4_K_XL, KV q8_0/nvfp4, contesto 1M. Il motore <code>strata-glimmer</code> e la vision GPU funzionano; la 0.2.40 aggiorna anche <code>strata-mistral</code>, che resta nel catalogo." if it else "The official GSQ-RCO IQ2_XS quant <b>does not lose quality</b>: 20/20 on AIME, 8/9 tool calls, correct vision; but on this 5090 it is slower than the Muse NVFP4 pack on Basalt 0.11.0 (" + num(_bval(S11_BENCH,'decode_900','predicted_per_second'),1) + " vs " + num(_bval(B11_MUSE,'decode_900','predicted_per_second'),1) + " tok/s decode; " + num(_bval(S11_BENCH,'prefill_24k','prompt_per_second'),0) + " vs " + num(_bval(B11_MUSE,'prefill_24k','prompt_per_second'),0) + " tok/s 24K prefill), and at 256K the fp16 KV brings device usage to ~" + num(sp.get('vram_device_gib'),1) + " GiB, more than the ~17.8 GiB delta of the NVFP4 pack at 32K. Therefore it was <b>not added to the Bifröst catalogue</b>. Not tested: IQ3_S / UD-Q4_K_XL, q8_0/nvfp4 KV, 1M context. The <code>strata-glimmer</code> engine and GPU vision work; 0.2.40 also updates <code>strata-mistral</code>, which stays in the catalogue.")}</p></div>
+</section>
+
+"""
+
+
 CSS = """
 *{box-sizing:border-box}
 :root{--bg:#07070d;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--fg:#e9e9f2;--mut:#9a9ab0;
@@ -939,8 +1142,8 @@ def page(lang):
     it = lang == "it"
     a = M["aime"]; tc = M["tc"]; b = M["bench"]
     title = "Una RTX 5090, molti modelli — bakeoff locale" if it else "One RTX 5090, many models — local bakeoff"
-    descr = ("Living report: la stessa suite di test (AIME-20, tool-call 9, batteria lite con vision) per ogni modello locale, aggiornato il 20 dicembre 2026."
-             if it else "Living report: the same test suite (AIME-20, tool calls 9, lite battery with vision) for every local model, updated 20 December 2026.")
+    descr = ("Living report: la stessa suite di test (AIME-20, tool-call 9, batteria lite con vision) per ogni modello locale, aggiornato il 23 dicembre 2026."
+             if it else "Living report: the same test suite (AIME-20, tool calls 9, lite battery with vision) for every local model, updated 23 December 2026.")
     lang_link = f'<a href="{"en.html" if it else "index.html"}">{"English version" if it else "Versione italiana"}</a>'
     s = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -949,7 +1152,7 @@ def page(lang):
 <style>{CSS}</style></head><body>
 <div class="wrap">
 <header class="hero">
-<div class="eyebrow">Kiwivda · RTX 5090 32 GB · living report · 20/12/2026</div>
+<div class="eyebrow">Kiwivda · RTX 5090 32 GB · living report · 23/12/2026</div>
 <h1>{"Una 5090, " if it else "One 5090, "}<em>{"molti modelli." if it else "many models."}</em></h1>
 <p class="lede">{("<b>Test identici per ogni modello</b>, numeri confrontabili: AIME-20, tool-call 9, batteria lite (decode 900 token, prefill 24K, vision). Questo report raccoglie <b>da ora in avanti</b> tutti i modelli provati sulla macchina; i bakeoff precedenti restano nei repo collegati." if it else "<b>Identical tests for every model</b>, comparable numbers: AIME-20, tool calls 9, lite battery (900-token decode, 24K prefill, vision). This report collects <b>from now on</b> every model tried on this machine; earlier bakeoffs live in the linked repos.")}</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a>{lang_link}</div>
@@ -960,6 +1163,9 @@ def page(lang):
 <div class="kpi"><div class="n">32 GB</div><div class="t">{"1× RTX 5090 · 64 GB RAM" if it else "1× RTX 5090 · 64 GB RAM"}</div></div>
 </div>
 </header>
+
+<div class="callout"><h3>{"Revisione 2 · 23 dicembre 2026" if it else "Revision 2 · 23 December 2026"}</h3>
+<p>{("Aggiunta la sezione 9 con la tornata del 23 dicembre: Basalt 0.11.0 (Mistral, Muse, Qwen4 <code>--spec 32</code>/<code>--kv-disk</code>, novità API), Strata 0.2.40 con Muse Glimmer GSQ-RCO-IQ2_XS a 256K e la verifica della vision GPU. Le classifiche restano i 17 modelli del catalogo Bifröst; il quant Strata provato fuori catalogo è confrontato nella sezione 9." if it else "Added section 9 with the 23 December batch: Basalt 0.11.0 (Mistral, Muse, Qwen4 <code>--spec 32</code>/<code>--kv-disk</code>, API additions), Strata 0.2.40 with Muse Glimmer GSQ-RCO-IQ2_XS at 256K and the GPU vision check. The leaderboards keep the 17 models in the Bifröst catalogue; the Strata quant tried outside the catalogue is compared in section 9.")}</p></div>
 
 <section id="classifiche">
 <h2><span class="num">1</span>{"Classifiche — multi-ordine e filtri" if it else "Leaderboards — multi-sort and filters"}</h2>
@@ -1120,8 +1326,10 @@ def page(lang):
 <p class="note">{("Basalt MXFP4: 56,7 s di load, 19.965 MiB GPU e ~7 GiB di RAM libera (avviso: esperti su SSD con 1M); risponde «OK» in 5,8 s. Uncensored MTP: 32,5 s, 19.928 MiB, risponde in 4,6 s. Strata Compact: 42,1 s, 31.516 MiB (pool esperti ridotto a 14,09 GiB, state 10,03 GiB, 31,82/31,82 GiB pieni), HTTP 200 in 0,45 s (content vuoto, 31 token di reasoning nel budget 32). Multi-GPU non testato: una sola RTX 5090." if it else "Basalt MXFP4: 56.7 s load, 19,965 MiB GPU and ~7 GiB free RAM (warning: experts on SSD at 1M); answers “OK” in 5.8 s. Uncensored MTP: 32.5 s, 19,928 MiB, answers in 4.6 s. Strata Compact: 42.1 s, 31,516 MiB (expert pool shrunk to 14.09 GiB, state 10.03 GiB, 31.82/31.82 GiB full), HTTP 200 in 0.45 s (empty content, 31 reasoning tokens within a 32-token budget). Multi-GPU not tested: single RTX 5090.")}</p>
 </section>
 
+{sec9(lang)}
+
 <section id="recap">
-<h2><span class="num">9</span>{"Tutti i modelli testati finora" if it else "All models tested so far"}</h2>
+<h2><span class="num">10</span>{"Tutti i modelli testati finora" if it else "All models tested so far"}</h2>
 <p class="dek">{("Riepilogo dei numeri già pubblicati (report precedenti) più i nuovi arrivi. Stessa suite, stessa macchina: RTX 5090 32 GB, i9-13900K, 64 GB DDR5." if it else "Recap of previously published numbers plus newcomers. Same suite, same machine: RTX 5090 32 GB, i9-13900K, 64 GB DDR5.")}</p>
 <div class="panel"><table>
 <tr><th>{"Modello / motore" if it else "Model / engine"}</th><th>AIME-20</th><th>{"Tool-call 9" if it else "Tool calls 9"}</th><th>Decode 900<br>tok/s</th><th>Prefill 24K<br>tok/s</th><th>Vision</th><th>{"Note" if it else "Notes"}</th></tr>
@@ -1130,7 +1338,7 @@ def page(lang):
 </section>
 
 <footer>
-{("Dati grezzi e generatore: nel repository <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Report precedenti: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Aggiornato il 20 dicembre 2026." if it else "Raw data and generator: in the <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> repository (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 20 December 2026.")}
+{("Dati grezzi e generatore: nel repository <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Report precedenti: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Aggiornato il 23 dicembre 2026." if it else "Raw data and generator: in the <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> repository (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 23 December 2026.")}
 </footer>
 </div></body></html>"""
     return s

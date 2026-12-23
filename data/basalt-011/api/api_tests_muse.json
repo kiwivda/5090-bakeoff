@@ -1,0 +1,79 @@
+{
+ "tool_choice_required": {
+  "http": 200,
+  "elapsed_s": 0.404,
+  "finish": "tool_calls",
+  "content": "",
+  "n_tool_calls": 1,
+  "tool_names": [
+   "search_library"
+  ],
+  "tool_args": [
+   "{\"query\": \"Ciao, come stai? Rispondi brevemente.\", \"library\": \"Movies\"}"
+  ],
+  "usage": {
+   "prompt_tokens": 773,
+   "completion_tokens": 97,
+   "total_tokens": 870,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 18
+   }
+  }
+ },
+ "tool_choice_auto": {
+  "http": 200,
+  "finish": "stop",
+  "n_tool_calls": 0,
+  "content": "Bene, grazie! E tu?"
+ },
+ "tool_stream": {
+  "http": 200,
+  "elapsed_s": 0.216,
+  "n_events": 40,
+  "first_tool_delta_s": 0.216,
+  "assembled": [
+   {
+    "id": "call_799cb6a8242243a493d25564",
+    "name": "get_weather",
+    "arguments": "{\"city\":\"Milano\",\"unit\":\"celsius\"}"
+   }
+  ],
+  "raw_head": "data: {\"id\": \"chatcmpl-e2af58cfc5764c169a7b6ba2\", \"object\": \"chat.completion.chunk\", \"created\": 1798035595, \"model\": \"muse-glimmer-basalt\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-e2af58cfc5764c169a7b6ba2\", \"object\": \"chat.completion.chunk\", \"created\": 1798035595, \"model\": \"muse-glimmer-basalt\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-e2af58cfc5764c169a7b6ba2\", \"object\": \"chat.completion.chunk\", \"created\": 1798035595, \"model\": \"muse-glimmer-basalt\", \"choices\": [{\"inde",
+  "err": null
+ },
+ "tool_truncated": {
+  "http": 200,
+  "finish": "length",
+  "n_tool_calls": 0,
+  "content": "",
+  "content_len": 0
+ },
+ "json_reasoned": {
+  "http": 200,
+  "finish": "stop",
+  "elapsed_s": 0.785,
+  "reasoning_len": 1267,
+  "content_len": 56,
+  "valid": true,
+  "content": "{\"nome\": \"Giulia Bianchi\", \"eta\": 28, \"citta\": \"Milano\"}",
+  "usage": {
+   "prompt_tokens": 180,
+   "completion_tokens": 326,
+   "total_tokens": 506,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 294,
+    "reasoning_wrap_up": "budget"
+   }
+  },
+  "timings": {
+   "predicted_per_second": 446.4,
+   "prompt_per_second": 6923.1
+  }
+ }
+}
