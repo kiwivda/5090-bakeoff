@@ -3,7 +3,7 @@
 """Genera index.html (IT) e en.html (EN) per il living report 5090-bakeoff.
 Legge i JSON grezzi di Mistral 5 Nano dalla cartella dati (env BAKEOFF_DATA o cartella sorella del repo) e incorpora il recap dei modelli gia' testati.
 Uso: python build.py"""
-import json, os, statistics, html
+import json, os, statistics, html, time, urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get("BAKEOFF_DATA") or os.path.dirname(ROOT)
@@ -538,6 +538,50 @@ try:
 except Exception:
     pass
 
+# Modelli attualmente disponibili in Bifröst: letto live dall'hub, con snapshot nel repo.
+BIFROST_URL = os.environ.get("BIFROST_URL") or ("http://" + "127" + "." + "0" + "." + "0" + "." + "1" + ":" + "8098")
+BIFROST_SNAPSHOT = os.path.join(ROOT, "data", "bifrost_models.json")
+
+
+def _load_bifrost_models():
+    try:
+        with urllib.request.urlopen(BIFROST_URL.rstrip("/") + "/api/status", timeout=6) as r:
+            st = json.loads(r.read().decode("utf-8"))
+        models = {}
+        for m in st.get("models", []):
+            if m.get("exists"):
+                models[m["id"]] = {"name": m.get("name"), "engine": m.get("engine_label"),
+                                   "engine_id": m.get("engine")}
+        if models:
+            snap = {"source": "Bifröst /api/status", "models": models}
+            old = None
+            try:
+                old = load(BIFROST_SNAPSHOT)
+            except Exception:
+                pass
+            if old != snap:
+                os.makedirs(os.path.dirname(BIFROST_SNAPSHOT), exist_ok=True)
+                json.dump(snap, open(BIFROST_SNAPSHOT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            return models
+    except Exception:
+        pass
+    try:
+        snap = load(BIFROST_SNAPSHOT)
+        return snap.get("models", {}) or {}
+    except Exception:
+        return {}
+
+
+BIFROST_MODELS = _load_bifrost_models()
+
+
+def _bifrost_row_id(rid):
+    if rid in BIFROST_MODELS:
+        return rid
+    if rid.endswith("-011") and rid[:-4] in BIFROST_MODELS:
+        return rid[:-4]
+    return None
+
 # id, famiglia, motore, quant, creatore, censura, kv, ctx, vram_need, ram_need, vram_used_fb, ram_used_fb, files
 LB_ROWS = [
     ("qwen4-35b", "Qwen4-35B-A3B", "Basalt 0.9.0", "NVFP4", "Qwen · pack jesdga", "Standard", "int8", 262144,
@@ -738,7 +782,17 @@ def leader_rows(lang):
         cv_title = ""
         if d.get("censure_raw") == "Derisked":
             cv_title = " title=\"Derisked (DWM) → %s\"" % html.escape(cv, quote=True)
-        tds.append('<td data-v="%s">%s</td>' % (html.escape(d["family"].lower()), html.escape(d["family"])))
+        _hid = _bifrost_row_id(d["id"])
+        _dot = ""
+        if _hid:
+            _binfo = BIFROST_MODELS.get(_hid) or {}
+            _bengine = _binfo.get("engine") or ""
+            _btitle = ("Disponibile in Bifröst" if lang == "it" else "Available in Bifröst")
+            if _bengine:
+                _btitle += " · " + _bengine
+            _dot = '<span class="bifrost-dot" title="%s" aria-label="%s"></span>' % (
+                html.escape(_btitle, quote=True), html.escape(_btitle, quote=True))
+        tds.append('<td data-v="%s">%s%s</td>' % (html.escape(d["family"].lower()), html.escape(d["family"]), _dot))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["engine"].lower()), html.escape(d["engine"])))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["quant"].lower()), html.escape(d["quant"])))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["creator"].lower()), html.escape(d["creator"])))
@@ -1264,6 +1318,7 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 #lbtable tbody tr.row-free{background:rgba(52,211,153,.085)}
 #lbtable tbody tr.row-free td:first-child{box-shadow:inset 3px 0 0 rgba(52,211,153,.7)}
 #lbtable tbody tr[data-id].row-free:hover{background:rgba(52,211,153,.14)}
+.bifrost-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 2px rgba(52,211,153,.16),0 0 7px rgba(52,211,153,.8);margin-left:7px;vertical-align:middle}
 #lbtable td.num{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;text-align:left}
 #lbtable th.num{text-align:left}
 #lbtable tr.lbempty td{text-align:center;color:var(--mut);padding:18px}
@@ -1319,7 +1374,7 @@ def page(lang):
 </tbody>
 </table></div>
 <p class="lblegend">{("<b>Come leggere i numeri.</b> <i>Velocità</i>: media aritmetica e picco per richiesta sulle 32 misure della suite (AIME-20 + tool-call 9 + batteria lite; DeepSeek 29, senza batteria lite). <i>VRAM / RAM necessaria / occupata</i>: <b>necessaria</b> = quota pianificata per i pesi al contesto di prova (pesi totali del quant per i llama.cpp che sbordano); <b>occupata</b> = memoria realmente occupata a modello carico, delta misurato sulla macchina il 20/12/2026. KV cache e contesto sono quelli usati nei test." if it else "<b>How to read the numbers.</b> <i>Speed</i>: arithmetic mean and per-request peak over the suite's 32 measurements (AIME-20 + tool calls 9 + lite battery; DeepSeek 29, no lite battery). <i>VRAM / RAM needed / used</i>: <b>needed</b> = planned footprint for the weights at the test context (total quant weights for llama.cpp models that spill); <b>used</b> = memory actually occupied with the model loaded, delta measured on the machine on 20/12/2026. KV cache and context are the ones used in the tests. Shift+click a header to remove a sort key.")}</p>
-<p class="lblegend">{("<b>Censura.</b> <b>Censurato</b> = modello standard con safety alignment; <b>Non censurato</b> = build uncensored dichiarata; <b>Abliterato</b> = rifiuti rimossi modificando i pesi. I quattro quant <b>Derisked</b> di Zapdev-Labs/Blackfrost (DWM chirurgico su 68 pesi; rifiuti ridotti ma non azzerati) sono conteggiati tra gli <b>Abliterato</b> e restano riconoscibili nella colonna «Creatore dei quant». Le righe verdi sono i modelli non censurati/abliterati." if it else "<b>Censorship.</b> <b>Censored</b> = standard model with safety alignment; <b>Uncensored</b> = declared uncensored build; <b>Abliterated</b> = refusals removed by weight editing. Zapdev-Labs/Blackfrost's four <b>Derisked</b> quants (surgical DWM on 68 weights; refusals reduced but not eliminated) are counted as <b>Abliterated</b> and stay recognisable in the “Quant creator” column. Green rows are the uncensored/abliterated models.")}</p>
+<p class="lblegend">{("<b>Censura.</b> <b>Censurato</b> = modello standard con safety alignment; <b>Non censurato</b> = build uncensored dichiarata; <b>Abliterato</b> = rifiuti rimossi modificando i pesi. I quattro quant <b>Derisked</b> di Zapdev-Labs/Blackfrost (DWM chirurgico su 68 pesi; rifiuti ridotti ma non azzerati) sono conteggiati tra gli <b>Abliterato</b> e restano riconoscibili nella colonna «Creatore dei quant». Le righe verdi sono i modelli non censurati/abliterati. <span class='bifrost-dot' style='margin:0 3px'></span> = modello attualmente disponibile in Bifröst (letto dal catalogo dell'hub, aggiornato al rebuild)." if it else "<b>Censorship.</b> <b>Censored</b> = standard model with safety alignment; <b>Uncensored</b> = declared uncensored build; <b>Abliterated</b> = refusals removed by weight editing. Zapdev-Labs/Blackfrost's four <b>Derisked</b> quants (surgical DWM on 68 weights; refusals reduced but not eliminated) are counted as <b>Abliterated</b> and stay recognisable in the “Quant creator” column. Green rows are the uncensored/abliterated models. <span class='bifrost-dot' style='margin:0 3px'></span> = model currently available in Bifröst (read from the hub catalogue, refreshed on rebuild).")}</p>
 </div>
 {leader_script(lang)}
 </section>
