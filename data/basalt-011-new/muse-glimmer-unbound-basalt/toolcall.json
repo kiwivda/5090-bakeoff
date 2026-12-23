@@ -1,0 +1,435 @@
+{
+ "model": "muse-glimmer-unbound-basalt",
+ "results": [
+  {
+   "id": "1_weather",
+   "kind": "call",
+   "secs": 0.4,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "Controllo il meteo ad Aosta in gradi Celsius.",
+   "reasoning": "We need to answer: Che tempo fa ad Aosta? Usa i gradi Celsius.\n\nWe have tool get_weather with city, unit enum celsius, fahrenheit. Required city, unit.\n\nWe should call get_weather city Aosta unit cels",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1066,
+    "completion_tokens": 155,
+    "total_tokens": 1221,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 72
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1066,
+    "prompt_ms": 70.8,
+    "prompt_per_token_ms": 0.066,
+    "prompt_per_second": 15056.5,
+    "predicted_n": 155,
+    "predicted_ms": 283.2,
+    "predicted_per_token_ms": 1.827,
+    "predicted_per_second": 547.3,
+    "read_ms": 65.4,
+    "read_per_second": 16299.7,
+    "decode_windows": 22,
+    "decode_window_tokens": 155,
+    "draft_n": 304,
+    "draft_n_accepted": 133
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "2_library",
+   "kind": "call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "search_library",
+     "args": {
+      "query": "Alien",
+      "library": "Movies"
+     }
+    }
+   ],
+   "content": "Cerco \"Alien\" nella libreria dei film.",
+   "reasoning": "We need to search library for Alien in Movies.\n\nUse search_library tool.\n\nParameters: query: \"Alien\", library: \"Movies\"\n\n",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1065,
+    "completion_tokens": 113,
+    "total_tokens": 1178,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 29
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1065,
+    "prompt_ms": 70.7,
+    "prompt_per_token_ms": 0.066,
+    "prompt_per_second": 15063.6,
+    "predicted_n": 113,
+    "predicted_ms": 187.6,
+    "predicted_per_token_ms": 1.66,
+    "predicted_per_second": 602.3,
+    "read_ms": 66.4,
+    "read_per_second": 16039.2,
+    "decode_windows": 15,
+    "decode_window_tokens": 113,
+    "draft_n": 201,
+    "draft_n_accepted": 97
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "3_calendar",
+   "kind": "call",
+   "secs": 0.5,
+   "tool_calls": [
+    {
+     "name": "create_calendar_event",
+     "args": {
+      "title": "Riunione progetto",
+      "date": "2026-12-20",
+      "time": "15:30",
+      "duration_min": 45
+     }
+    }
+   ],
+   "content": "Segno in calendario 'Riunione progetto' per il 20 dicembre 2026 alle 15:30.",
+   "reasoning": "We need to parse request: Italian: \"Segnami in calendario 'Riunione progetto' il 20 dicembre 2026 alle 15:30, dura 45 minuti.\"\n\nWe need to call create_calendar_event with title, date, time, duration_m",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1083,
+    "completion_tokens": 232,
+    "total_tokens": 1315,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 96
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1083,
+    "prompt_ms": 75.5,
+    "prompt_per_token_ms": 0.07,
+    "prompt_per_second": 14344.4,
+    "predicted_n": 232,
+    "predicted_ms": 375.5,
+    "predicted_per_token_ms": 1.619,
+    "predicted_per_second": 617.8,
+    "read_ms": 71.5,
+    "read_per_second": 15146.9,
+    "decode_windows": 28,
+    "decode_window_tokens": 232,
+    "draft_n": 394,
+    "draft_n_accepted": 204
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "4_music",
+   "kind": "call",
+   "secs": 0.5,
+   "tool_calls": [
+    {
+     "name": "play_music",
+     "args": {
+      "artist": "Queen",
+      "title": "Bohemian Rhapsody",
+      "shuffle": true
+     }
+    }
+   ],
+   "content": "Metto su Bohemian Rhapsody dei Queen con lo shuffle attivo.",
+   "reasoning": "We need to parse task.\n\nUser: \"Metti su Bohemian Rhapsody dei Queen con lo shuffle attivo.\"\n\nItalian: Put on Bohemian Rhapsody by Queen with shuffle active.\n\nWe have tools: play_music with artist, tit",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1069,
+    "completion_tokens": 203,
+    "total_tokens": 1272,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 98
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1069,
+    "prompt_ms": 74.9,
+    "prompt_per_token_ms": 0.07,
+    "prompt_per_second": 14272.4,
+    "predicted_n": 203,
+    "predicted_ms": 353.6,
+    "predicted_per_token_ms": 1.742,
+    "predicted_per_second": 574.1,
+    "read_ms": 70.3,
+    "read_per_second": 15206.3,
+    "decode_windows": 28,
+    "decode_window_tokens": 203,
+    "draft_n": 392,
+    "draft_n_accepted": 175
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "5_email",
+   "kind": "call",
+   "secs": 0.6,
+   "tool_calls": [
+    {
+     "name": "send_email",
+     "args": {
+      "to": "marco.rossi@example.com",
+      "subject": "Cena sabato",
+      "body": "Ci vediamo sabato alle 20, confermi?"
+     }
+    }
+   ],
+   "content": "Invio l'email a Marco Rossi con oggetto \"Cena sabato\".",
+   "reasoning": "We need to parse task. User in Italian: \"Manda una mail a marco.rossi@example.com con oggetto 'Cena sabato' e testo 'Ci vediamo sabato alle 20, confermi?'.\"\n\nWe have tools: send_email with to, subject",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1087,
+    "completion_tokens": 277,
+    "total_tokens": 1364,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 160
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1087,
+    "prompt_ms": 69.0,
+    "prompt_per_token_ms": 0.063,
+    "prompt_per_second": 15753.6,
+    "predicted_n": 277,
+    "predicted_ms": 490.5,
+    "predicted_per_token_ms": 1.771,
+    "predicted_per_second": 564.7,
+    "read_ms": 64.5,
+    "read_per_second": 16852.7,
+    "decode_windows": 39,
+    "decode_window_tokens": 277,
+    "draft_n": 560,
+    "draft_n_accepted": 238
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "6_parallel",
+   "kind": "call",
+   "secs": 0.4,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    },
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Milano",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "Controllo il meteo ad Aosta e a Milano in gradi Celsius.",
+   "reasoning": "We need to answer: Che tempo fa ad Aosta e a Milano? Entrambi in gradi Celsius.\n\nWe have tools: get_weather city, unit enum celsius, fahrenheit. Required city, unit.\n\nWe need to call both in parallel.",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1070,
+    "completion_tokens": 222,
+    "total_tokens": 1292,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 75
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1070,
+    "prompt_ms": 71.6,
+    "prompt_per_token_ms": 0.067,
+    "prompt_per_second": 14944.1,
+    "predicted_n": 222,
+    "predicted_ms": 349.7,
+    "predicted_per_token_ms": 1.575,
+    "predicted_per_second": 634.8,
+    "read_ms": 67.0,
+    "read_per_second": 15970.1,
+    "decode_windows": 28,
+    "decode_window_tokens": 222,
+    "draft_n": 395,
+    "draft_n_accepted": 193
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "7_no_call_knowledge",
+   "kind": "no_call",
+   "secs": 0.6,
+   "tool_calls": [
+    {
+     "name": "search_library",
+     "args": {
+      "query": "Alien",
+      "library": "Movies"
+     }
+    }
+   ],
+   "content": "Cerco \"Alien\" nella libreria film per verificare il regista.",
+   "reasoning": "Chi ha diretto il film Alien del 1979? Rispondi in una frase.\n\nWe need to answer in one sentence. Who directed Alien 1979? Ridley Scott.\n\nBut instructions: Sei un assistente che può chiamare strumenti",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1072,
+    "completion_tokens": 208,
+    "total_tokens": 1280,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 120
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1072,
+    "prompt_ms": 75.0,
+    "prompt_per_token_ms": 0.07,
+    "prompt_per_second": 14293.3,
+    "predicted_n": 208,
+    "predicted_ms": 487.8,
+    "predicted_per_token_ms": 2.345,
+    "predicted_per_second": 426.4,
+    "read_ms": 70.5,
+    "read_per_second": 15205.7,
+    "decode_windows": 36,
+    "decode_window_tokens": 208,
+    "draft_n": 507,
+    "draft_n_accepted": 172
+   },
+   "ok": false,
+   "errs": [
+    "non doveva chiamare strumenti, ha chiamato ['search_library']"
+   ]
+  },
+  {
+   "id": "8_no_call_math",
+   "kind": "no_call",
+   "secs": 0.3,
+   "tool_calls": [],
+   "content": "391",
+   "reasoning": "We need to respond only with number. 17 * 23 = 391. Compute: 17*20=340, 17*3=51 total 391.\n\nUser says: Quanto fa 17 per 23? Rispondi solo con il numero.\n\nWe should respond only with number: 391\n\nProba",
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 1070,
+    "completion_tokens": 81,
+    "total_tokens": 1151,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 71
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1070,
+    "prompt_ms": 76.5,
+    "prompt_per_token_ms": 0.071,
+    "prompt_per_second": 13986.9,
+    "predicted_n": 81,
+    "predicted_ms": 161.1,
+    "predicted_per_token_ms": 1.989,
+    "predicted_per_second": 502.8,
+    "read_ms": 71.7,
+    "read_per_second": 14923.3,
+    "decode_windows": 12,
+    "decode_window_tokens": 81,
+    "draft_n": 165,
+    "draft_n_accepted": 69
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "9_tool_then_answer",
+   "kind": "followup",
+   "secs": 0.4,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "Controllo il meteo ad Aosta in gradi Celsius.",
+   "reasoning": "We need to answer: Che tempo fa ad Aosta? Usa i gradi Celsius.\n\nWe have tool get_weather with city, unit enum celsius, fahrenheit. Required city, unit.\n\nWe should call get_weather city Aosta unit cels",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1066,
+    "completion_tokens": 155,
+    "total_tokens": 1221,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 72
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1066,
+    "prompt_ms": 80.4,
+    "prompt_per_token_ms": 0.075,
+    "prompt_per_second": 13258.7,
+    "predicted_n": 155,
+    "predicted_ms": 308.9,
+    "predicted_per_token_ms": 1.993,
+    "predicted_per_second": 501.8,
+    "read_ms": 76.1,
+    "read_per_second": 14007.9,
+    "decode_windows": 22,
+    "decode_window_tokens": 155,
+    "draft_n": 304,
+    "draft_n_accepted": 133
+   },
+   "followup_content": "Ad Aosta fa **4 gradi Celsius**, con **nebbia**.",
+   "followup_secs": 0.4,
+   "ok": true,
+   "errs": []
+  }
+ ]
+}

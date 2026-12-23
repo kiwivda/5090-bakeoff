@@ -221,5 +221,104 @@
   "ram_delta_gib": 2.84,
   "log": [],
   "note": "Basalt 0.10.0, 32K ctx, KV int8, NVFP4 nativo + DFlash 2; baseline GPU 1121 MiB"
+ },
+ "muse-glimmer-basalt-011": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 7.0,
+  "gpu_used_mib": 21005.0,
+  "gpu_base_mib": 2792.0,
+  "gpu_delta_gib": 17.79,
+  "ram_avail_gib": 44.46,
+  "ram_base_avail_gib": 47.35,
+  "ram_delta_gib": 2.89
+ },
+ "qwen38-27b-011": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 8.7,
+  "gpu_used_mib": 21711.0,
+  "gpu_base_mib": 2831.0,
+  "gpu_delta_gib": 18.44,
+  "ram_avail_gib": 41.3,
+  "ram_base_avail_gib": 47.26,
+  "ram_delta_gib": 5.96
+ },
+ "qwen4-35b-011": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 23.4,
+  "gpu_used_mib": 23510.0,
+  "gpu_base_mib": 2376.0,
+  "gpu_delta_gib": 20.64,
+  "ram_avail_gib": 20.09,
+  "ram_base_avail_gib": 47.04,
+  "ram_delta_gib": 26.95
+ },
+ "qwen4-abl-011": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 19.0,
+  "gpu_used_mib": 23504.0,
+  "gpu_base_mib": 2517.0,
+  "gpu_delta_gib": 20.5,
+  "ram_avail_gib": 19.91,
+  "ram_base_avail_gib": 47.34,
+  "ram_delta_gib": 27.43
+ },
+ "muse-glimmer-heretic-basalt": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 9.1,
+  "gpu_used_mib": 20899.0,
+  "gpu_base_mib": 2528.0,
+  "gpu_delta_gib": 17.94,
+  "ram_avail_gib": 44.17,
+  "ram_base_avail_gib": 47.08,
+  "ram_delta_gib": 2.91
+ },
+ "muse-glimmer-openunc-basalt": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 11.1,
+  "gpu_used_mib": 20691.0,
+  "gpu_base_mib": 2600.0,
+  "gpu_delta_gib": 17.67,
+  "ram_avail_gib": 44.46,
+  "ram_base_avail_gib": 47.27,
+  "ram_delta_gib": 2.81
+ },
+ "muse-glimmer-unbound-basalt": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 9.2,
+  "gpu_used_mib": 21042.0,
+  "gpu_base_mib": 2858.0,
+  "gpu_delta_gib": 17.76,
+  "ram_avail_gib": 44.12,
+  "ram_base_avail_gib": 46.96,
+  "ram_delta_gib": 2.84
+ },
+ "mistral5-basalt-011": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 25.3,
+  "gpu_used_mib": 23183.0,
+  "gpu_base_mib": 2410.0,
+  "gpu_delta_gib": 20.29,
+  "ram_avail_gib": 7.96,
+  "ram_base_avail_gib": 47.4,
+  "ram_delta_gib": 39.44
+ },
+ "mistral5-unc-011": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 25.4,
+  "gpu_used_mib": 24090.0,
+  "gpu_base_mib": 2892.0,
+  "gpu_delta_gib": 20.7,
+  "ram_avail_gib": 6.9,
+  "ram_base_avail_gib": 47.27,
+  "ram_delta_gib": 40.37
  }
 }

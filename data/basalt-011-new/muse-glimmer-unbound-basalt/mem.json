@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "ctx": 32768,
+ "load_s": 9.2,
+ "gpu_used_mib": 21042.0,
+ "gpu_base_mib": 2858.0,
+ "gpu_delta_gib": 17.76,
+ "ram_avail_gib": 44.12,
+ "ram_base_avail_gib": 46.96,
+ "ram_delta_gib": 2.84
+}

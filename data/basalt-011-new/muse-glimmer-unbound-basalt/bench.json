@@ -1,0 +1,80 @@
+{
+ "model": "muse-glimmer-unbound-basalt",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 4.29,
+   "prompt_tokens": 186,
+   "completion_tokens": 900,
+   "reasoning_tokens": 444,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "Nei modelli di linguaggio di grandi dimensioni basati sull'architettura Mixture of Experts, il calcolo non avviene mai in modo uniforme. Ogni strato del modello contiene decine o centinaia di reti feed-forward specializzate, chiamate esperti, ma per ogni token elaborato il meccanismo di routing ne attiva soltanto un piccolo sottoinsieme, tipicamente uno o due. Questa sparsità permette di aumentare",
+   "reasoning": "We need to write a text of about 500 words in Italian on how expert cache works in an LLM with experts on SSD. Do not use bullet lists.\n\nWe need to ensure about 500 words. Probably 450-550 acceptable.",
+   "timings": {
+    "prompt_n": 186,
+    "prompt_ms": 85.1,
+    "prompt_per_second": 2185.7,
+    "predicted_n": 900,
+    "predicted_ms": 4078.7,
+    "predicted_per_second": 215.5,
+    "decode_windows": 321,
+    "draft_n": 4791,
+    "draft_n_accepted": 557
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 1.57,
+   "prompt_tokens": 18564,
+   "completion_tokens": 45,
+   "reasoning_tokens": 34,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "1120",
+   "reasoning": "Documento di prova, righe numerate.\n0001 delta canale sorgente segnale protocollo\n\nI have thought about this long enough; time to give my answer.",
+   "timings": {
+    "prompt_n": 18564,
+    "prompt_ms": 1348.2,
+    "prompt_per_second": 13769.5,
+    "predicted_n": 45,
+    "predicted_ms": 89.5,
+    "predicted_per_second": 268.2,
+    "decode_windows": 6,
+    "draft_n": 68,
+    "draft_n_accepted": 35
+   }
+  },
+  {
+   "name": "vision",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 0.9,
+   "prompt_tokens": 484,
+   "completion_tokens": 154,
+   "reasoning_tokens": 94,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "In alto a sinistra è scritto in nero, in grassetto: **\"LOKI 1214\"**.\n\nA destra c'è un **cerchio rosso** pieno.\n\nIn basso a sinistra c'è un **rettangolo blu** orizzontale.",
+   "reasoning": "Descrivi brevemente questa immagine: che testo e scritto, che forma e colore c'e a destra, e cosa c'e in basso a sinistra?\n\nWe need to describe briefly this image: what text is written, what shape and",
+   "timings": {
+    "prompt_n": 484,
+    "prompt_ms": 109.5,
+    "prompt_per_second": 4420.1,
+    "predicted_n": 154,
+    "predicted_ms": 548.1,
+    "predicted_per_second": 242.7,
+    "decode_windows": 38,
+    "draft_n": 561,
+    "draft_n_accepted": 95
+   }
+  }
+ ]
+}

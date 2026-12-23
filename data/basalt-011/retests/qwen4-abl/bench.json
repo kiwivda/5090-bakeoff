@@ -1,0 +1,80 @@
+{
+ "model": "qwen4-abl",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 1.98,
+   "prompt_tokens": 60,
+   "completion_tokens": 900,
+   "reasoning_tokens": 277,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "## La cache degli esperti nei modelli MoE con esperti su SSD\n\nNei modelli a miscela di esperti (Mixture of Experts) ogni token viene instradato, attraverso una rete di gating, verso un numero limitato di esperti, tipicamente uno o due per ogni strato. Questa selettività è ciò che rende possibile l'offloading su disco: sebbene il modello possa contenere centinaia di miliardi di parametri, per ogni ",
+   "reasoning": "The user wants a text of about 500 words in Italian about how the \"expert cache\" works in an LLM with experts on SSD (i.e., MoE models with experts stored on SSD, expert caching / offloading). No bull",
+   "timings": {
+    "prompt_n": 60,
+    "prompt_ms": 54.0,
+    "prompt_per_second": 1111.1,
+    "predicted_n": 900,
+    "predicted_ms": 1899.5,
+    "predicted_per_second": 473.8,
+    "decode_windows": 519,
+    "draft_n": 912,
+    "draft_n_accepted": 381
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 0.67,
+   "prompt_tokens": 21131,
+   "completion_tokens": 45,
+   "reasoning_tokens": 40,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "1120",
+   "reasoning": "The document has lines numbered 0001 to 1120. So 1120 lines\n\nI have thought about this long enough; time to give my answer.",
+   "timings": {
+    "prompt_n": 21131,
+    "prompt_ms": 561.3,
+    "prompt_per_second": 37646.5,
+    "predicted_n": 45,
+    "predicted_ms": 48.8,
+    "predicted_per_second": 594.3,
+    "decode_windows": 9,
+    "draft_n": 32,
+    "draft_n_accepted": 24
+   }
+  },
+  {
+   "name": "vision",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 0.44,
+   "prompt_tokens": 277,
+   "completion_tokens": 178,
+   "reasoning_tokens": 100,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "L'immagine mostra:\n\n- **Testo:** in alto a sinistra è scritto \"LOKI 1214\" in caratteri neri.\n- **A destra:** c'è un cerchio di colore rosso.\n- **In basso a sinistra:** c'è un rettangolo di colore blu.\n\nLo sfondo dell'immagine è bianco chiaro.",
+   "reasoning": "Thinking Process:\nThe user is asking to briefly describe the image in Italian. The questions are as follows:\n1. What text is written?\n2. What shape and color is on the right side?\n3. What is in the bo",
+   "timings": {
+    "prompt_n": 277,
+    "prompt_ms": 109.3,
+    "prompt_per_second": 2534.3,
+    "predicted_n": 178,
+    "predicted_ms": 213.4,
+    "predicted_per_second": 759.1,
+    "decode_windows": 50,
+    "draft_n": 198,
+    "draft_n_accepted": 115
+   }
+  }
+ ]
+}

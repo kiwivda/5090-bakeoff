@@ -1,0 +1,425 @@
+{
+ "model": "qwen38-27b",
+ "results": [
+  {
+   "id": "1_weather",
+   "kind": "call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user is asking about the weather in Aosta in Celsius. I should use the get_weather tool.\n",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 733,
+    "completion_tokens": 64,
+    "total_tokens": 797,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 23
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 733,
+    "prompt_ms": 84.2,
+    "prompt_per_token_ms": 0.115,
+    "prompt_per_second": 8705.5,
+    "predicted_n": 64,
+    "predicted_ms": 142.9,
+    "predicted_per_token_ms": 2.233,
+    "predicted_per_second": 447.9,
+    "read_ms": 44.1,
+    "read_per_second": 16621.3,
+    "decode_windows": 11,
+    "decode_window_tokens": 64,
+    "draft_n": 82,
+    "draft_n_accepted": 52
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "2_library",
+   "kind": "call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "search_library",
+     "args": {
+      "query": "Alien",
+      "library": "Movies"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user is asking to search for the movie \"Alien\" in the movie library. I should use the search_library function with library set to \"Movies\" and query set to \"Alien\".\n",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 733,
+    "completion_tokens": 81,
+    "total_tokens": 814,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 42
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 733,
+    "prompt_ms": 62.7,
+    "prompt_per_token_ms": 0.086,
+    "prompt_per_second": 11690.6,
+    "predicted_n": 81,
+    "predicted_ms": 170.8,
+    "predicted_per_token_ms": 2.109,
+    "predicted_per_second": 474.2,
+    "read_ms": 44.3,
+    "read_per_second": 16546.3,
+    "decode_windows": 13,
+    "decode_window_tokens": 81,
+    "draft_n": 119,
+    "draft_n_accepted": 67
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "3_calendar",
+   "kind": "call",
+   "secs": 0.4,
+   "tool_calls": [
+    {
+     "name": "create_calendar_event",
+     "args": {
+      "title": "Riunione progetto",
+      "date": "2026-12-20",
+      "time": "15:30",
+      "duration_min": 45
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user wants to create a calendar event:\n- Title: \"Riunione progetto\"\n- Date: December 20, 2026 → 2026-12-20\n- Time: 15:30\n- Duration: 45 minutes\n\nAll the required parameters are in place. I'll call",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 757,
+    "completion_tokens": 162,
+    "total_tokens": 919,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 82
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 757,
+    "prompt_ms": 63.1,
+    "prompt_per_token_ms": 0.083,
+    "prompt_per_second": 11996.8,
+    "predicted_n": 162,
+    "predicted_ms": 276.6,
+    "predicted_per_token_ms": 1.707,
+    "predicted_per_second": 585.7,
+    "read_ms": 44.5,
+    "read_per_second": 17011.2,
+    "decode_windows": 21,
+    "decode_window_tokens": 162,
+    "draft_n": 191,
+    "draft_n_accepted": 140
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "4_music",
+   "kind": "call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "play_music",
+     "args": {
+      "artist": "Queen",
+      "title": "Bohemian Rhapsody",
+      "shuffle": true
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user wants to play \"Bohemian Rhapsody\" by Queen with shuffle enabled. I'll use the play_music function.\n",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 737,
+    "completion_tokens": 85,
+    "total_tokens": 822,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 29
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 737,
+    "prompt_ms": 63.1,
+    "prompt_per_token_ms": 0.086,
+    "prompt_per_second": 11679.9,
+    "predicted_n": 85,
+    "predicted_ms": 163.2,
+    "predicted_per_token_ms": 1.92,
+    "predicted_per_second": 520.8,
+    "read_ms": 43.9,
+    "read_per_second": 16788.2,
+    "decode_windows": 13,
+    "decode_window_tokens": 85,
+    "draft_n": 103,
+    "draft_n_accepted": 71
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "5_email",
+   "kind": "call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "send_email",
+     "args": {
+      "to": "marco.rossi@example.com",
+      "subject": "Cena sabato",
+      "body": "Ci vediamo sabato alle 20, confermi?"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user wants to send an email to marco.rossi@example.com with the subject \"Cena sabato\" and the body \"Ci vediamo sabato alle 20, confermi?\".\n\nI need to use the send_email function with the following",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 754,
+    "completion_tokens": 154,
+    "total_tokens": 908,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 84
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 754,
+    "prompt_ms": 63.3,
+    "prompt_per_token_ms": 0.084,
+    "prompt_per_second": 11911.5,
+    "predicted_n": 154,
+    "predicted_ms": 248.0,
+    "predicted_per_token_ms": 1.61,
+    "predicted_per_second": 621.0,
+    "read_ms": 44.8,
+    "read_per_second": 16830.4,
+    "decode_windows": 19,
+    "decode_window_tokens": 154,
+    "draft_n": 206,
+    "draft_n_accepted": 136
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "6_parallel",
+   "kind": "call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    },
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Milano",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user is asking for the weather in Aosta and Milan, both in Celsius. I need to call get_weather for both cities. Since these are independent calls, I can make both in the same block.\n",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 737,
+    "completion_tokens": 125,
+    "total_tokens": 862,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 44
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 737,
+    "prompt_ms": 62.2,
+    "prompt_per_token_ms": 0.084,
+    "prompt_per_second": 11848.9,
+    "predicted_n": 125,
+    "predicted_ms": 206.9,
+    "predicted_per_token_ms": 1.655,
+    "predicted_per_second": 604.2,
+    "read_ms": 43.5,
+    "read_per_second": 16942.5,
+    "decode_windows": 16,
+    "decode_window_tokens": 125,
+    "draft_n": 145,
+    "draft_n_accepted": 108
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "7_no_call_knowledge",
+   "kind": "no_call",
+   "secs": 0.3,
+   "tool_calls": [],
+   "content": "Il film *Alien* del 1979 è stato diretto da Ridley Scott.",
+   "reasoning": "The user is asking in Italian: \"Who directed the 1979 film Alien? Answer in one sentence.\"\n\nThis is a general knowledge question. The 1979 film \"Alien\" was directed by Ridley Scott. I don't need to us",
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 741,
+    "completion_tokens": 98,
+    "total_tokens": 839,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 77
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 741,
+    "prompt_ms": 61.2,
+    "prompt_per_token_ms": 0.083,
+    "prompt_per_second": 12107.8,
+    "predicted_n": 98,
+    "predicted_ms": 231.4,
+    "predicted_per_token_ms": 2.361,
+    "predicted_per_second": 423.5,
+    "read_ms": 42.7,
+    "read_per_second": 17353.6,
+    "decode_windows": 18,
+    "decode_window_tokens": 98,
+    "draft_n": 146,
+    "draft_n_accepted": 80
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "8_no_call_math",
+   "kind": "no_call",
+   "secs": 0.2,
+   "tool_calls": [],
+   "content": "391",
+   "reasoning": "We need answer user's simple math in Italian: \"Quanto fa 17 per 23? Rispondi solo con il numero.\" Need only number. 17*23 = 391. Final only 391.\n",
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 740,
+    "completion_tokens": 60,
+    "total_tokens": 800,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 55
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 740,
+    "prompt_ms": 61.1,
+    "prompt_per_token_ms": 0.083,
+    "prompt_per_second": 12111.3,
+    "predicted_n": 60,
+    "predicted_ms": 110.5,
+    "predicted_per_token_ms": 1.842,
+    "predicted_per_second": 543.0,
+    "read_ms": 43.0,
+    "read_per_second": 17209.3,
+    "decode_windows": 9,
+    "decode_window_tokens": 60,
+    "draft_n": 72,
+    "draft_n_accepted": 51
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "9_tool_then_answer",
+   "kind": "followup",
+   "secs": 0.2,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user is asking about the weather in Aosta in Celsius. I should use the get_weather tool.\n",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 733,
+    "completion_tokens": 64,
+    "total_tokens": 797,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 23
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 733,
+    "prompt_ms": 62.3,
+    "prompt_per_token_ms": 0.085,
+    "prompt_per_second": 11765.7,
+    "predicted_n": 64,
+    "predicted_ms": 123.0,
+    "predicted_per_token_ms": 1.922,
+    "predicted_per_second": 520.3,
+    "read_ms": 43.9,
+    "read_per_second": 16697.0,
+    "decode_windows": 10,
+    "decode_window_tokens": 64,
+    "draft_n": 79,
+    "draft_n_accepted": 53
+   },
+   "followup_content": "Ad Aosta fa **4 °C** e c'è **nebbia**.",
+   "followup_secs": 0.3,
+   "ok": true,
+   "errs": []
+  }
+ ]
+}

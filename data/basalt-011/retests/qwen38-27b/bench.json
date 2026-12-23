@@ -1,0 +1,80 @@
+{
+ "model": "qwen38-27b",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 3.69,
+   "prompt_tokens": 89,
+   "completion_tokens": 900,
+   "reasoning_tokens": 449,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "In un modello linguistico di grandi dimensioni basato su un’architettura a esperti, ogni token viene elaborato da un sottoinsieme di reti specializzate chiamate esperti. Quando questi esperti non risiedono tutti nella memoria veloce, ma sono conservati su SSD, il sistema deve gestire una cache che decide quali pesi tenere in RAM o in GPU e quali caricare su richiesta. L’idea di fondo è simile alla",
+   "reasoning": "We need answer in Italian. User asks: \"Scrivi un testo di circa 500 parole in italiano su come funziona la cache degli esperti in un LLM con esperti su SSD. Non usare elenchi puntati.\"\n\nNeed produce ~",
+   "timings": {
+    "prompt_n": 89,
+    "prompt_ms": 105.9,
+    "prompt_per_second": 840.4,
+    "predicted_n": 900,
+    "predicted_ms": 3398.9,
+    "predicted_per_second": 259.5,
+    "decode_windows": 268,
+    "draft_n": 1548,
+    "draft_n_accepted": 612
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 1.61,
+   "prompt_tokens": 21160,
+   "completion_tokens": 45,
+   "reasoning_tokens": 39,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "1120",
+   "reasoning": "We need answer user's question in Italian: \"Quante righe numerate compongono il documento?\n\nI have thought about this long enough; time to give my answer.\n",
+   "timings": {
+    "prompt_n": 21160,
+    "prompt_ms": 1429.0,
+    "prompt_per_second": 14807.6,
+    "predicted_n": 45,
+    "predicted_ms": 83.8,
+    "predicted_per_second": 322.2,
+    "decode_windows": 6,
+    "draft_n": 35,
+    "draft_n_accepted": 23
+   }
+  },
+  {
+   "name": "vision",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 0.99,
+   "prompt_tokens": 306,
+   "completion_tokens": 182,
+   "reasoning_tokens": 99,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "Ecco la descrizione dell'immagine:\n\n- **Testo:** In alto a sinistra è scritto **\"LOKI 1214\"** in caratteri neri.\n- **Forma e colore a destra:** C'è un **cerchio rosso**.\n- **In basso a sinistra:** C'è un **rettangolo blu**.\n\nLo sfondo dell'immagine è bianco.",
+   "reasoning": "L'utente chiede una descrizione breve in italiano di un'immagine, con tre elementi specifici da identificare: il testo, la forma e il colore a destra, e l'oggetto in basso a sinistra.\n\nAnalizzo l'imma",
+   "timings": {
+    "prompt_n": 306,
+    "prompt_ms": 211.1,
+    "prompt_per_second": 1449.5,
+    "predicted_n": 182,
+    "predicted_ms": 563.1,
+    "predicted_per_second": 291.2,
+    "decode_windows": 45,
+    "draft_n": 311,
+    "draft_n_accepted": 118
+   }
+  }
+ ]
+}

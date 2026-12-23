@@ -1,0 +1,80 @@
+{
+ "model": "mistral5-basalt",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 5.7,
+   "prompt_tokens": 49,
+   "completion_tokens": 900,
+   "reasoning_tokens": 453,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "In un modello a miscela di esperti, detto MoE, i pesi non sono tutti attivi contemporaneamente. Il modello è diviso in più esperti, ciascuno specializzato in determinate combinazioni di input, e un router decide quali experts utilizzare per ogni token, spesso selezionandone solo uno o due. Quando gli esperti sono memorizzati su SSD, la cache serve a ridurre il tempo necessario per recuperare quell",
+   "reasoning": "I need respond in Italian ~500 words, no bullet lists. Topic: how expert cache works in an LLM with experts on SSD. Should explain MoE, experts weights on SSD, cache hot experts in RAM/NVMe? Should be",
+   "timings": {
+    "prompt_n": 49,
+    "prompt_ms": 415.2,
+    "prompt_per_second": 118.0,
+    "predicted_n": 900,
+    "predicted_ms": 5192.4,
+    "predicted_per_second": 173.1,
+    "decode_windows": 631,
+    "draft_n": 738,
+    "draft_n_accepted": 266
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 2.15,
+   "prompt_tokens": 15288,
+   "completion_tokens": 44,
+   "reasoning_tokens": 40,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "1120",
+   "reasoning": "I need respond only number. Should count numbered lines. User Italian: \"Quante righe numerate compongono il documento? Rispondi solo con il numero.\" Should determine last line 1",
+   "timings": {
+    "prompt_n": 15288,
+    "prompt_ms": 1574.9,
+    "prompt_per_second": 9707.3,
+    "predicted_n": 44,
+    "predicted_ms": 314.2,
+    "predicted_per_second": 146.4,
+    "decode_windows": 24,
+    "draft_n": 34,
+    "draft_n_accepted": 21
+   }
+  },
+  {
+   "name": "vision",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 2.25,
+   "prompt_tokens": 356,
+   "completion_tokens": 139,
+   "reasoning_tokens": 96,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "In alto a sinistra è scritto **«LOKI 1214»** in nero. A destra c’è un **cerchio rosso**, mentre in basso a sinistra c’è un **rettangolo blu**.",
+   "reasoning": "I need respond in Italian, brief description. Should inspect image: text \"LOKI 1214\" top left black. Right red circle. Bottom left blue rectangle. Should describe briefly. Could say: \"In alto a sinist",
+   "timings": {
+    "prompt_n": 356,
+    "prompt_ms": 1187.0,
+    "prompt_per_second": 299.9,
+    "predicted_n": 139,
+    "predicted_ms": 756.8,
+    "predicted_per_second": 183.7,
+    "decode_windows": 87,
+    "draft_n": 117,
+    "draft_n_accepted": 52
+   }
+  }
+ ]
+}
