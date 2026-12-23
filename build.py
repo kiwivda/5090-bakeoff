@@ -806,7 +806,8 @@ def leader_rows(lang):
         tds.append('<td class="num" data-n="%s">%s</td>' % (rn(d["dec_avg"]), num(d["dec_avg"], 1)))
         tds.append('<td class="num" data-n="%s">%s</td>' % (rn(d["dec_max"]), num(d["dec_max"], 1)))
         _cls = ' class="row-free"' if d["censure_key"] != "censored" else ""
-        out.append('<tr data-id="%s"%s>%s</tr>' % (d["id"], _cls, "".join(tds)))
+        _bif = ' data-bifrost="1"' if _hid else ""
+        out.append('<tr data-id="%s"%s%s>%s</tr>' % (d["id"], _cls, _bif, "".join(tds)))
     return "\n".join(out)
 
 
@@ -822,6 +823,8 @@ LB_JS = r"""
   var emptyRow = document.getElementById('lbempty');
   var chips = document.getElementById('lbchips');
   var count = document.getElementById('lbcount');
+  var bifBtn = document.getElementById('lbbifrost');
+  var onlyBifrost = false;
   rows.forEach(function(r,i){ r.dataset.orig = i; });
   var sort = [];
   var filters = {};
@@ -882,6 +885,7 @@ LB_JS = r"""
   function applyFilters(){
     rows.forEach(function(r){
       var ok = true;
+      if(onlyBifrost && r.getAttribute('data-bifrost') !== '1') ok = false;
       for(var col in filters){
         var f = (filters[col] || '').trim();
         if(!f) continue;
@@ -922,9 +926,18 @@ LB_JS = r"""
     inp.addEventListener('input', function(){ filters[inp.getAttribute('data-col')] = inp.value; applyFilters(); });
   });
   document.getElementById('lbclearsort').addEventListener('click', function(){ sort = []; applySort(); });
+  if(bifBtn){
+    bifBtn.addEventListener('click', function(){
+      onlyBifrost = !onlyBifrost;
+      bifBtn.classList.toggle('is-on', onlyBifrost);
+      bifBtn.setAttribute('aria-pressed', onlyBifrost ? 'true' : 'false');
+      applyFilters();
+    });
+  }
   document.getElementById('lbclearfilters').addEventListener('click', function(){
     filters = {};
     Array.prototype.forEach.call(table.querySelectorAll('tr.lbfilters input'), function(i){ i.value = ''; });
+    if(bifBtn){ onlyBifrost = false; bifBtn.classList.remove('is-on'); bifBtn.setAttribute('aria-pressed', 'false'); }
     applyFilters();
   });
   renderChips(); updateCount();
@@ -1300,6 +1313,9 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 .lbbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .lbbtns button{cursor:pointer;font:inherit;font-size:12px;color:#cfcfe0;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
 .lbbtns button:hover{border-color:rgba(167,139,250,.6)}
+.lbbtns button.lbbifrost{display:inline-flex;align-items:center;gap:6px}
+.lbbtns button.lbbifrost .bifrost-dot{margin:0}
+.lbbtns button.lbbifrost.is-on{border-color:rgba(52,211,153,.75);background:rgba(52,211,153,.14);color:#a7f3d0}
 .lbcount{color:var(--mut);font-size:12px}
 .lbscroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
 #lbtable{margin:0;font-size:12px;table-layout:auto;width:100%}
@@ -1357,11 +1373,11 @@ def page(lang):
 
 <section id="classifiche">
 <h2><span class="num">1</span>{"Classifiche — multi-ordine e filtri" if it else "Leaderboards — multi-sort and filters"}</h2>
-<p class="dek">{("Tutte le " + str(len(LB_ROWS)) + " voci (modelli × motori) in un'unica tabella: i modelli ricorrenti hanno una riga per ogni versione del motore, così lo storico resta e si vede l'evoluzione. Clicca le intestazioni nell'ordine che vuoi per impilare più criteri di ordinamento (il primo clic è il criterio principale, il secondo il primo spareggio); riclicca per invertire su/giù, Shift+clic per togliere un criterio. Ogni colonna ha il suo filtro: testo (contiene) sulle colonne descrittive, numerico sulle altre con <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (es. <code>&gt;30</code>). Filtra <code>Basalt 0.11.0</code> nella colonna Motore per vedere solo i retest." if it else "All " + str(len(LB_ROWS)) + " rows (models × engines) in one table: recurring models have one row per engine version, keeping history and showing evolution. Click headers in the order you want to stack sort keys (first click is the primary key, the second the first tie-breaker); click again to flip asc/desc, Shift+click to remove a key. Every column has its filter: text (contains) on descriptive columns, numeric on the others with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (e.g. <code>&gt;30</code>). Filter <code>Basalt 0.11.0</code> in the Engine column to see only the retests.")}</p>
+<p class="dek">{("Tutte le " + str(len(LB_ROWS)) + " voci (modelli × motori) in un'unica tabella: i modelli ricorrenti hanno una riga per ogni versione del motore, così lo storico resta e si vede l'evoluzione. Clicca le intestazioni nell'ordine che vuoi per impilare più criteri di ordinamento (il primo clic è il criterio principale, il secondo il primo spareggio); riclicca per invertire su/giù, Shift+clic per togliere un criterio. Ogni colonna ha il suo filtro: testo (contiene) sulle colonne descrittive, numerico sulle altre con <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (es. <code>&gt;30</code>). Filtra <code>Basalt 0.11.0</code> nella colonna Motore per vedere solo i retest. Il pulsante <b>● Solo disponibili in Bifröst</b> isola le voci presenti nel catalogo dell'hub." if it else "All " + str(len(LB_ROWS)) + " rows (models × engines) in one table: recurring models have one row per engine version, keeping history and showing evolution. Click headers in the order you want to stack sort keys (first click is the primary key, the second the first tie-breaker); click again to flip asc/desc, Shift+click to remove a key. Every column has its filter: text (contains) on descriptive columns, numeric on the others with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (e.g. <code>&gt;30</code>). Filter <code>Basalt 0.11.0</code> in the Engine column to see only the retests. The <b>● Only available in Bifröst</b> button isolates the rows present in the hub catalogue.")}</p>
 <div class="lbwrap">
 <div class="lbbar">
 <div class="lbchips" id="lbchips"></div>
-<div class="lbbtns"><button type="button" id="lbclearsort">{"Azzera ordine" if it else "Clear sort"}</button><button type="button" id="lbclearfilters">{"Azzera filtri" if it else "Clear filters"}</button><span class="lbcount" id="lbcount"></span></div>
+<div class="lbbtns"><button type="button" id="lbbifrost" class="lbbifrost" aria-pressed="false"><span class="bifrost-dot"></span><span>{"Solo disponibili in Bifröst" if it else "Only available in Bifröst"}</span></button><button type="button" id="lbclearsort">{"Azzera ordine" if it else "Clear sort"}</button><button type="button" id="lbclearfilters">{"Azzera filtri" if it else "Clear filters"}</button><span class="lbcount" id="lbcount"></span></div>
 </div>
 <div class="lbscroll"><table id="lbtable">
 <thead>
