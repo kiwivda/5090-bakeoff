@@ -1,0 +1,64 @@
+{
+ "model": "nemotron-cascade-3-30b-a3b",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 2.38,
+   "prompt_tokens": 58,
+   "completion_tokens": 900,
+   "reasoning_tokens": null,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "La cache degli esperti in un Large Language Model, specialmente quando l'architettura è a MoE o Mix of Experts, rappresenta una soluzione fondamentale per gestire la complessiva entità di questi sistemi senza saturare la memoria video delle GPU. In un modello MoE, il numero di parametri totali è enorme perché il calcolo non è affidato a un unico blocco, ma a una rete di esperti specializzati, ognu",
+   "reasoning": "How expert caching works in an LLM with experts stored on SSDs.\nApproximately 500 words.\nItalian.\nNo bullet points.\n\n    *   *LLM Experts:* Mixture of Experts (MoE) architecture. Different experts han",
+   "timings": {
+    "prompt_n": 58,
+    "prompt_ms": 47.264,
+    "prompt_per_second": 1227.1496276235612,
+    "predicted_n": 900,
+    "predicted_ms": 2318.052,
+    "predicted_per_second": 387.8256398044565
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 1.96,
+   "prompt_tokens": 23168,
+   "completion_tokens": 80,
+   "reasoning_tokens": null,
+   "cached_tokens": 5,
+   "finish": "length",
+   "content": "",
+   "reasoning": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A list of numbered lines (from 0001 to 1000+).\n    *   Task: Count the number of numbered lines in the document.\n    *   Constraint: Resp",
+   "timings": {
+    "prompt_n": 23163,
+    "prompt_ms": 1664.644,
+    "prompt_per_second": 13914.686863978124,
+    "predicted_n": 80,
+    "predicted_ms": 240.52,
+    "predicted_per_second": 328.4550141360386
+   }
+  },
+  {
+   "name": "vision",
+   "ok": false,
+   "status": 500,
+   "err": "{\"error\":{\"code\":500,\"message\":\"image input is not supported - hint: if this is unexpected, you may need to provide the mmproj\",\"type\":\"server_error\"}}",
+   "secs": 0.0,
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "reasoning_tokens": null,
+   "cached_tokens": null,
+   "finish": null,
+   "content": "",
+   "reasoning": "",
+   "timings": {}
+  }
+ ]
+}

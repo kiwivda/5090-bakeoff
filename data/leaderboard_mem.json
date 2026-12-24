@@ -320,5 +320,16 @@
   "ram_avail_gib": 6.9,
   "ram_base_avail_gib": 47.27,
   "ram_delta_gib": 40.37
+ },
+ "nemotron-cascade-3-30b-a3b": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 12.9,
+  "gpu_used_mib": 24382.0,
+  "gpu_base_mib": 935.0,
+  "gpu_delta_gib": 22.9,
+  "ram_avail_gib": 23.9,
+  "ram_base_avail_gib": 45.84,
+  "ram_delta_gib": 21.94
  }
 }

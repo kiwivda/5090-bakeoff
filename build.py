@@ -662,6 +662,9 @@ LB_ROWS = [
     ("muse-glimmer-openunc-basalt", "Muse Glimmer 1.5 30B", "Basalt 0.11.0", "NVFP4 GPTQ", "OpenUncensored · pack sandpies", "Uncensored", "int8", 32768,
      18.0, 2.8, 17.7, 2.8,
      ["basalt-011-new/muse-glimmer-openunc-basalt/aime.json", "basalt-011-new/muse-glimmer-openunc-basalt/toolcall.json", "basalt-011-new/muse-glimmer-openunc-basalt/bench.json"]),
+    ("nemotron-cascade-3-30b-a3b", "Nemotron Cascade 3 30B-A3B", "llama.cpp b13526", "LayerFit Q4_K_XL", "NVIDIA · pack NetProjects", "Standard", "q8_0/q8_0", 262144,
+     22.1, 21.9, 22.9, 21.9,
+     ["cascade3/aime.json", "cascade3/toolcall.json", "cascade3/bench.json"]),
 ]
 
 
@@ -1356,7 +1359,7 @@ def page(lang):
 <style>{CSS}</style></head><body>
 <div class="wrap">
 <header class="hero">
-<div class="eyebrow">Kiwivda · RTX 5090 32 GB · living report · 23/12/2026</div>
+<div class="eyebrow">Kiwivda · RTX 5090 32 GB · living report · 24/12/2026</div>
 <h1>{"Una 5090, " if it else "One 5090, "}<em>{"molti modelli." if it else "many models."}</em></h1>
 <p class="lede">{("<b>Test identici per ogni modello</b>, numeri confrontabili: AIME-20, tool-call 9, batteria lite (decode 900 token, prefill 24K, vision). Questo report raccoglie <b>da ora in avanti</b> tutti i modelli provati sulla macchina; i bakeoff precedenti restano nei repo collegati." if it else "<b>Identical tests for every model</b>, comparable numbers: AIME-20, tool calls 9, lite battery (900-token decode, 24K prefill, vision). This report collects <b>from now on</b> every model tried on this machine; earlier bakeoffs live in the linked repos.")}</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a>{lang_link}</div>
@@ -1368,8 +1371,8 @@ def page(lang):
 </div>
 </header>
 
-<div class="callout"><h3>{"Revisione 3 · 23 dicembre 2026 (sera)" if it else "Revision 3 · 23 December 2026 (evening)"}</h3>
-<p>{("Aggiunta la sezione 10: retest su Basalt 0.11.0 dei modelli già in Bifröst (Qwen4 standard/abliterated, Qwen3.8, Mistral 5 standard/Uncensored, Muse Glimmer standard) e tre nuovi pack Muse Glimmer <code>.basalt</code> (L3Digital Heretic, nokeepai Unbound, sandpies OpenUncensored GPTQ). In <b>Classifiche</b> i risultati sono ora duplicati per motore: le righe storiche restano accanto a quelle 0.11.0, così si vede l'evoluzione e non si perde nulla. La sezione 9 resta la verifica dei claim della 0.11.0 (spec 32, kv-disk, API) e di Strata 0.2.40." if it else "Added section 10: Basalt 0.11.0 retests of the existing Bifröst models (Qwen4 standard/abliterated, Qwen3.8, Mistral 5 standard/Uncensored, Muse Glimmer standard) and three new Muse Glimmer <code>.basalt</code> packs (L3Digital Heretic, nokeepai Unbound, sandpies OpenUncensored GPTQ). In <b>Leaderboards</b> results are now duplicated per engine: historical rows stay next to the 0.11.0 rows, so the evolution is visible and nothing is lost. Section 9 remains the 0.11.0 claim check (spec 32, kv-disk, API) and Strata 0.2.40.")}</p></div>
+<div class="callout"><h3>{"Revisione 4 · 24 dicembre 2026" if it else "Revision 4 · 24 December 2026"}</h3>
+<p>{("Aggiunta la riga <b>Nemotron Cascade 3 30B-A3B</b> (NVIDIA, GGUF LayerFit Q4_K_XL di NetProjects) testato a <b>256K</b> su llama.cpp b13526: AIME 17/20 (tre risposte esaurite a 16K token), tool-call 9/9, decode 388 tok/s, prefill 24K 13.915 tok/s, 22,9 GiB di VRAM occupata. Dopo i test il modello è stato rimosso dal catalogo Bifröst: niente pallino verde, resta solo nelle misure. Le sezioni 9 e 10 restano la tornata del 23 dicembre (Basalt 0.11.0, Strata 0.2.40, retest e tre Glimmer)." if it else "Added the <b>Nemotron Cascade 3 30B-A3B</b> row (NVIDIA, NetProjects LayerFit Q4_K_XL GGUF) tested at <b>256K</b> on llama.cpp b13526: AIME 17/20 (three answers hit the 16K-token cap), tool calls 9/9, decode 388 tok/s, 24K prefill 13,915 tok/s, 22.9 GiB VRAM used. After the tests the model was removed from the Bifröst catalogue: no green dot, it only stays in the measurements. Sections 9 and 10 remain the 23 December batch (Basalt 0.11.0, Strata 0.2.40, retests and three Glimmers).")}</p></div>
 
 <section id="classifiche">
 <h2><span class="num">1</span>{"Classifiche — multi-ordine e filtri" if it else "Leaderboards — multi-sort and filters"}</h2>
