@@ -705,6 +705,36 @@ def _lb_rates(rels):
     return pre, dec
 
 
+def _lb_tests(rels):
+    """Historical results of the three tests: AIME-20, tool-call 9, lite battery (from stored JSON)."""
+    aime = tc = bat = None
+    if len(rels) > 0:
+        try:
+            a = load(os.path.join(DATA, rels[0]))
+            if a.get("score") is not None and a.get("total"):
+                aime = (a.get("score"), a.get("total"))
+        except Exception:
+            pass
+    if len(rels) > 1:
+        try:
+            t = load(os.path.join(DATA, rels[1]))
+            res = t.get("results") or []
+            if res:
+                tc = (sum(1 for r in res if r.get("ok")), len(res))
+        except Exception:
+            pass
+    if len(rels) > 2:
+        try:
+            b = load(os.path.join(DATA, rels[2]))
+            cases = b.get("cases") or []
+            if cases:
+                bat = (sum(1 for c in cases if c.get("ok")), len(cases),
+                       [c.get("name") for c in cases if not c.get("ok")])
+        except Exception:
+            pass
+    return aime, tc, bat
+
+
 LEADER = []
 _CENS_MAP = {
     "Standard": ("censored", "Censurato", "Censored"),
@@ -714,6 +744,7 @@ _CENS_MAP = {
 }
 for (_id, _fam, _eng, _q, _cr, _ce, _kv, _ctx, _nv, _nr, _uv, _ur, _files) in LB_ROWS:
     _pre, _dec = _lb_rates(_files)
+    _aime, _tc, _bat = _lb_tests(_files)
     _m = LB_MEAS.get(_id) or {}
     if _m.get("ok"):
         if _m.get("gpu_delta_gib") is not None:
@@ -728,24 +759,28 @@ for (_id, _fam, _eng, _q, _cr, _ce, _kv, _ctx, _nv, _nr, _uv, _ur, _files) in LB
                        pre_max=max(_pre) if _pre else None,
                        dec_avg=(sum(_dec) / len(_dec)) if _dec else None,
                        dec_max=max(_dec) if _dec else None,
-                       nreq=len(_pre)))
+                       nreq=len(_pre), aime=_aime, tc=_tc, bat=_bat))
 
-LB_COLS = ["family", "engine", "quant", "creator", "censure", "kv", "ctx", "vram", "ram", "pre_avg", "pre_max", "dec_avg", "dec_max"]
-LB_TYPES = ["txt", "txt", "txt", "txt", "txt", "txt", "num", "num", "num", "num", "num", "num", "num"]
+LB_COLS = ["family", "engine", "quant", "creator", "censure", "aime", "toolcall", "battery", "kv", "ctx", "vram", "ram", "pre_avg", "pre_max", "dec_avg", "dec_max"]
+LB_TYPES = ["txt", "txt", "txt", "txt", "txt", "num", "num", "num", "txt", "num", "num", "num", "num", "num", "num", "num"]
 LB_LABELS = {
-    "it": ["Famiglia modello", "Motore di inferenza", "Quantizzazione", "Creatore dei quant", "Censura", "KV cache", "Lunghezza contesto",
+    "it": ["Famiglia modello", "Motore di inferenza", "Quantizzazione", "Creatore dei quant", "Censura",
+           "AIME-20", "Tool-call 9", "Batteria lite", "KV cache", "Lunghezza contesto",
            "VRAM necessaria / occupata (GiB)", "RAM necessaria / occupata (GiB)",
            "Velocità Prefill Media (tok/s)", "Velocità Prefill Massima (tok/s)",
            "Velocità Decode Media (tok/s)", "Velocità Decode Max (tok/s)"],
-    "en": ["Model family", "Inference engine", "Quantization", "Quant creator", "Censorship", "KV cache", "Context length",
+    "en": ["Model family", "Inference engine", "Quantization", "Quant creator", "Censorship",
+           "AIME-20", "Tool calls 9", "Lite battery", "KV cache", "Context length",
            "VRAM needed / used (GiB)", "RAM needed / used (GiB)",
            "Avg prefill speed (tok/s)", "Max prefill speed (tok/s)",
            "Avg decode speed (tok/s)", "Max decode speed (tok/s)"],
 }
 LB_HINTS = {
-    "it": ["es. Mistral", "es. Basalt", "es. MXFP4", "es. Zapdev", "es. Abliterato", "es. int8", "es. >131000",
+    "it": ["es. Mistral", "es. Basalt", "es. MXFP4", "es. Zapdev", "es. Abliterato",
+           "es. >19", "es. >8", "es. >2", "es. int8", "es. >131000",
            "es. >20", "es. >20", "", "", "", ""],
-    "en": ["e.g. Mistral", "e.g. Basalt", "e.g. MXFP4", "e.g. Zapdev", "e.g. Abliterated", "e.g. int8", "e.g. >131000",
+    "en": ["e.g. Mistral", "e.g. Basalt", "e.g. MXFP4", "e.g. Zapdev", "e.g. Abliterated",
+           "e.g. >19", "e.g. >8", "e.g. >2", "e.g. int8", "e.g. >131000",
            "e.g. >20", "e.g. >20", "", "", "", ""],
 }
 
@@ -809,6 +844,26 @@ def leader_rows(lang):
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["quant"].lower()), html.escape(d["quant"])))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["creator"].lower()), html.escape(d["creator"])))
         tds.append('<td data-v="%s"%s>%s</td>' % (html.escape(cv.lower()), cv_title, html.escape(cv)))
+        _a = d.get("aime")
+        if _a:
+            tds.append('<td class="num" data-n="%s">%s/%s</td>' % (rn(_a[0], 0), _a[0], _a[1]))
+        else:
+            tds.append('<td class="num" data-n="">—</td>')
+        _tc = d.get("tc")
+        if _tc:
+            tds.append('<td class="num" data-n="%s">%s/%s</td>' % (rn(_tc[0], 0), _tc[0], _tc[1]))
+        else:
+            tds.append('<td class="num" data-n="">—</td>')
+        _bat = d.get("bat")
+        if _bat:
+            _bok, _btot, _bfail = _bat
+            _btitle = ("Test superati: %d/%d" if lang == "it" else "Passed: %d/%d") % (_bok, _btot)
+            if _bfail:
+                _btitle += (" · non superati: " if lang == "it" else " · failed: ") + ", ".join(_bfail)
+            tds.append('<td class="num" data-n="%s" title="%s">%s/%s</td>' % (rn(_bok, 0), html.escape(_btitle, quote=True), _bok, _btot))
+        else:
+            _btitle = "Batteria lite non eseguita" if lang == "it" else "Lite battery not run"
+            tds.append('<td class="num" data-n="" title="%s">—</td>' % html.escape(_btitle, quote=True))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["kv"].lower()), html.escape(d["kv"])))
         tds.append('<td class="num" data-v="%d" data-n="%d">%s</td>' % (d["ctx"], d["ctx"], _ctx_txt(d["ctx"])))
         tds.append('<td class="num" data-v="%s" data-n="%s">%s</td>' % (rn(d["vused"]), rn(d["vused"]), _pair(d["vneed"], d["vused"])))
@@ -1398,10 +1453,10 @@ def page(lang):
 </thead>
 <tbody id="lbbody">
 {leader_rows(lang)}
-<tr id="lbempty" class="lbempty" style="display:none"><td colspan="13">{"Nessun modello corrisponde ai filtri." if it else "No model matches the filters."}</td></tr>
+<tr id="lbempty" class="lbempty" style="display:none"><td colspan="16">{"Nessun modello corrisponde ai filtri." if it else "No model matches the filters."}</td></tr>
 </tbody>
 </table></div>
-<p class="lblegend">{("<b>Come leggere i numeri.</b> <i>Velocità</i>: media aritmetica e picco per richiesta sulle 32 misure della suite (AIME-20 + tool-call 9 + batteria lite; DeepSeek 29, senza batteria lite). <i>VRAM / RAM necessaria / occupata</i>: <b>necessaria</b> = quota pianificata per i pesi al contesto di prova (pesi totali del quant per i llama.cpp che sbordano); <b>occupata</b> = memoria realmente occupata a modello carico, delta misurato sulla macchina il 20/12/2026. KV cache e contesto sono quelli usati nei test." if it else "<b>How to read the numbers.</b> <i>Speed</i>: arithmetic mean and per-request peak over the suite's 32 measurements (AIME-20 + tool calls 9 + lite battery; DeepSeek 29, no lite battery). <i>VRAM / RAM needed / used</i>: <b>needed</b> = planned footprint for the weights at the test context (total quant weights for llama.cpp models that spill); <b>used</b> = memory actually occupied with the model loaded, delta measured on the machine on 20/12/2026. KV cache and context are the ones used in the tests. Shift+click a header to remove a sort key.")}</p>
+<p class="lblegend">{("<b>Come leggere i numeri.</b> <i>Risultati dei test</i>: <b>AIME-20</b> = risposte corrette su 20; <b>Tool-call 9</b> = chiamate valide su 9; <b>Batteria lite</b> = casi superati tra decode 900, prefill 24K e vision (— = non eseguita). <i>Velocità</i>: media aritmetica e picco per richiesta sulle 32 misure della suite (AIME-20 + tool-call 9 + batteria lite; DeepSeek 29, senza batteria lite). <i>VRAM / RAM necessaria / occupata</i>: <b>necessaria</b> = quota pianificata per i pesi al contesto di prova (pesi totali del quant per i llama.cpp che sbordano); <b>occupata</b> = memoria realmente occupata a modello carico, delta misurato sulla macchina il 20/12/2026. KV cache e contesto sono quelli usati nei test." if it else "<b>How to read the numbers.</b> <i>Test results</i>: <b>AIME-20</b> = correct answers out of 20; <b>Tool calls 9</b> = valid calls out of 9; <b>Lite battery</b> = passed cases among decode 900, prefill 24K and vision (— = not run). <i>Speed</i>: arithmetic mean and per-request peak over the suite's 32 measurements (AIME-20 + tool calls 9 + lite battery; DeepSeek 29, no lite battery). <i>VRAM / RAM needed / used</i>: <b>needed</b> = planned footprint for the weights at the test context (total quant weights for llama.cpp models that spill); <b>used</b> = memory actually occupied with the model loaded, delta measured on the machine on 20/12/2026. KV cache and context are the ones used in the tests. Shift+click a header to remove a sort key.")}</p>
 <p class="lblegend">{("<b>Censura.</b> <b>Censurato</b> = modello standard con safety alignment; <b>Non censurato</b> = build uncensored dichiarata; <b>Abliterato</b> = rifiuti rimossi modificando i pesi. I quattro quant <b>Derisked</b> di Zapdev-Labs/Blackfrost (DWM chirurgico su 68 pesi; rifiuti ridotti ma non azzerati) sono conteggiati tra gli <b>Abliterato</b> e restano riconoscibili nella colonna «Creatore dei quant». Le righe verdi sono i modelli non censurati/abliterati. <span class='bifrost-dot' style='margin:0 3px'></span> = modello attualmente disponibile in Bifröst (letto dal catalogo dell'hub, aggiornato al rebuild); il pallino tiene conto anche della versione del motore, quindi una riga storica con un motore diverso non lo riceve." if it else "<b>Censorship.</b> <b>Censored</b> = standard model with safety alignment; <b>Uncensored</b> = declared uncensored build; <b>Abliterated</b> = refusals removed by weight editing. Zapdev-Labs/Blackfrost's four <b>Derisked</b> quants (surgical DWM on 68 weights; refusals reduced but not eliminated) are counted as <b>Abliterated</b> and stay recognisable in the “Quant creator” column. Green rows are the uncensored/abliterated models. <span class='bifrost-dot' style='margin:0 3px'></span> = model currently available in Bifröst (read from the hub catalogue, refreshed on rebuild); the dot also checks the engine version, so a historical row on a different engine does not get it.")}</p>
 </div>
 {leader_script(lang)}
