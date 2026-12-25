@@ -793,6 +793,49 @@ def _pair(a, b):
     return "%s / %s" % (num(a, 1), num(b, 1))
 
 
+ENGINE_SVG = {
+    "basalt": '<svg class="eng-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z" fill="none" stroke="#38bdf8" stroke-width="2"/><path d="M8 9h8M8 12h8M8 15h8" stroke="#7dd3fc" stroke-width="1.7"/></svg>',
+    "llama": '<svg class="eng-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2.8c.6 1 .6 2.2.3 3.4l1.7.9c.5-.9.6-2 .3-3.2 1.7 1.2 2.2 2.9 1.8 4.8.9-.4 1.8-.5 2.8-.3 1.6.3 2.7 1.6 2.9 3.2.2 1.7-.8 3.1-2.4 3.6-.5 2.9-2.8 5.1-5.8 5.1-2.9 0-5.1-1.9-5.6-4.7-.5-.1-1-.3-1.4-.6 1.2-.5 1.9-1.3 2.1-2.6.3-2.2 1-3.9 2.1-5.3-.3-1.4-.2-2.8.4-4.1z" fill="#c4b5fd"/><circle cx="14.6" cy="11.2" r=".9" fill="#1e1b4b"/><path d="M10.5 15.2c1.5.9 3.3.8 4.7-.2" stroke="#1e1b4b" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>',
+    "strata": '<svg class="eng-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z" fill="#fbbf24"/><path d="M3 12l9 5 9-5" stroke="#fcd34d" stroke-width="2" fill="none"/><path d="M3 16l9 5 9-5" stroke="#fbbf24" stroke-width="2" fill="none" opacity=".7"/></svg>',
+    "generic": '<svg class="eng-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#94a3b8" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="#94a3b8" stroke-width="2"/></svg>',
+}
+CHECK_SVG = '<svg class="cens-ico ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+SKULL_SVG = '<svg class="cens-ico skull" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 20.8L20.8 3.2M20.8 20.8L3.2 3.2" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round"/><path d="M12 3.2c-3.8 0-6.7 2.6-6.7 6.2 0 2.1 1 3.7 2.5 4.7v1.8c0 .7.6 1.3 1.3 1.3h.7v1.9c0 .8.6 1.4 1.4 1.4h1.6c.8 0 1.4-.6 1.4-1.4v-1.9h.7c.7 0 1.3-.6 1.3-1.3v-1.8c1.5-1 2.5-2.6 2.5-4.7 0-3.6-2.9-6.2-6.7-6.2z" fill="#f8fafc"/><circle cx="9.4" cy="9.2" r="1.4" fill="#0f172a"/><circle cx="14.6" cy="9.2" r="1.4" fill="#0f172a"/><path d="M11.2 11.4l.8 1.8.8-1.8z" fill="#0f172a"/><path d="M10 17.3v1.4M12 17.3v1.4M14 17.3v1.4" stroke="#0f172a" stroke-width=".9"/></svg>'
+
+
+def _engine_badge(engine, lang):
+    e = (engine or "").strip()
+    low = e.lower()
+    if low.startswith("basalt"):
+        key, ver = "basalt", e[6:].strip()
+    elif low.startswith("llama.cpp"):
+        key, ver = "llama", e[9:].strip()
+    elif low.startswith("strata"):
+        key, ver = "strata", e[6:].strip()
+    else:
+        key, ver = "generic", e
+    title = html.escape(e, quote=True)
+    return '<span class="eng-cell" title="%s">%s<span class="eng-ver">%s</span><span class="sr-only">%s</span></span>' % (
+        title, ENGINE_SVG[key], html.escape(ver), html.escape(e))
+
+
+def _censure_badge(cv, raw):
+    icon = CHECK_SVG if raw == "Standard" else SKULL_SVG
+    title = ("Derisked (DWM) → " + cv) if raw == "Derisked" else cv
+    t = html.escape(title, quote=True)
+    return '<span class="cens-badge" title="%s">%s<span class="sr-only">%s</span></span>' % (t, icon, html.escape(title))
+
+
+def cens_icons_legend(lang):
+    ok = '<span class="cens-badge">%s</span>' % CHECK_SVG
+    sk = '<span class="cens-badge">%s</span>' % SKULL_SVG
+    if lang == "it":
+        return ('<p class="lblegend">' + ok + ' <b>Censurato</b> (standard con safety alignment) · ' + sk +
+                ' <b>Non censurato / Abliterato</b> (rifiuti rimossi o assenti; passa il mouse sull\'icona per il dettaglio).</p>')
+    return ('<p class="lblegend">' + ok + ' <b>Censored</b> (standard safety alignment) · ' + sk +
+            ' <b>Uncensored / Abliterated</b> (refusals absent or removed; hover the icon for details).</p>')
+
+
 def leader_head(lang):
     labels = LB_LABELS[lang]
     hints = LB_HINTS[lang]
@@ -840,10 +883,10 @@ def leader_rows(lang):
             _dot = '<span class="bifrost-dot" title="%s" aria-label="%s"></span>' % (
                 html.escape(_btitle, quote=True), html.escape(_btitle, quote=True))
         tds.append('<td data-v="%s">%s%s</td>' % (html.escape(d["family"].lower()), html.escape(d["family"]), _dot))
-        tds.append('<td data-v="%s">%s</td>' % (html.escape(d["engine"].lower()), html.escape(d["engine"])))
+        tds.append('<td data-v="%s">%s</td>' % (html.escape(d["engine"].lower()), _engine_badge(d["engine"], lang)))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["quant"].lower()), html.escape(d["quant"])))
         tds.append('<td data-v="%s">%s</td>' % (html.escape(d["creator"].lower()), html.escape(d["creator"])))
-        tds.append('<td data-v="%s"%s>%s</td>' % (html.escape(cv.lower()), cv_title, html.escape(cv)))
+        tds.append('<td data-v="%s"%s>%s</td>' % (html.escape(cv.lower()), cv_title, _censure_badge(cv, d.get("censure_raw"))))
         _a = d.get("aime")
         if _a:
             tds.append('<td class="num" data-n="%s">%s/%s</td>' % (rn(_a[0], 0), _a[0], _a[1]))
@@ -1384,15 +1427,27 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 .lbbtns button.lbbifrost .bifrost-dot{margin:0}
 .lbbtns button.lbbifrost.is-on{border-color:rgba(52,211,153,.75);background:rgba(52,211,153,.14);color:#a7f3d0}
 .lbcount{color:var(--mut);font-size:12px}
-.lbscroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
-#lbtable{margin:0;font-size:12px;table-layout:auto;width:100%}
+.lbscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(167,139,250,.55) transparent;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+.lbscroll:focus{outline:2px solid rgba(167,139,250,.45);outline-offset:2px}
+.lbscroll::-webkit-scrollbar{height:10px}
+.lbscroll::-webkit-scrollbar-thumb{background:rgba(167,139,250,.45);border-radius:999px}
+.lbscroll::-webkit-scrollbar-track{background:transparent}
+#lbtable{margin:0;font-size:12px;table-layout:auto;width:max-content;min-width:100%}
+#lbtable th,#lbtable td{white-space:nowrap}
+.eng-cell{display:inline-flex;align-items:center;gap:6px}
+.eng-logo{width:18px;height:18px;flex:none;display:block}
+.eng-ver{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;color:#e5e7eb}
+.cens-badge{display:inline-flex;align-items:center;justify-content:center}
+.cens-ico{width:17px;height:17px;flex:none;display:block}
+.lblegend .cens-badge{margin:0 4px 0 0;vertical-align:middle}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #lbtable th{cursor:pointer;user-select:none;white-space:normal;line-height:1.25;padding:12px 10px 9px;vertical-align:bottom;font-size:10.5px;text-align:left}
 #lbtable th:hover{color:#e9e9f2}
 #lbtable th:focus-visible{outline:2px solid var(--vio);outline-offset:2px;border-radius:6px}
 #lbtable th .lbmark{display:inline-block;margin-left:5px;font-size:10.5px;color:#c4b5fd;font-weight:700}
 #lbtable th.is-sorted{color:#c4b5fd}
 #lbtable tr.lbfilters th{padding:0 8px 9px;cursor:default;border-bottom:1px solid var(--line);text-align:left}
-#lbtable tr.lbfilters input{width:100%;min-width:58px;font:inherit;font-size:11.5px;color:var(--fg);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:4px 7px;outline:none}
+#lbtable tr.lbfilters input{width:86px;min-width:58px;box-sizing:border-box;font:inherit;font-size:11.5px;color:var(--fg);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:4px 7px;outline:none}
 #lbtable tr.lbfilters input::placeholder{color:#6f6f86}
 #lbtable tr.lbfilters input:focus{border-color:rgba(167,139,250,.6)}
 #lbtable td{padding:8px 10px;white-space:nowrap;font-size:12px;text-align:left}
@@ -1446,7 +1501,7 @@ def page(lang):
 <div class="lbchips" id="lbchips"></div>
 <div class="lbbtns"><button type="button" id="lbbifrost" class="lbbifrost" aria-pressed="false"><span class="bifrost-dot"></span><span>{"Solo disponibili in Bifröst" if it else "Only available in Bifröst"}</span></button><button type="button" id="lbclearsort">{"Azzera ordine" if it else "Clear sort"}</button><button type="button" id="lbclearfilters">{"Azzera filtri" if it else "Clear filters"}</button><span class="lbcount" id="lbcount"></span></div>
 </div>
-<div class="lbscroll"><table id="lbtable">
+<div class="lbscroll" tabindex="0" role="region" aria-label="{"Classifiche" if it else "Leaderboards"}"><table id="lbtable">
 <thead>
 <tr class="lbhead">{leader_head(lang)}</tr>
 <tr class="lbfilters">{leader_filters(lang)}</tr>
@@ -1457,6 +1512,7 @@ def page(lang):
 </tbody>
 </table></div>
 <p class="lblegend">{("<b>Come leggere i numeri.</b> <i>Risultati dei test</i>: <b>AIME-20</b> = risposte corrette su 20; <b>Tool-call 9</b> = chiamate valide su 9; <b>Batteria lite</b> = casi superati tra decode 900, prefill 24K e vision (— = non eseguita). <i>Velocità</i>: media aritmetica e picco per richiesta sulle 32 misure della suite (AIME-20 + tool-call 9 + batteria lite; DeepSeek 29, senza batteria lite). <i>VRAM / RAM necessaria / occupata</i>: <b>necessaria</b> = quota pianificata per i pesi al contesto di prova (pesi totali del quant per i llama.cpp che sbordano); <b>occupata</b> = memoria realmente occupata a modello carico, delta misurato sulla macchina il 20/12/2026. KV cache e contesto sono quelli usati nei test." if it else "<b>How to read the numbers.</b> <i>Test results</i>: <b>AIME-20</b> = correct answers out of 20; <b>Tool calls 9</b> = valid calls out of 9; <b>Lite battery</b> = passed cases among decode 900, prefill 24K and vision (— = not run). <i>Speed</i>: arithmetic mean and per-request peak over the suite's 32 measurements (AIME-20 + tool calls 9 + lite battery; DeepSeek 29, no lite battery). <i>VRAM / RAM needed / used</i>: <b>needed</b> = planned footprint for the weights at the test context (total quant weights for llama.cpp models that spill); <b>used</b> = memory actually occupied with the model loaded, delta measured on the machine on 20/12/2026. KV cache and context are the ones used in the tests. Shift+click a header to remove a sort key.")}</p>
+{cens_icons_legend(lang)}
 <p class="lblegend">{("<b>Censura.</b> <b>Censurato</b> = modello standard con safety alignment; <b>Non censurato</b> = build uncensored dichiarata; <b>Abliterato</b> = rifiuti rimossi modificando i pesi. I quattro quant <b>Derisked</b> di Zapdev-Labs/Blackfrost (DWM chirurgico su 68 pesi; rifiuti ridotti ma non azzerati) sono conteggiati tra gli <b>Abliterato</b> e restano riconoscibili nella colonna «Creatore dei quant». Le righe verdi sono i modelli non censurati/abliterati. <span class='bifrost-dot' style='margin:0 3px'></span> = modello attualmente disponibile in Bifröst (letto dal catalogo dell'hub, aggiornato al rebuild); il pallino tiene conto anche della versione del motore, quindi una riga storica con un motore diverso non lo riceve." if it else "<b>Censorship.</b> <b>Censored</b> = standard model with safety alignment; <b>Uncensored</b> = declared uncensored build; <b>Abliterated</b> = refusals removed by weight editing. Zapdev-Labs/Blackfrost's four <b>Derisked</b> quants (surgical DWM on 68 weights; refusals reduced but not eliminated) are counted as <b>Abliterated</b> and stay recognisable in the “Quant creator” column. Green rows are the uncensored/abliterated models. <span class='bifrost-dot' style='margin:0 3px'></span> = model currently available in Bifröst (read from the hub catalogue, refreshed on rebuild); the dot also checks the engine version, so a historical row on a different engine does not get it.")}</p>
 </div>
 {leader_script(lang)}
