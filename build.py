@@ -763,14 +763,29 @@ for (_id, _fam, _eng, _q, _cr, _ce, _kv, _ctx, _nv, _nr, _uv, _ur, _files) in LB
 
 LB_COLS = ["family", "engine", "quant", "creator", "censure", "aime", "toolcall", "battery", "kv", "ctx", "vram", "ram", "pre_avg", "pre_max", "dec_avg", "dec_max"]
 LB_TYPES = ["txt", "txt", "txt", "txt", "txt", "num", "num", "num", "txt", "num", "num", "num", "num", "num", "num", "num"]
+LB_COL_WIDTHS = ["13.5%", "5.5%", "8%", "9%", "4.5%", "4.5%", "4.5%", "4.5%", "5%", "5%", "6%", "6%", "6%", "6%", "6%", "6%"]
 LB_LABELS = {
-    "it": ["Famiglia modello", "Motore di inferenza", "Quantizzazione", "Creatore dei quant", "Censura",
-           "AIME-20", "Tool-call 9", "Batteria lite", "KV cache", "Lunghezza contesto",
+    "it": ["Modello", "Motore", "Quant", "Creatore", "Censura",
+           "AIME-20", "Tool-call 9", "Batteria lite", "KV", "Contesto",
+           "VRAM (GiB)", "RAM (GiB)",
+           "Prefill media", "Prefill max", "Decode media", "Decode max"],
+    "en": ["Model", "Engine", "Quant", "Creator", "Censorship",
+           "AIME-20", "Tool calls 9", "Lite battery", "KV", "Context",
+           "VRAM (GiB)", "RAM (GiB)",
+           "Prefill avg", "Prefill max", "Decode avg", "Decode max"],
+}
+LB_TITLES = {
+    "it": ["Famiglia modello", "Motore di inferenza (logo e versione)", "Quantizzazione", "Creatore dei quant",
+           "Censura: spunta verde = censurato, teschio = non censurato/abliterato",
+           "AIME-20: risposte corrette su 20", "Tool-call 9: chiamate valide su 9",
+           "Batteria lite: decode 900, prefill 24K, vision", "KV cache", "Lunghezza contesto",
            "VRAM necessaria / occupata (GiB)", "RAM necessaria / occupata (GiB)",
            "Velocità Prefill Media (tok/s)", "Velocità Prefill Massima (tok/s)",
            "Velocità Decode Media (tok/s)", "Velocità Decode Max (tok/s)"],
-    "en": ["Model family", "Inference engine", "Quantization", "Quant creator", "Censorship",
-           "AIME-20", "Tool calls 9", "Lite battery", "KV cache", "Context length",
+    "en": ["Model family", "Inference engine (logo and version)", "Quantization", "Quant creator",
+           "Censorship: green check = censored, skull = uncensored/abliterated",
+           "AIME-20: correct answers out of 20", "Tool calls 9: valid calls out of 9",
+           "Lite battery: decode 900, prefill 24K, vision", "KV cache", "Context length",
            "VRAM needed / used (GiB)", "RAM needed / used (GiB)",
            "Avg prefill speed (tok/s)", "Max prefill speed (tok/s)",
            "Avg decode speed (tok/s)", "Max decode speed (tok/s)"],
@@ -836,12 +851,18 @@ def cens_icons_legend(lang):
             ' <b>Uncensored / Abliterated</b> (refusals absent or removed; hover the icon for details).</p>')
 
 
+def leader_colgroup():
+    return "<colgroup>" + "".join('<col style="width:%s">' % w for w in LB_COL_WIDTHS) + "</colgroup>"
+
+
 def leader_head(lang):
     labels = LB_LABELS[lang]
+    titles = LB_TITLES[lang]
     hints = LB_HINTS[lang]
     out = []
     for i, (key, typ, lab, hint) in enumerate(zip(LB_COLS, LB_TYPES, labels, hints)):
-        h = (' title="%s"' % html.escape(hint)) if (hint and typ == "num") else ""
+        ttl = titles[i] if i < len(titles) else hint
+        h = (' title="%s"' % html.escape(ttl, quote=True)) if ttl else ""
         out.append('<th class="%s" data-col="%d" data-type="%s" data-label="%s"%s tabindex="0">%s<span class="lbmark"></span></th>'
                    % (typ, i, typ, html.escape(lab, quote=True), h, html.escape(lab)))
     return "".join(out)
@@ -1427,38 +1448,46 @@ footer{margin-top:46px;color:var(--mut);font-size:12.5px;border-top:1px solid va
 .lbbtns button.lbbifrost .bifrost-dot{margin:0}
 .lbbtns button.lbbifrost.is-on{border-color:rgba(52,211,153,.75);background:rgba(52,211,153,.14);color:#a7f3d0}
 .lbcount{color:var(--mut);font-size:12px}
-.lbscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(167,139,250,.55) transparent;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
-.lbscroll:focus{outline:2px solid rgba(167,139,250,.45);outline-offset:2px}
-.lbscroll::-webkit-scrollbar{height:10px}
-.lbscroll::-webkit-scrollbar-thumb{background:rgba(167,139,250,.45);border-radius:999px}
-.lbscroll::-webkit-scrollbar-track{background:transparent}
-#lbtable{margin:0;font-size:12px;table-layout:auto;width:max-content;min-width:100%}
-#lbtable th,#lbtable td{white-space:nowrap}
-.eng-cell{display:inline-flex;align-items:center;gap:6px}
-.eng-logo{width:18px;height:18px;flex:none;display:block}
-.eng-ver{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;color:#e5e7eb}
+.lbscroll{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+#lbtable{margin:0;font-size:11.5px;table-layout:fixed;width:100%}
+#lbtable th,#lbtable td{overflow-wrap:anywhere}
+.eng-cell{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.eng-logo{width:16px;height:16px;flex:none;display:block}
+.eng-ver{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;color:#e5e7eb}
 .cens-badge{display:inline-flex;align-items:center;justify-content:center}
-.cens-ico{width:17px;height:17px;flex:none;display:block}
+.cens-ico{width:16px;height:16px;flex:none;display:block}
 .lblegend .cens-badge{margin:0 4px 0 0;vertical-align:middle}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-#lbtable th{cursor:pointer;user-select:none;white-space:normal;line-height:1.25;padding:12px 10px 9px;vertical-align:bottom;font-size:10.5px;text-align:left}
+#lbtable th{cursor:pointer;user-select:none;white-space:normal;line-height:1.2;padding:9px 6px 8px;vertical-align:bottom;font-size:9.5px;letter-spacing:.04em;text-align:left}
 #lbtable th:hover{color:#e9e9f2}
 #lbtable th:focus-visible{outline:2px solid var(--vio);outline-offset:2px;border-radius:6px}
 #lbtable th .lbmark{display:inline-block;margin-left:5px;font-size:10.5px;color:#c4b5fd;font-weight:700}
 #lbtable th.is-sorted{color:#c4b5fd}
-#lbtable tr.lbfilters th{padding:0 8px 9px;cursor:default;border-bottom:1px solid var(--line);text-align:left}
-#lbtable tr.lbfilters input{width:86px;min-width:58px;box-sizing:border-box;font:inherit;font-size:11.5px;color:var(--fg);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:4px 7px;outline:none}
+#lbtable tr.lbfilters th{padding:0 5px 7px;cursor:default;border-bottom:1px solid var(--line);text-align:left}
+#lbtable tr.lbfilters input{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:10px;color:var(--fg);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:3px 5px;outline:none}
 #lbtable tr.lbfilters input::placeholder{color:#6f6f86}
 #lbtable tr.lbfilters input:focus{border-color:rgba(167,139,250,.6)}
-#lbtable td{padding:8px 10px;white-space:nowrap;font-size:12px;text-align:left}
-#lbtable td:first-child{white-space:nowrap;min-width:auto}
+#lbtable td{padding:6px 6px;white-space:normal;overflow-wrap:anywhere;font-size:11.5px;line-height:1.3;text-align:left;vertical-align:middle}
+#lbtable td:first-child{white-space:normal;font-weight:600}
 #lbtable tbody tr[data-id]:hover{background:rgba(255,255,255,.03)}
 #lbtable tbody tr.row-free{background:rgba(52,211,153,.085)}
 #lbtable tbody tr.row-free td:first-child{box-shadow:inset 3px 0 0 rgba(52,211,153,.7)}
 #lbtable tbody tr[data-id].row-free:hover{background:rgba(52,211,153,.14)}
 .bifrost-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 2px rgba(52,211,153,.16),0 0 7px rgba(52,211,153,.8);margin-left:7px;vertical-align:middle}
-#lbtable td.num{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;text-align:left}
+#lbtable td.num{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;text-align:left;white-space:nowrap}
 #lbtable th.num{text-align:left}
+@media (max-width:1100px){
+#lbtable{font-size:10px}
+#lbtable th{padding:7px 4px 6px;font-size:8px}
+#lbtable tr.lbfilters th{padding:0 3px 5px}
+#lbtable tr.lbfilters input{font-size:8.5px;padding:2px 3px;border-radius:5px}
+#lbtable td{padding:4px 3px;font-size:9.5px;line-height:1.2}
+#lbtable td.num{font-size:9px;white-space:normal;overflow-wrap:anywhere}
+.eng-logo{width:14px;height:14px}
+.eng-ver{font-size:9.5px}
+.cens-ico{width:14px;height:14px}
+.bifrost-dot{width:6px;height:6px;margin-left:4px}
+}
 #lbtable tr.lbempty td{text-align:center;color:var(--mut);padding:18px}
 .lblegend{margin:10px 0 0;font-size:12.5px;color:#b9bed2}
 .lblegend code{background:rgba(0,0,0,.4);padding:1px 6px;border-radius:6px;font-family:"JetBrains Mono",Consolas,monospace;font-size:11.5px;color:#ffd479}
@@ -1501,7 +1530,8 @@ def page(lang):
 <div class="lbchips" id="lbchips"></div>
 <div class="lbbtns"><button type="button" id="lbbifrost" class="lbbifrost" aria-pressed="false"><span class="bifrost-dot"></span><span>{"Solo disponibili in Bifröst" if it else "Only available in Bifröst"}</span></button><button type="button" id="lbclearsort">{"Azzera ordine" if it else "Clear sort"}</button><button type="button" id="lbclearfilters">{"Azzera filtri" if it else "Clear filters"}</button><span class="lbcount" id="lbcount"></span></div>
 </div>
-<div class="lbscroll" tabindex="0" role="region" aria-label="{"Classifiche" if it else "Leaderboards"}"><table id="lbtable">
+<div class="lbscroll" role="region" aria-label="{"Classifiche" if it else "Leaderboards"}"><table id="lbtable">
+{leader_colgroup()}
 <thead>
 <tr class="lbhead">{leader_head(lang)}</tr>
 <tr class="lbfilters">{leader_filters(lang)}</tr>
@@ -1511,7 +1541,7 @@ def page(lang):
 <tr id="lbempty" class="lbempty" style="display:none"><td colspan="16">{"Nessun modello corrisponde ai filtri." if it else "No model matches the filters."}</td></tr>
 </tbody>
 </table></div>
-<p class="lblegend">{("<b>Come leggere i numeri.</b> <i>Risultati dei test</i>: <b>AIME-20</b> = risposte corrette su 20; <b>Tool-call 9</b> = chiamate valide su 9; <b>Batteria lite</b> = casi superati tra decode 900, prefill 24K e vision (— = non eseguita). <i>Velocità</i>: media aritmetica e picco per richiesta sulle 32 misure della suite (AIME-20 + tool-call 9 + batteria lite; DeepSeek 29, senza batteria lite). <i>VRAM / RAM necessaria / occupata</i>: <b>necessaria</b> = quota pianificata per i pesi al contesto di prova (pesi totali del quant per i llama.cpp che sbordano); <b>occupata</b> = memoria realmente occupata a modello carico, delta misurato sulla macchina il 20/12/2026. KV cache e contesto sono quelli usati nei test." if it else "<b>How to read the numbers.</b> <i>Test results</i>: <b>AIME-20</b> = correct answers out of 20; <b>Tool calls 9</b> = valid calls out of 9; <b>Lite battery</b> = passed cases among decode 900, prefill 24K and vision (— = not run). <i>Speed</i>: arithmetic mean and per-request peak over the suite's 32 measurements (AIME-20 + tool calls 9 + lite battery; DeepSeek 29, no lite battery). <i>VRAM / RAM needed / used</i>: <b>needed</b> = planned footprint for the weights at the test context (total quant weights for llama.cpp models that spill); <b>used</b> = memory actually occupied with the model loaded, delta measured on the machine on 20/12/2026. KV cache and context are the ones used in the tests. Shift+click a header to remove a sort key.")}</p>
+<p class="lblegend">{("<b>Come leggere i numeri.</b> <i>Risultati dei test</i>: <b>AIME-20</b> = risposte corrette su 20; <b>Tool-call 9</b> = chiamate valide su 9; <b>Batteria lite</b> = casi superati tra decode 900, prefill 24K e vision (— = non eseguita). <i>Velocità (tok/s)</i>: media aritmetica e picco per richiesta sulle 32 misure della suite (AIME-20 + tool-call 9 + batteria lite; DeepSeek 29, senza batteria lite). <i>VRAM / RAM necessaria / occupata</i>: <b>necessaria</b> = quota pianificata per i pesi al contesto di prova (pesi totali del quant per i llama.cpp che sbordano); <b>occupata</b> = memoria realmente occupata a modello carico, delta misurato sulla macchina il 20/12/2026. KV cache e contesto sono quelli usati nei test." if it else "<b>How to read the numbers.</b> <i>Test results</i>: <b>AIME-20</b> = correct answers out of 20; <b>Tool calls 9</b> = valid calls out of 9; <b>Lite battery</b> = passed cases among decode 900, prefill 24K and vision (— = not run). <i>Speed (tok/s)</i>: arithmetic mean and per-request peak over the suite's 32 measurements (AIME-20 + tool calls 9 + lite battery; DeepSeek 29, no lite battery). <i>VRAM / RAM needed / used</i>: <b>needed</b> = planned footprint for the weights at the test context (total quant weights for llama.cpp models that spill); <b>used</b> = memory actually occupied with the model loaded, delta measured on the machine on 20/12/2026. KV cache and context are the ones used in the tests. Shift+click a header to remove a sort key.")}</p>
 {cens_icons_legend(lang)}
 <p class="lblegend">{("<b>Censura.</b> <b>Censurato</b> = modello standard con safety alignment; <b>Non censurato</b> = build uncensored dichiarata; <b>Abliterato</b> = rifiuti rimossi modificando i pesi. I quattro quant <b>Derisked</b> di Zapdev-Labs/Blackfrost (DWM chirurgico su 68 pesi; rifiuti ridotti ma non azzerati) sono conteggiati tra gli <b>Abliterato</b> e restano riconoscibili nella colonna «Creatore dei quant». Le righe verdi sono i modelli non censurati/abliterati. <span class='bifrost-dot' style='margin:0 3px'></span> = modello attualmente disponibile in Bifröst (letto dal catalogo dell'hub, aggiornato al rebuild); il pallino tiene conto anche della versione del motore, quindi una riga storica con un motore diverso non lo riceve." if it else "<b>Censorship.</b> <b>Censored</b> = standard model with safety alignment; <b>Uncensored</b> = declared uncensored build; <b>Abliterated</b> = refusals removed by weight editing. Zapdev-Labs/Blackfrost's four <b>Derisked</b> quants (surgical DWM on 68 weights; refusals reduced but not eliminated) are counted as <b>Abliterated</b> and stay recognisable in the “Quant creator” column. Green rows are the uncensored/abliterated models. <span class='bifrost-dot' style='margin:0 3px'></span> = model currently available in Bifröst (read from the hub catalogue, refreshed on rebuild); the dot also checks the engine version, so a historical row on a different engine does not get it.")}</p>
 </div>
