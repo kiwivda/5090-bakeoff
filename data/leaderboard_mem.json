@@ -331,5 +331,17 @@
   "ram_avail_gib": 23.9,
   "ram_base_avail_gib": 45.84,
   "ram_delta_gib": 21.94
+ },
+ "strata-mistral": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 48.9,
+  "gpu_used_mib": 31047.0,
+  "gpu_base_mib": 1968.0,
+  "gpu_delta_gib": 28.4,
+  "ram_avail_gib": 15.55,
+  "ram_base_avail_gib": 47.41,
+  "ram_delta_gib": 31.9,
+  "note": "Strata 0.2.44 engine NemoChonk 0.1.96, 256K int8; DMTP-5 on"
  }
 }

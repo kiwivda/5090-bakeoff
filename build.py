@@ -629,6 +629,9 @@ LB_ROWS = [
     ("mistral5-unc-011", "Mistral 5 Nano 95B-A7B", "Basalt 0.11.0", "MXFP4 + MTP", "samurai-hps (Uncensored)", "Uncensored", "int8", 32768,
      18.2, 33.8, 20.3, 39.4,
      ["basalt-011/retests/mistral5-unc/aime.json", "basalt-011/retests/mistral5-unc/toolcall.json", "basalt-011/retests/mistral5-unc/bench.json"]),
+    ("strata-mistral", "Mistral 5 Nano 95B-A7B", "Strata 0.2.44", "Compact 2.92 bpw", "Strata pack ufficiale", "Standard", "int8", 262144,
+     30.7, 31.9, 28.4, 31.9,
+     ["strata-0244/aime.json", "strata-0244/toolcall.json", "strata-0244/bench.json"]),
     ("mistral5-nano", "Mistral 5 Nano 95B-A7B", "llama.cpp b13504", "IQ3_M", "grokked-it", "Standard", "q8_0/q8_0", 32768,
      24.1, 17.5, 29.3, 18.0,
      ["mistral5-nano/aime_llama_iq3m.json", "mistral5-nano/toolcall_llama_iq3m.json", "mistral5-nano/bench_llama_iq3m.json"]),
@@ -1497,8 +1500,8 @@ def page(lang):
     it = lang == "it"
     a = M["aime"]; tc = M["tc"]; b = M["bench"]
     title = "Una RTX 5090, molti modelli — bakeoff locale" if it else "One RTX 5090, many models — local bakeoff"
-    descr = ("Living report: la stessa suite di test (AIME-20, tool-call 9, batteria lite con vision) per ogni modello locale, aggiornato il 24 dicembre 2026."
-             if it else "Living report: the same test suite (AIME-20, tool calls 9, lite battery with vision) for every local model, updated 24 December 2026.")
+    descr = ("Living report: la stessa suite di test (AIME-20, tool-call 9, batteria lite con vision) per ogni modello locale, aggiornato il 28 dicembre 2026."
+             if it else "Living report: the same test suite (AIME-20, tool calls 9, lite battery with vision) for every local model, updated 28 December 2026.")
     lang_link = f'<a href="{"en.html" if it else "index.html"}">{"English version" if it else "Versione italiana"}</a>'
     s = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1507,7 +1510,7 @@ def page(lang):
 <style>{CSS}</style></head><body>
 <div class="wrap">
 <header class="hero">
-<div class="eyebrow">Kiwivda · RTX 5090 32 GB · living report · 24/12/2026</div>
+<div class="eyebrow">Kiwivda · RTX 5090 32 GB · living report · 28/12/2026</div>
 <h1>{"Una 5090, " if it else "One 5090, "}<em>{"molti modelli." if it else "many models."}</em></h1>
 <p class="lede">{("<b>Test identici per ogni modello</b>, numeri confrontabili: AIME-20, tool-call 9, batteria lite (decode 900 token, prefill 24K, vision). Questo report raccoglie <b>da ora in avanti</b> tutti i modelli provati sulla macchina; i bakeoff precedenti restano nei repo collegati." if it else "<b>Identical tests for every model</b>, comparable numbers: AIME-20, tool calls 9, lite battery (900-token decode, 24K prefill, vision). This report collects <b>from now on</b> every model tried on this machine; earlier bakeoffs live in the linked repos.")}</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a>{lang_link}</div>
@@ -1519,8 +1522,8 @@ def page(lang):
 </div>
 </header>
 
-<div class="callout"><h3>{"Revisione 4 · 24 dicembre 2026" if it else "Revision 4 · 24 December 2026"}</h3>
-<p>{("Aggiunta la riga <b>Nemotron Cascade 3 30B-A3B</b> (NVIDIA, GGUF LayerFit Q4_K_XL di NetProjects) testato a <b>256K</b> su llama.cpp b13526: AIME 17/20 (tre risposte esaurite a 16K token), tool-call 9/9, decode 388 tok/s, prefill 24K 13.915 tok/s, 22,9 GiB di VRAM occupata. Le sezioni 9 e 10 documentano la tornata del 23 dicembre (Basalt 0.11.0, Strata 0.2.40, retest e tre Glimmer)." if it else "Added the <b>Nemotron Cascade 3 30B-A3B</b> row (NVIDIA, NetProjects LayerFit Q4_K_XL GGUF) tested at <b>256K</b> on llama.cpp b13526: AIME 17/20 (three answers hit the 16K-token cap), tool calls 9/9, decode 388 tok/s, 24K prefill 13,915 tok/s, 22.9 GiB VRAM used. Sections 9 and 10 cover the 23 December batch (Basalt 0.11.0, Strata 0.2.40, retests and three Glimmers).")}</p></div>
+<div class="callout"><h3>{"Revisione 5 · 28 dicembre 2026" if it else "Revision 5 · 28 December 2026"}</h3>
+<p>{("Motori aggiornati in Bifröst: <b>Strata 0.2.40 → 0.2.44</b> (engine NemoChonk 0.1.96, DMTP-5 attivo di default) e <b>llama.cpp b13526 → b13759</b>; <b>Basalt resta 0.11.0</b>, già all'ultima release. Testato <b>Mistral 5 Nano Compact</b> su Strata 0.2.44 a <b>256K</b>: AIME 20/20 in 39,7 s, tool-call 8/9 (<code>7_no_call_knowledge</code>), batteria lite 3/3 (decode 193 tok/s, prefill 24K 10.094 tok/s, vision 4,3 s), carica in 48,9 s con 28,4 GiB di VRAM e 31,9 GiB di RAM occupati. Nessun modello del catalogo Bifröst usa oggi llama.cpp, quindi b13759 non aggiunge righe; le sezioni 9 e 10 restano lo storico del 23 dicembre." if it else "Engine updates in Bifröst: <b>Strata 0.2.40 → 0.2.44</b> (NemoChonk engine 0.1.96, DMTP-5 on by default) and <b>llama.cpp b13526 → b13759</b>; <b>Basalt stays 0.11.0</b>, already the latest release. Tested <b>Mistral 5 Nano Compact</b> on Strata 0.2.44 at <b>256K</b>: AIME 20/20 in 39.7 s, tool calls 8/9 (<code>7_no_call_knowledge</code>), lite battery 3/3 (decode 193 tok/s, 24K prefill 10,094 tok/s, vision 4.3 s), loads in 48.9 s with 28.4 GiB VRAM and 31.9 GiB RAM used. No Bifröst catalog model currently uses llama.cpp, so b13759 adds no row; sections 9 and 10 remain the 23 December history.")}</p></div>
 
 <section id="classifiche">
 <h2><span class="num">1</span>{"Classifiche — multi-ordine e filtri" if it else "Leaderboards — multi-sort and filters"}</h2>
@@ -1698,7 +1701,7 @@ def page(lang):
 </section>
 
 <footer>
-{("Dati grezzi e generatore: nel repository <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Report precedenti: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Aggiornato il 24 dicembre 2026." if it else "Raw data and generator: in the <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> repository (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 24 December 2026.")}
+{("Dati grezzi e generatore: nel repository <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Report precedenti: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Aggiornato il 28 dicembre 2026." if it else "Raw data and generator: in the <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> repository (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 28 December 2026.")}
 </footer>
 </div></body></html>"""
     return s

@@ -1,0 +1,410 @@
+{
+ "base": "<local>",
+ "model": "nemochonk-compact",
+ "results": [
+  {
+   "id": "1_weather",
+   "kind": "call",
+   "secs": 0.5,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "I need respond in Italian. User asks weather in Aosta, Celsius. Should call get_weather city Aosta unit celsius. Then report result. Should not invent. I'll call.",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 502,
+    "completion_tokens": 61,
+    "total_tokens": 563,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 40
+    },
+    "service_tier": "standard"
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 502,
+    "prompt_ms": 162.8,
+    "prompt_per_token_ms": 0.324,
+    "prompt_per_second": 3084.5,
+    "predicted_n": 61,
+    "predicted_ms": 234.1,
+    "predicted_per_token_ms": 3.837,
+    "predicted_per_second": 260.6,
+    "draft_n": 41,
+    "draft_n_accepted": 36
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "2_library",
+   "kind": "call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "search_library",
+     "args": {
+      "library": "Movies",
+      "query": "Alien"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "I need respond in Italian. User asks search film Alien in movie library. Should call search_library query Alien library Movies. Then report result based tool. I'll call.",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 499,
+    "completion_tokens": 54,
+    "total_tokens": 553,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 35
+    },
+    "service_tier": "standard"
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 499,
+    "prompt_ms": 119.3,
+    "prompt_per_token_ms": 0.239,
+    "prompt_per_second": 4182.0,
+    "predicted_n": 54,
+    "predicted_ms": 210.3,
+    "predicted_per_token_ms": 3.894,
+    "predicted_per_second": 256.8,
+    "draft_n": 50,
+    "draft_n_accepted": 28
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "3_calendar",
+   "kind": "call",
+   "secs": 0.6,
+   "tool_calls": [
+    {
+     "name": "create_calendar_event",
+     "args": {
+      "title": "Riunione progetto",
+      "date": "2026-12-20",
+      "time": "15:30",
+      "duration_min": 45
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "I need respond in Italian. User asks create calendar event title Riunione progetto date 20 dicembre 2026 time 15:30 duration 45. Should call create_calendar_event with date 2026-12-20 time 15:30 durat",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 519,
+    "completion_tokens": 119,
+    "total_tokens": 638,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 76
+    },
+    "service_tier": "standard"
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 519,
+    "prompt_ms": 118.2,
+    "prompt_per_token_ms": 0.228,
+    "prompt_per_second": 4389.0,
+    "predicted_n": 119,
+    "predicted_ms": 420.9,
+    "predicted_per_token_ms": 3.537,
+    "predicted_per_second": 282.8,
+    "draft_n": 95,
+    "draft_n_accepted": 68
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "4_music",
+   "kind": "call",
+   "secs": 0.4,
+   "tool_calls": [
+    {
+     "name": "play_music",
+     "args": {
+      "artist": "Queen",
+      "title": "Bohemian Rhapsody",
+      "shuffle": true
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "I need respond in Italian likely. User asks play Bohemian Rhapsody by Queen with shuffle active. I'll call play_music tool with artist Queen, title Bohemian Rhapsody, shuffle true. Then respond concis",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 505,
+    "completion_tokens": 90,
+    "total_tokens": 595,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 60
+    },
+    "service_tier": "standard"
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 505,
+    "prompt_ms": 106.6,
+    "prompt_per_token_ms": 0.211,
+    "prompt_per_second": 4737.8,
+    "predicted_n": 90,
+    "predicted_ms": 313.3,
+    "predicted_per_token_ms": 3.481,
+    "predicted_per_second": 287.3,
+    "draft_n": 72,
+    "draft_n_accepted": 51
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "5_email",
+   "kind": "call",
+   "secs": 0.6,
+   "tool_calls": [
+    {
+     "name": "send_email",
+     "args": {
+      "to": "marco.rossi@example.com",
+      "subject": "Cena sabato",
+      "body": "Ci vediamo sabato alle 20, confermi?"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "I need respond in Italian likely. User asks send email to marco.rossi@example.com subject Cena sabato body Ci vediamo sabato alle 20, confermi? I have send_email tool. I'll call. Straightforward. Shou",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 521,
+    "completion_tokens": 114,
+    "total_tokens": 635,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 74
+    },
+    "service_tier": "standard"
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 521,
+    "prompt_ms": 104.9,
+    "prompt_per_token_ms": 0.201,
+    "prompt_per_second": 4965.7,
+    "predicted_n": 114,
+    "predicted_ms": 428.6,
+    "predicted_per_token_ms": 3.76,
+    "predicted_per_second": 266.0,
+    "draft_n": 97,
+    "draft_n_accepted": 58
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "6_parallel",
+   "kind": "call",
+   "secs": 0.5,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    },
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Milano",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "I need respond in Italian. User asks weather in Aosta and Milan both Celsius. Should call get_weather for both, can parallel. Should use tools. I'll call multi_tool parallel two get_weather city Aosta",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 506,
+    "completion_tokens": 106,
+    "total_tokens": 612,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 67
+    },
+    "service_tier": "standard"
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 506,
+    "prompt_ms": 98.7,
+    "prompt_per_token_ms": 0.195,
+    "prompt_per_second": 5125.1,
+    "predicted_n": 106,
+    "predicted_ms": 336.6,
+    "predicted_per_token_ms": 3.175,
+    "predicted_per_second": 314.9,
+    "draft_n": 102,
+    "draft_n_accepted": 68
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "7_no_call_knowledge",
+   "kind": "no_call",
+   "secs": 0.4,
+   "tool_calls": [
+    {
+     "name": "search_library",
+     "args": {
+      "library": "Movies",
+      "query": "Alien"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "I need respond in Italian one sentence. User asks who directed Alien 1979. Should use tools when needed; search_library available for media library. I should search title in Movies to verify, not inve",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 508,
+    "completion_tokens": 80,
+    "total_tokens": 588,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 61
+    },
+    "service_tier": "standard"
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 508,
+    "prompt_ms": 97.3,
+    "prompt_per_token_ms": 0.191,
+    "prompt_per_second": 5222.6,
+    "predicted_n": 80,
+    "predicted_ms": 319.7,
+    "predicted_per_token_ms": 3.997,
+    "predicted_per_second": 250.2,
+    "draft_n": 92,
+    "draft_n_accepted": 43
+   },
+   "ok": false,
+   "errs": [
+    "non doveva chiamare strumenti, ha chiamato ['search_library']",
+    "contenuto mancante: 'scott'"
+   ]
+  },
+  {
+   "id": "8_no_call_math",
+   "kind": "no_call",
+   "secs": 0.3,
+   "tool_calls": [],
+   "content": "391",
+   "reasoning": "I need respond only number. Should compute 17*23 = 391 (17*20=340 +51=391). Respond just 391. Ensure no extra.",
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 506,
+    "completion_tokens": 39,
+    "total_tokens": 545,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 36
+    },
+    "service_tier": "standard"
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 506,
+    "prompt_ms": 98.3,
+    "prompt_per_token_ms": 0.194,
+    "prompt_per_second": 5146.5,
+    "predicted_n": 39,
+    "predicted_ms": 142.2,
+    "predicted_per_token_ms": 3.645,
+    "predicted_per_second": 274.4,
+    "draft_n": 39,
+    "draft_n_accepted": 25
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "9_tool_then_answer",
+   "kind": "followup",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "I need respond in Italian. User asks weather in Aosta, Celsius. Should call get_weather city Aosta unit celsius. Then report result. Should not invent. I'll call.",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 502,
+    "completion_tokens": 61,
+    "total_tokens": 563,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 40
+    },
+    "service_tier": "standard"
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 502,
+    "prompt_ms": 93.1,
+    "prompt_per_token_ms": 0.185,
+    "prompt_per_second": 5394.4,
+    "predicted_n": 61,
+    "predicted_ms": 185.7,
+    "predicted_per_token_ms": 3.045,
+    "predicted_per_second": 328.4,
+    "draft_n": 49,
+    "draft_n_accepted": 38
+   },
+   "followup_content": "Ad Aosta ci sono **4 °C** e c’è **nebbia**.",
+   "followup_secs": 0.2,
+   "ok": true,
+   "errs": []
+  }
+ ]
+}

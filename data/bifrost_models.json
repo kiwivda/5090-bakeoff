@@ -18,7 +18,7 @@
   },
   "strata-mistral": {
    "name": "Mistral 5 Nano Compact",
-   "engine": "Strata 0.2.40",
+   "engine": "Strata 0.2.44",
    "engine_id": "strata"
   },
   "muse-glimmer-basalt": {

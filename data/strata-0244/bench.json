@@ -1,0 +1,78 @@
+{
+ "base": "<local>",
+ "model": "nemochonk-compact",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 4.78,
+   "prompt_tokens": 49,
+   "completion_tokens": 900,
+   "reasoning_tokens": 450,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "In un modello a *mixture of experts* (MoE), ogni token viene indirizzato da un meccanismo di routing verso un sottoinsieme di esperti specializzati. Gli esperti contengono gran parte dei parametri del modello, ma vengono attivati solo quando necessario. Quando i pesi degli esperti sono memorizzati su SSD, la cache degli esperti serve a mantenere in memoria RAM, o in altra memoria veloce, quelli pi",
+   "reasoning": "I need respond in Italian ~500 words, no bullet lists. Should explain expert cache in LLM with experts on SSD. Should be accurate, nuanced. Should probably have MoE, experts weights on SSD, cache hot ",
+   "timings": {
+    "prompt_n": 49,
+    "prompt_ms": 62.1,
+    "prompt_per_second": 789.6,
+    "predicted_n": 900,
+    "predicted_ms": 4660.2,
+    "predicted_per_second": 193.1,
+    "draft_n": 965,
+    "draft_n_accepted": 315
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 1.92,
+   "prompt_tokens": 15288,
+   "completion_tokens": 80,
+   "reasoning_tokens": 79,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "",
+   "reasoning": "I need respond only number. Should count numbered lines. User Italian: \"Quante righe numerate compongono il documento? Rispondi solo con il numero.\" Should determine last line 1120, sequential 0001 to",
+   "timings": {
+    "prompt_n": 15288,
+    "prompt_ms": 1514.5,
+    "prompt_per_second": 10094.3,
+    "predicted_n": 80,
+    "predicted_ms": 374.6,
+    "predicted_per_second": 213.6,
+    "draft_n": 57,
+    "draft_n_accepted": 38
+   }
+  },
+  {
+   "name": "vision",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 4.26,
+   "prompt_tokens": 356,
+   "completion_tokens": 176,
+   "reasoning_tokens": 133,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "In alto a sinistra è scritto **«LOKI 1214»** in nero. A destra c’è un **cerchio rosso**; in basso a sinistra c’è un **rettangolo orizzontale blu**.",
+   "reasoning": "I need respond in Italian, brief description image. Should identify text top left \"LOKI 1214\" black bold. Right red circle. Bottom left blue rectangle horizontal. Should be concise. User asks \"Descriv",
+   "timings": {
+    "prompt_n": 356,
+    "prompt_ms": 201.7,
+    "prompt_per_second": 1764.7,
+    "predicted_n": 176,
+    "predicted_ms": 975.6,
+    "predicted_per_second": 180.4,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+   }
+  }
+ ]
+}
