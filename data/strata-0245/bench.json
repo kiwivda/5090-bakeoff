@@ -7,7 +7,7 @@
    "ok": true,
    "status": 200,
    "err": null,
-   "secs": 15.41,
+   "secs": 8.92,
    "prompt_tokens": 49,
    "completion_tokens": 900,
    "reasoning_tokens": 450,
@@ -17,13 +17,13 @@
    "reasoning": "I need respond in Italian ~500 words, no bullet lists. Should explain expert cache in LLM with experts on SSD. Should be accurate, nuanced. Should probably have MoE, experts weights on SSD, cache hot ",
    "timings": {
     "prompt_n": 49,
-    "prompt_ms": 208.5,
-    "prompt_per_second": 235.0,
+    "prompt_ms": 131.7,
+    "prompt_per_second": 372.1,
     "predicted_n": 900,
-    "predicted_ms": 15166.5,
-    "predicted_per_second": 59.3,
-    "draft_n": 419,
-    "draft_n_accepted": 173
+    "predicted_ms": 8764.8,
+    "predicted_per_second": 102.7,
+    "draft_n": 810,
+    "draft_n_accepted": 274
    }
   },
   {
@@ -31,7 +31,7 @@
    "ok": true,
    "status": 200,
    "err": null,
-   "secs": 15.69,
+   "secs": 21.5,
    "prompt_tokens": 15288,
    "completion_tokens": 80,
    "reasoning_tokens": 79,
@@ -41,13 +41,13 @@
    "reasoning": "I need respond only number. Should count numbered lines. User Italian: \"Quante righe numerate compongono il documento? Rispondi solo con il numero.\" Should determine last line 1120, sequential 0001 to",
    "timings": {
     "prompt_n": 15288,
-    "prompt_ms": 14630.3,
-    "prompt_per_second": 1045.0,
+    "prompt_ms": 20835.3,
+    "prompt_per_second": 733.8,
     "predicted_n": 80,
-    "predicted_ms": 1011.4,
-    "predicted_per_second": 79.1,
-    "draft_n": 3,
-    "draft_n_accepted": 3
+    "predicted_ms": 637.0,
+    "predicted_per_second": 125.6,
+    "draft_n": 64,
+    "draft_n_accepted": 38
    }
   },
   {
@@ -55,7 +55,7 @@
    "ok": true,
    "status": 200,
    "err": null,
-   "secs": 5.58,
+   "secs": 5.97,
    "prompt_tokens": 356,
    "completion_tokens": 176,
    "reasoning_tokens": 133,
@@ -65,11 +65,11 @@
    "reasoning": "I need respond in Italian, brief description image. Should identify text top left \"LOKI 1214\" black bold. Right red circle. Bottom left blue rectangle horizontal. Should be concise. User asks \"Descriv",
    "timings": {
     "prompt_n": 356,
-    "prompt_ms": 775.7,
-    "prompt_per_second": 459.0,
+    "prompt_ms": 1409.6,
+    "prompt_per_second": 252.5,
     "predicted_n": 176,
-    "predicted_ms": 1555.5,
-    "predicted_per_second": 113.1,
+    "predicted_ms": 1286.9,
+    "predicted_per_second": 136.8,
     "draft_n": 0,
     "draft_n_accepted": 0
    }

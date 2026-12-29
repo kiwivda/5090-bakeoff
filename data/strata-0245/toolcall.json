@@ -5,7 +5,7 @@
   {
    "id": "1_weather",
    "kind": "call",
-   "secs": 1.6,
+   "secs": 2.0,
    "tool_calls": [
     {
      "name": "get_weather",
@@ -33,14 +33,14 @@
    "timings": {
     "cache_n": 0,
     "prompt_n": 502,
-    "prompt_ms": 1142.0,
-    "prompt_per_token_ms": 2.275,
-    "prompt_per_second": 439.6,
+    "prompt_ms": 1040.5,
+    "prompt_per_token_ms": 2.073,
+    "prompt_per_second": 482.5,
     "predicted_n": 61,
-    "predicted_ms": 439.8,
-    "predicted_per_token_ms": 7.21,
-    "predicted_per_second": 138.7,
-    "draft_n": 55,
+    "predicted_ms": 451.1,
+    "predicted_per_token_ms": 7.396,
+    "predicted_per_second": 135.2,
+    "draft_n": 46,
     "draft_n_accepted": 39
    },
    "ok": true,
@@ -49,7 +49,7 @@
   {
    "id": "2_library",
    "kind": "call",
-   "secs": 1.0,
+   "secs": 2.2,
    "tool_calls": [
     {
      "name": "search_library",
@@ -77,15 +77,15 @@
    "timings": {
     "cache_n": 0,
     "prompt_n": 499,
-    "prompt_ms": 463.4,
-    "prompt_per_token_ms": 0.929,
-    "prompt_per_second": 1076.8,
+    "prompt_ms": 560.8,
+    "prompt_per_token_ms": 1.124,
+    "prompt_per_second": 889.7,
     "predicted_n": 54,
-    "predicted_ms": 539.1,
-    "predicted_per_token_ms": 9.983,
-    "predicted_per_second": 100.2,
-    "draft_n": 67,
-    "draft_n_accepted": 29
+    "predicted_ms": 1643.0,
+    "predicted_per_token_ms": 30.426,
+    "predicted_per_second": 32.9,
+    "draft_n": 46,
+    "draft_n_accepted": 24
    },
    "ok": true,
    "errs": []
@@ -93,7 +93,7 @@
   {
    "id": "3_calendar",
    "kind": "call",
-   "secs": 1.6,
+   "secs": 3.7,
    "tool_calls": [
     {
      "name": "create_calendar_event",
@@ -123,15 +123,15 @@
    "timings": {
     "cache_n": 0,
     "prompt_n": 519,
-    "prompt_ms": 562.5,
-    "prompt_per_token_ms": 1.084,
-    "prompt_per_second": 922.7,
+    "prompt_ms": 2691.2,
+    "prompt_per_token_ms": 5.185,
+    "prompt_per_second": 192.9,
     "predicted_n": 119,
-    "predicted_ms": 971.4,
-    "predicted_per_token_ms": 8.163,
-    "predicted_per_second": 122.5,
-    "draft_n": 76,
-    "draft_n_accepted": 54
+    "predicted_ms": 1030.7,
+    "predicted_per_token_ms": 8.662,
+    "predicted_per_second": 115.5,
+    "draft_n": 92,
+    "draft_n_accepted": 62
    },
    "ok": true,
    "errs": []
@@ -139,7 +139,7 @@
   {
    "id": "4_music",
    "kind": "call",
-   "secs": 1.2,
+   "secs": 1.3,
    "tool_calls": [
     {
      "name": "play_music",
@@ -168,15 +168,15 @@
    "timings": {
     "cache_n": 0,
     "prompt_n": 505,
-    "prompt_ms": 503.5,
-    "prompt_per_token_ms": 0.997,
-    "prompt_per_second": 1003.0,
+    "prompt_ms": 871.4,
+    "prompt_per_token_ms": 1.726,
+    "prompt_per_second": 579.5,
     "predicted_n": 90,
-    "predicted_ms": 661.0,
-    "predicted_per_token_ms": 7.345,
-    "predicted_per_second": 136.2,
-    "draft_n": 61,
-    "draft_n_accepted": 46
+    "predicted_ms": 381.7,
+    "predicted_per_token_ms": 4.241,
+    "predicted_per_second": 235.8,
+    "draft_n": 51,
+    "draft_n_accepted": 39
    },
    "ok": true,
    "errs": []
@@ -184,7 +184,7 @@
   {
    "id": "5_email",
    "kind": "call",
-   "secs": 1.4,
+   "secs": 1.7,
    "tool_calls": [
     {
      "name": "send_email",
@@ -213,15 +213,15 @@
    "timings": {
     "cache_n": 0,
     "prompt_n": 521,
-    "prompt_ms": 483.8,
-    "prompt_per_token_ms": 0.929,
-    "prompt_per_second": 1076.8,
+    "prompt_ms": 684.8,
+    "prompt_per_token_ms": 1.314,
+    "prompt_per_second": 760.8,
     "predicted_n": 114,
-    "predicted_ms": 904.3,
-    "predicted_per_token_ms": 7.932,
-    "predicted_per_second": 126.1,
-    "draft_n": 110,
-    "draft_n_accepted": 59
+    "predicted_ms": 955.9,
+    "predicted_per_token_ms": 8.385,
+    "predicted_per_second": 119.3,
+    "draft_n": 68,
+    "draft_n_accepted": 49
    },
    "ok": true,
    "errs": []
@@ -229,7 +229,7 @@
   {
    "id": "6_parallel",
    "kind": "call",
-   "secs": 1.1,
+   "secs": 4.4,
    "tool_calls": [
     {
      "name": "get_weather",
@@ -264,15 +264,15 @@
    "timings": {
     "cache_n": 0,
     "prompt_n": 506,
-    "prompt_ms": 388.3,
-    "prompt_per_token_ms": 0.767,
-    "prompt_per_second": 1303.0,
+    "prompt_ms": 3693.4,
+    "prompt_per_token_ms": 7.299,
+    "prompt_per_second": 137.0,
     "predicted_n": 106,
-    "predicted_ms": 727.9,
-    "predicted_per_token_ms": 6.867,
-    "predicted_per_second": 145.6,
-    "draft_n": 132,
-    "draft_n_accepted": 66
+    "predicted_ms": 704.2,
+    "predicted_per_token_ms": 6.644,
+    "predicted_per_second": 150.5,
+    "draft_n": 59,
+    "draft_n_accepted": 47
    },
    "ok": true,
    "errs": []
@@ -280,7 +280,7 @@
   {
    "id": "7_no_call_knowledge",
    "kind": "no_call",
-   "secs": 1.1,
+   "secs": 2.5,
    "tool_calls": [
     {
      "name": "search_library",
@@ -308,15 +308,15 @@
    "timings": {
     "cache_n": 0,
     "prompt_n": 508,
-    "prompt_ms": 409.2,
-    "prompt_per_token_ms": 0.805,
-    "prompt_per_second": 1241.6,
+    "prompt_ms": 1876.0,
+    "prompt_per_token_ms": 3.693,
+    "prompt_per_second": 270.8,
     "predicted_n": 80,
-    "predicted_ms": 665.6,
-    "predicted_per_token_ms": 8.319,
-    "predicted_per_second": 120.2,
-    "draft_n": 76,
-    "draft_n_accepted": 42
+    "predicted_ms": 588.4,
+    "predicted_per_token_ms": 7.355,
+    "predicted_per_second": 136.0,
+    "draft_n": 59,
+    "draft_n_accepted": 36
    },
    "ok": false,
    "errs": [
@@ -327,7 +327,7 @@
   {
    "id": "8_no_call_math",
    "kind": "no_call",
-   "secs": 0.9,
+   "secs": 3.9,
    "tool_calls": [],
    "content": "391",
    "reasoning": "I need respond only number. Should compute 17*23 = 391 (17*20=340 +51=391). Respond just 391. Ensure no extra.",
@@ -347,15 +347,15 @@
    "timings": {
     "cache_n": 0,
     "prompt_n": 506,
-    "prompt_ms": 506.8,
-    "prompt_per_token_ms": 1.002,
-    "prompt_per_second": 998.5,
+    "prompt_ms": 3660.8,
+    "prompt_per_token_ms": 7.235,
+    "prompt_per_second": 138.2,
     "predicted_n": 39,
-    "predicted_ms": 389.3,
-    "predicted_per_token_ms": 9.981,
-    "predicted_per_second": 100.2,
-    "draft_n": 47,
-    "draft_n_accepted": 23
+    "predicted_ms": 234.5,
+    "predicted_per_token_ms": 6.013,
+    "predicted_per_second": 166.3,
+    "draft_n": 31,
+    "draft_n_accepted": 22
    },
    "ok": true,
    "errs": []
@@ -363,7 +363,7 @@
   {
    "id": "9_tool_then_answer",
    "kind": "followup",
-   "secs": 0.8,
+   "secs": 4.3,
    "tool_calls": [
     {
      "name": "get_weather",
@@ -391,18 +391,18 @@
    "timings": {
     "cache_n": 0,
     "prompt_n": 502,
-    "prompt_ms": 433.2,
-    "prompt_per_token_ms": 0.863,
-    "prompt_per_second": 1158.9,
+    "prompt_ms": 3956.3,
+    "prompt_per_token_ms": 7.881,
+    "prompt_per_second": 126.9,
     "predicted_n": 61,
-    "predicted_ms": 329.4,
-    "predicted_per_token_ms": 5.399,
-    "predicted_per_second": 185.2,
-    "draft_n": 58,
-    "draft_n_accepted": 39
+    "predicted_ms": 323.1,
+    "predicted_per_token_ms": 5.297,
+    "predicted_per_second": 188.8,
+    "draft_n": 46,
+    "draft_n_accepted": 37
    },
    "followup_content": "Ad Aosta ci sono **4 °C** e c’è **nebbia**.",
-   "followup_secs": 0.4,
+   "followup_secs": 0.5,
    "ok": true,
    "errs": []
   }
