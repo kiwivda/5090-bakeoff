@@ -1,0 +1,81 @@
+{
+ "base": "<local>",
+ "model": "mistral5-unc",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 5.1,
+   "prompt_tokens": 49,
+   "completion_tokens": 900,
+   "reasoning_tokens": 451,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "In un modello a miscela di esperti, o MoE, ogni blocco della rete ne contiene diversi, specializzati in parte in compiti differenti. Per ogni token, un router seleziona generalmente solo un piccolo numero di esperti, detti top-k. Quando i pesi degli esperti sono memorizzati su SSD, la cache serve a evitare che questi pesi vengano letti ripetutamente dal disco durante la generazione del testo. Non ",
+   "reasoning": "I need respond in Italian ~500 words, no bullet lists. Should explain how expert cache works in LLM with experts on SSD. Should infer context: mixture-of-experts LLM, experts stored on SSD, cache like",
+   "timings": {
+    "prompt_n": 49,
+    "prompt_ms": 122.6,
+    "prompt_per_second": 399.7,
+    "predicted_n": 900,
+    "predicted_ms": 4950.5,
+    "predicted_per_second": 181.6,
+    "decode_windows": 644,
+    "draft_n": 593,
+    "draft_n_accepted": 253
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 2.22,
+   "prompt_tokens": 15288,
+   "completion_tokens": 44,
+   "reasoning_tokens": 40,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "1120",
+   "reasoning": "I need respond only number. Should determine last numbered line 1120. User Italian asks how many numbered rows compose document. Lines 0001 through 1120 sequential. Respond 1120",
+   "timings": {
+    "prompt_n": 15288,
+    "prompt_ms": 1645.9,
+    "prompt_per_second": 9288.5,
+    "predicted_n": 44,
+    "predicted_ms": 423.3,
+    "predicted_per_second": 106.3,
+    "decode_windows": 27,
+    "draft_n": 31,
+    "draft_n_accepted": 17
+   }
+  },
+  {
+   "name": "vision",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 2.66,
+   "prompt_tokens": 356,
+   "completion_tokens": 151,
+   "reasoning_tokens": 103,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "L’immagine ha sfondo bianco e in alto a sinistra la scritta nera **“LOKI 1214”**. A destra c’è un **cerchio rosso**, mentre in basso a sinistra si trova un **rettangolo blu**.",
+   "reasoning": "I need respond in Italian, brief description. Should inspect image: white background, text top left \"LOKI 1214\" black. Right red circle. Bottom left blue rectangle. Should describe briefly. Could say:",
+   "timings": {
+    "prompt_n": 356,
+    "prompt_ms": 1117.5,
+    "prompt_per_second": 318.6,
+    "predicted_n": 151,
+    "predicted_ms": 927.5,
+    "predicted_per_second": 161.7,
+    "decode_windows": 85,
+    "draft_n": 157,
+    "draft_n_accepted": 63
+   }
+  }
+ ]
+}

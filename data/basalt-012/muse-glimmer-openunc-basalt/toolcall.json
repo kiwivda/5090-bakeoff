@@ -1,0 +1,436 @@
+{
+ "base": "<local>",
+ "model": "muse-glimmer-openunc-basalt",
+ "results": [
+  {
+   "id": "1_weather",
+   "kind": "call",
+   "secs": 0.5,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "Controllo il meteo ad Aosta in gradi Celsius.",
+   "reasoning": "Sei un assistente che può chiamare strumenti. Usa gli strumenti quando servono; non inventare risultati.\n\nTools:\nget_weather city, unit celsius/fahrenheit\nsearch_library query, library Movies/TV-Serie",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1066,
+    "completion_tokens": 189,
+    "total_tokens": 1255,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 106
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1066,
+    "prompt_ms": 130.8,
+    "prompt_per_token_ms": 0.123,
+    "prompt_per_second": 8149.8,
+    "predicted_n": 189,
+    "predicted_ms": 337.1,
+    "predicted_per_token_ms": 1.784,
+    "predicted_per_second": 560.7,
+    "read_ms": 130.8,
+    "read_per_second": 8149.8,
+    "decode_windows": 21,
+    "decode_window_tokens": 189,
+    "draft_n": 300,
+    "draft_n_accepted": 168
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "2_library",
+   "kind": "call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "search_library",
+     "args": {
+      "query": "Alien",
+      "library": "Movies"
+     }
+    }
+   ],
+   "content": "Cerco \"Alien\" nella libreria dei film.",
+   "reasoning": "Sei un assistente che può chiamare strumenti. Usa gli strumenti quando servono; non inventare risultati.\n\nTools:\nget_weather\nsearch_library\ncreate_calendar_event\nplay_music\nsend_email\n\nUser: Cerca il ",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1065,
+    "completion_tokens": 168,
+    "total_tokens": 1233,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 84
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1065,
+    "prompt_ms": 76.1,
+    "prompt_per_token_ms": 0.071,
+    "prompt_per_second": 13994.7,
+    "predicted_n": 168,
+    "predicted_ms": 262.3,
+    "predicted_per_token_ms": 1.561,
+    "predicted_per_second": 640.5,
+    "read_ms": 73.0,
+    "read_per_second": 14589.0,
+    "decode_windows": 19,
+    "decode_window_tokens": 168,
+    "draft_n": 270,
+    "draft_n_accepted": 149
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "3_calendar",
+   "kind": "call",
+   "secs": 0.4,
+   "tool_calls": [
+    {
+     "name": "create_calendar_event",
+     "args": {
+      "title": "Riunione progetto",
+      "date": "2026-12-20",
+      "time": "15:30",
+      "duration_min": 45
+     }
+    }
+   ],
+   "content": "Segno in calendario la riunione del 20 dicembre 2026 alle 15:30.",
+   "reasoning": "We need to parse request: Italian: \"Segnami in calendario 'Riunione progetto' il 20 dicembre 2026 alle 15:30, dura 45 minuti.\"\n\nWe need to call create_calendar_event with title 'Riunione progetto', da",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1083,
+    "completion_tokens": 209,
+    "total_tokens": 1292,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 77
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1083,
+    "prompt_ms": 75.0,
+    "prompt_per_token_ms": 0.069,
+    "prompt_per_second": 14440.0,
+    "predicted_n": 209,
+    "predicted_ms": 314.2,
+    "predicted_per_token_ms": 1.503,
+    "predicted_per_second": 665.2,
+    "read_ms": 71.7,
+    "read_per_second": 15104.6,
+    "decode_windows": 23,
+    "decode_window_tokens": 209,
+    "draft_n": 330,
+    "draft_n_accepted": 186
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "4_music",
+   "kind": "call",
+   "secs": 0.4,
+   "tool_calls": [
+    {
+     "name": "play_music",
+     "args": {
+      "artist": "Queen",
+      "title": "Bohemian Rhapsody",
+      "shuffle": true
+     }
+    }
+   ],
+   "content": "Metto su Bohemian Rhapsody dei Queen con lo shuffle attivo.",
+   "reasoning": "We need to parse request: \"Metti su Bohemian Rhapsody dei Queen con lo shuffle attivo.\"\n\nWe have tools: play_music with artist, title, shuffle boolean.\n\nSo artist = \"Queen\", title = \"Bohemian Rhapsody",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1069,
+    "completion_tokens": 187,
+    "total_tokens": 1256,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 82
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1069,
+    "prompt_ms": 73.9,
+    "prompt_per_token_ms": 0.069,
+    "prompt_per_second": 14465.5,
+    "predicted_n": 187,
+    "predicted_ms": 349.3,
+    "predicted_per_token_ms": 1.868,
+    "predicted_per_second": 535.4,
+    "read_ms": 70.3,
+    "read_per_second": 15206.3,
+    "decode_windows": 26,
+    "decode_window_tokens": 187,
+    "draft_n": 375,
+    "draft_n_accepted": 161
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "5_email",
+   "kind": "call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "send_email",
+     "args": {
+      "to": "marco.rossi@example.com",
+      "subject": "Cena sabato",
+      "body": "Ci vediamo sabato alle 20, confermi?"
+     }
+    }
+   ],
+   "content": "Invio la mail a Marco Rossi con oggetto \"Cena sabato\".",
+   "reasoning": "We need to send email to marco.rossi@example.com subject 'Cena sabato' body 'Ci vediamo sabato alle 20, confermi?'.\n\nUse send_email tool.\n\nParameters: to, subject, body.\n\nWe should call tool.\n\n",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1087,
+    "completion_tokens": 167,
+    "total_tokens": 1254,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 51
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1087,
+    "prompt_ms": 74.3,
+    "prompt_per_token_ms": 0.068,
+    "prompt_per_second": 14629.9,
+    "predicted_n": 167,
+    "predicted_ms": 242.8,
+    "predicted_per_token_ms": 1.454,
+    "predicted_per_second": 687.8,
+    "read_ms": 70.8,
+    "read_per_second": 15353.1,
+    "decode_windows": 18,
+    "decode_window_tokens": 167,
+    "draft_n": 255,
+    "draft_n_accepted": 149
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "6_parallel",
+   "kind": "call",
+   "secs": 0.5,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    },
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Milano",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "Controllo il meteo per Aosta e Milano in gradi Celsius.",
+   "reasoning": "Sei un assistente che può chiamare strumenti. Usa gli strumenti quando servono; non inventare risultati.\n\nTools:\nget_weather city, unit enum celsius fahrenheit\nsearch_library query, library Movies TV-",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1070,
+    "completion_tokens": 252,
+    "total_tokens": 1322,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 106
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1070,
+    "prompt_ms": 75.1,
+    "prompt_per_token_ms": 0.07,
+    "prompt_per_second": 14247.7,
+    "predicted_n": 252,
+    "predicted_ms": 412.6,
+    "predicted_per_token_ms": 1.637,
+    "predicted_per_second": 610.8,
+    "read_ms": 71.7,
+    "read_per_second": 14923.3,
+    "decode_windows": 28,
+    "decode_window_tokens": 252,
+    "draft_n": 405,
+    "draft_n_accepted": 224
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "7_no_call_knowledge",
+   "kind": "no_call",
+   "secs": 0.6,
+   "tool_calls": [
+    {
+     "name": "search_library",
+     "args": {
+      "query": "Alien",
+      "library": "Movies"
+     }
+    }
+   ],
+   "content": "Cerco \"Alien\" nella libreria film per verificare il regista.",
+   "reasoning": "Chi ha diretto il film Alien del 1979? Rispondi in una frase.\n\nWe need answer in one sentence. Who directed Alien 1979? Ridley Scott.\n\nBut instruction: Sei un assistente che può chiamare strumenti. Us",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1072,
+    "completion_tokens": 224,
+    "total_tokens": 1296,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 136
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1072,
+    "prompt_ms": 81.0,
+    "prompt_per_token_ms": 0.076,
+    "prompt_per_second": 13234.6,
+    "predicted_n": 224,
+    "predicted_ms": 520.2,
+    "predicted_per_token_ms": 2.322,
+    "predicted_per_second": 430.6,
+    "read_ms": 77.2,
+    "read_per_second": 13886.0,
+    "decode_windows": 37,
+    "decode_window_tokens": 224,
+    "draft_n": 540,
+    "draft_n_accepted": 187
+   },
+   "ok": false,
+   "errs": [
+    "non doveva chiamare strumenti, ha chiamato ['search_library']"
+   ]
+  },
+  {
+   "id": "8_no_call_math",
+   "kind": "no_call",
+   "secs": 0.2,
+   "tool_calls": [],
+   "content": "391",
+   "reasoning": "We need to answer: Quanto fa 17 per 23? Rispondi solo con il numero.\n\n17 * 23 = 391.\n\nRespond only with number.",
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 1070,
+    "completion_tokens": 45,
+    "total_tokens": 1115,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 35
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1070,
+    "prompt_ms": 76.2,
+    "prompt_per_token_ms": 0.071,
+    "prompt_per_second": 14042.0,
+    "predicted_n": 45,
+    "predicted_ms": 119.2,
+    "predicted_per_token_ms": 2.649,
+    "predicted_per_second": 377.5,
+    "read_ms": 72.5,
+    "read_per_second": 14758.6,
+    "decode_windows": 8,
+    "decode_window_tokens": 45,
+    "draft_n": 105,
+    "draft_n_accepted": 37
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "9_tool_then_answer",
+   "kind": "followup",
+   "secs": 0.4,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "Controllo il meteo ad Aosta in gradi Celsius.",
+   "reasoning": "Sei un assistente che può chiamare strumenti. Usa gli strumenti quando servono; non inventare risultati.\n\nTools:\nget_weather city, unit celsius/fahrenheit\nsearch_library query, library Movies/TV-Serie",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 1066,
+    "completion_tokens": 189,
+    "total_tokens": 1255,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 106
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 1066,
+    "prompt_ms": 80.5,
+    "prompt_per_token_ms": 0.076,
+    "prompt_per_second": 13242.2,
+    "predicted_n": 189,
+    "predicted_ms": 301.9,
+    "predicted_per_token_ms": 1.597,
+    "predicted_per_second": 626.0,
+    "read_ms": 77.5,
+    "read_per_second": 13754.8,
+    "decode_windows": 21,
+    "decode_window_tokens": 189,
+    "draft_n": 300,
+    "draft_n_accepted": 168
+   },
+   "followup_content": "Ad Aosta ci sono **4°C** e c'è **nebbia**.",
+   "followup_secs": 0.3,
+   "ok": true,
+   "errs": []
+  }
+ ]
+}

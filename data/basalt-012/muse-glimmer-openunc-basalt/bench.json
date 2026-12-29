@@ -1,0 +1,81 @@
+{
+ "base": "<local>",
+ "model": "muse-glimmer-openunc-basalt",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 4.46,
+   "prompt_tokens": 186,
+   "completion_tokens": 900,
+   "reasoning_tokens": 444,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "La cache degli esperti è il meccanismo che rende praticabile l'inferenza dei modelli a Mixture of Experts quando i pesi non possono stare interamente nella memoria della GPU. In un modello MoE il calcolo non avviene in un unico blocco denso, ma viene suddiviso tra decine o centinaia di reti specializzate, chiamate esperti, ciascuna addestrata a gestire un sottoinsieme di pattern linguistici, lingu",
+   "reasoning": "We need to write text about ~500 words in Italian on how cache of experts works in LLM with experts on SSD. No bullet lists.\n\nWe need to produce Italian text, about 500 words. Probably 450-550 words a",
+   "timings": {
+    "prompt_n": 186,
+    "prompt_ms": 26.2,
+    "prompt_per_second": 7099.2,
+    "predicted_n": 900,
+    "predicted_ms": 4379.2,
+    "predicted_per_second": 200.7,
+    "decode_windows": 332,
+    "draft_n": 4952,
+    "draft_n_accepted": 548
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 1.47,
+   "prompt_tokens": 18564,
+   "completion_tokens": 45,
+   "reasoning_tokens": 34,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "1120",
+   "reasoning": "Documento di prova, righe numerate.\n0001 delta canale sorgente segnale protocollo\n\nI have thought about this long enough; time to give my answer.",
+   "timings": {
+    "prompt_n": 18564,
+    "prompt_ms": 1273.6,
+    "prompt_per_second": 14576.0,
+    "predicted_n": 45,
+    "predicted_ms": 104.4,
+    "predicted_per_second": 229.9,
+    "decode_windows": 5,
+    "draft_n": 60,
+    "draft_n_accepted": 33
+   }
+  },
+  {
+   "name": "vision",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 0.63,
+   "prompt_tokens": 484,
+   "completion_tokens": 160,
+   "reasoning_tokens": 94,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "In alto a sinistra è scritto in nero, in caratteri maiuscoli grassi: **\"LOKI 1214\"**.\n\nA destra c'è un **cerchio rosso** pieno.\n\nIn basso a sinistra c'è un **rettangolo blu** pieno orizzontale.",
+   "reasoning": "Descrivi brevemente questa immagine: che testo e scritto, che forma e colore c'e a destra, e cosa c'e in basso a sinistra?\n\nWe need to describe briefly this image: what text is written, what shape and",
+   "timings": {
+    "prompt_n": 484,
+    "prompt_ms": 57.4,
+    "prompt_per_second": 8432.1,
+    "predicted_n": 160,
+    "predicted_ms": 391.7,
+    "predicted_per_second": 354.9,
+    "decode_windows": 28,
+    "draft_n": 389,
+    "draft_n_accepted": 114
+   }
+  }
+ ]
+}

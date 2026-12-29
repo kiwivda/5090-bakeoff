@@ -332,7 +332,7 @@
   "ram_base_avail_gib": 45.84,
   "ram_delta_gib": 21.94
  },
- "strata-mistral": {
+ "strata-mistral-0244": {
   "ok": true,
   "ctx": 262144,
   "load_s": 48.9,
@@ -343,5 +343,93 @@
   "ram_base_avail_gib": 47.41,
   "ram_delta_gib": 31.9,
   "note": "Strata 0.2.44 engine NemoChonk 0.1.96, 256K int8; DMTP-5 on"
+ },
+ "qwen4-35b-012": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 31.7,
+  "gpu_used_mib": 23170.0,
+  "gpu_base_mib": 2231.0,
+  "gpu_delta_gib": 20.45,
+  "ram_avail_gib": 12.32,
+  "ram_base_avail_gib": 37.61,
+  "ram_delta_gib": 25.29
+ },
+ "qwen4-abl-012": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 17.1,
+  "gpu_used_mib": 23160.0,
+  "gpu_base_mib": 2195.0,
+  "gpu_delta_gib": 20.47,
+  "ram_avail_gib": 14.22,
+  "ram_base_avail_gib": 38.13,
+  "ram_delta_gib": 23.92
+ },
+ "qwen38-27b-012": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 8.7,
+  "gpu_used_mib": 19730.0,
+  "gpu_base_mib": 2158.0,
+  "gpu_delta_gib": 17.16,
+  "ram_avail_gib": 35.92,
+  "ram_base_avail_gib": 41.79,
+  "ram_delta_gib": 5.87
+ },
+ "mistral5-basalt-012": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 14.9,
+  "gpu_used_mib": 26261.0,
+  "gpu_base_mib": 2126.0,
+  "gpu_delta_gib": 23.57,
+  "ram_avail_gib": 6.84,
+  "ram_base_avail_gib": 41.81,
+  "ram_delta_gib": 34.97
+ },
+ "mistral5-unc-012": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 15.0,
+  "gpu_used_mib": 26229.0,
+  "gpu_base_mib": 2146.0,
+  "gpu_delta_gib": 23.52,
+  "ram_avail_gib": 5.69,
+  "ram_base_avail_gib": 42.73,
+  "ram_delta_gib": 37.04
+ },
+ "muse-glimmer-basalt-012": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 7.3,
+  "gpu_used_mib": 20363.0,
+  "gpu_base_mib": 2159.0,
+  "gpu_delta_gib": 17.78,
+  "ram_avail_gib": 40.0,
+  "ram_base_avail_gib": 42.82,
+  "ram_delta_gib": 2.81
+ },
+ "muse-glimmer-openunc-basalt-012": {
+  "ok": true,
+  "ctx": 32768,
+  "load_s": 9.4,
+  "gpu_used_mib": 19582.0,
+  "gpu_base_mib": 2365.0,
+  "gpu_delta_gib": 16.81,
+  "ram_avail_gib": 39.88,
+  "ram_base_avail_gib": 42.74,
+  "ram_delta_gib": 2.87
+ },
+ "strata-mistral-0245": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 49.4,
+  "gpu_used_mib": 31735.0,
+  "gpu_base_mib": 2223.0,
+  "gpu_delta_gib": 28.82,
+  "ram_avail_gib": 18.09,
+  "ram_base_avail_gib": 42.94,
+  "ram_delta_gib": 24.85
  }
 }

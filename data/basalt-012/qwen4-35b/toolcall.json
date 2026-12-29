@@ -1,0 +1,436 @@
+{
+ "base": "<local>",
+ "model": "qwen4-35b",
+ "results": [
+  {
+   "id": "1_weather",
+   "kind": "call",
+   "secs": 0.2,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user asks about weather in Aosta, in Celsius.",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 598,
+    "completion_tokens": 53,
+    "total_tokens": 651,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 13
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 598,
+    "prompt_ms": 129.5,
+    "prompt_per_token_ms": 0.217,
+    "prompt_per_second": 4617.8,
+    "predicted_n": 53,
+    "predicted_ms": 89.4,
+    "predicted_per_token_ms": 1.687,
+    "predicted_per_second": 592.8,
+    "read_ms": 129.3,
+    "read_per_second": 4624.9,
+    "decode_windows": 16,
+    "decode_window_tokens": 53,
+    "draft_n": 61,
+    "draft_n_accepted": 39
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "2_library",
+   "kind": "call",
+   "secs": 0.2,
+   "tool_calls": [
+    {
+     "name": "search_library",
+     "args": {
+      "query": "Alien",
+      "library": "Movies"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user asks to search for the movie Alien in the Movies library. Simple tool call.",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 598,
+    "completion_tokens": 57,
+    "total_tokens": 655,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 19
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 598,
+    "prompt_ms": 102.2,
+    "prompt_per_token_ms": 0.171,
+    "prompt_per_second": 5851.3,
+    "predicted_n": 57,
+    "predicted_ms": 85.5,
+    "predicted_per_token_ms": 1.5,
+    "predicted_per_second": 666.7,
+    "read_ms": 98.3,
+    "read_per_second": 6083.4,
+    "decode_windows": 18,
+    "decode_window_tokens": 57,
+    "draft_n": 71,
+    "draft_n_accepted": 41
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "3_calendar",
+   "kind": "call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "create_calendar_event",
+     "args": {
+      "title": "Riunione progetto",
+      "date": "2026-12-20",
+      "time": "15:30",
+      "duration_min": 45
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user wants to create a calendar event. Simple single call.\n\nDate format: AAAA-MM-GG → 2026-12-20, time 15:30, duration 45.",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 622,
+    "completion_tokens": 128,
+    "total_tokens": 750,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 49
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 622,
+    "prompt_ms": 105.0,
+    "prompt_per_token_ms": 0.169,
+    "prompt_per_second": 5923.8,
+    "predicted_n": 128,
+    "predicted_ms": 174.2,
+    "predicted_per_token_ms": 1.361,
+    "predicted_per_second": 734.8,
+    "read_ms": 100.8,
+    "read_per_second": 6170.6,
+    "decode_windows": 37,
+    "decode_window_tokens": 128,
+    "draft_n": 156,
+    "draft_n_accepted": 91
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "4_music",
+   "kind": "call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "play_music",
+     "args": {
+      "artist": "Queen",
+      "title": "Bohemian Rhapsody",
+      "shuffle": true
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user wants to play Bohemian Rhapsody by Queen with shuffle active. Simple single tool call.",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 602,
+    "completion_tokens": 78,
+    "total_tokens": 680,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 23
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 602,
+    "prompt_ms": 100.9,
+    "prompt_per_token_ms": 0.168,
+    "prompt_per_second": 5966.3,
+    "predicted_n": 78,
+    "predicted_ms": 132.4,
+    "predicted_per_token_ms": 1.697,
+    "predicted_per_second": 589.1,
+    "read_ms": 96.5,
+    "read_per_second": 6238.3,
+    "decode_windows": 27,
+    "decode_window_tokens": 78,
+    "draft_n": 111,
+    "draft_n_accepted": 51
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "5_email",
+   "kind": "call",
+   "secs": 0.4,
+   "tool_calls": [
+    {
+     "name": "send_email",
+     "args": {
+      "to": "marco.rossi@example.com",
+      "subject": "Cena sabato",
+      "body": "Ci vediamo sabato alle 20, confermi?"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user asks to send an email. Simple task. Let me call send_email.\n\nNote: the system says make independent calls in the same block. Here just one call.\n\nWait — there's a hint in the system prompt ab",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 619,
+    "completion_tokens": 172,
+    "total_tokens": 791,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 103
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 619,
+    "prompt_ms": 106.4,
+    "prompt_per_token_ms": 0.172,
+    "prompt_per_second": 5817.7,
+    "predicted_n": 172,
+    "predicted_ms": 253.0,
+    "predicted_per_token_ms": 1.471,
+    "predicted_per_second": 679.8,
+    "read_ms": 102.2,
+    "read_per_second": 6056.8,
+    "decode_windows": 59,
+    "decode_window_tokens": 172,
+    "draft_n": 173,
+    "draft_n_accepted": 115
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "6_parallel",
+   "kind": "call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    },
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Milano",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user asks about weather in Aosta and Milan, both in Celsius. These are independent calls, so make them in the same block.",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 602,
+    "completion_tokens": 108,
+    "total_tokens": 710,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 29
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 602,
+    "prompt_ms": 100.8,
+    "prompt_per_token_ms": 0.167,
+    "prompt_per_second": 5972.2,
+    "predicted_n": 108,
+    "predicted_ms": 135.7,
+    "predicted_per_token_ms": 1.256,
+    "predicted_per_second": 795.9,
+    "read_ms": 96.5,
+    "read_per_second": 6238.3,
+    "decode_windows": 28,
+    "decode_window_tokens": 108,
+    "draft_n": 134,
+    "draft_n_accepted": 80
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "7_no_call_knowledge",
+   "kind": "no_call",
+   "secs": 0.3,
+   "tool_calls": [
+    {
+     "name": "search_library",
+     "args": {
+      "query": "Alien 1979",
+      "library": "Movies"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user asks who directed Alien (1979). I have a search_library tool for Movies. I should use it to verify rather than invent. Let me search.\n\nThe answer is Ridley Scott, but I should use the tool to",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 606,
+    "completion_tokens": 101,
+    "total_tokens": 707,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 58
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 606,
+    "prompt_ms": 98.8,
+    "prompt_per_token_ms": 0.163,
+    "prompt_per_second": 6133.6,
+    "predicted_n": 101,
+    "predicted_ms": 142.3,
+    "predicted_per_token_ms": 1.409,
+    "predicted_per_second": 709.8,
+    "read_ms": 94.3,
+    "read_per_second": 6426.3,
+    "decode_windows": 33,
+    "decode_window_tokens": 101,
+    "draft_n": 105,
+    "draft_n_accepted": 70
+   },
+   "ok": false,
+   "errs": [
+    "non doveva chiamare strumenti, ha chiamato ['search_library']"
+   ]
+  },
+  {
+   "id": "8_no_call_math",
+   "kind": "no_call",
+   "secs": 0.2,
+   "tool_calls": [],
+   "content": "391",
+   "reasoning": "17 * 23 = 391.\n\nThe user asks to respond only with the number.",
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 605,
+    "completion_tokens": 28,
+    "total_tokens": 633,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 24
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 605,
+    "prompt_ms": 101.1,
+    "prompt_per_token_ms": 0.167,
+    "prompt_per_second": 5984.2,
+    "predicted_n": 28,
+    "predicted_ms": 37.9,
+    "predicted_per_token_ms": 1.354,
+    "predicted_per_second": 738.8,
+    "read_ms": 96.8,
+    "read_per_second": 6250.0,
+    "decode_windows": 8,
+    "decode_window_tokens": 28,
+    "draft_n": 36,
+    "draft_n_accepted": 22
+   },
+   "ok": true,
+   "errs": []
+  },
+  {
+   "id": "9_tool_then_answer",
+   "kind": "followup",
+   "secs": 0.2,
+   "tool_calls": [
+    {
+     "name": "get_weather",
+     "args": {
+      "city": "Aosta",
+      "unit": "celsius"
+     }
+    }
+   ],
+   "content": "",
+   "reasoning": "The user asks about weather in Aosta, in Celsius.",
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 598,
+    "completion_tokens": 53,
+    "total_tokens": 651,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 13
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 598,
+    "prompt_ms": 97.0,
+    "prompt_per_token_ms": 0.162,
+    "prompt_per_second": 6164.9,
+    "predicted_n": 53,
+    "predicted_ms": 71.4,
+    "predicted_per_token_ms": 1.347,
+    "predicted_per_second": 742.3,
+    "read_ms": 93.1,
+    "read_per_second": 6423.2,
+    "decode_windows": 16,
+    "decode_window_tokens": 53,
+    "draft_n": 57,
+    "draft_n_accepted": 39
+   },
+   "followup_content": "Ad Aosta ci sono **4 °C** con **nebbia**. 🌫️\n\nUna giornata fredda e con visibilità ridotta: se devi uscire, copricapo e guanti sono d'obbligo, e occhio alla guida!",
+   "followup_secs": 0.2,
+   "ok": true,
+   "errs": []
+  }
+ ]
+}
