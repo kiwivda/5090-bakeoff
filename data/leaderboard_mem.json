@@ -431,5 +431,16 @@
   "ram_avail_gib": 10.45,
   "ram_base_avail_gib": 44.56,
   "ram_delta_gib": 34.12
+ },
+ "strata-mistral-0247": {
+  "ok": true,
+  "ctx": 262144,
+  "load_s": 37.1,
+  "gpu_used_mib": 31908.0,
+  "gpu_base_mib": 2221.0,
+  "gpu_delta_gib": 28.99,
+  "ram_avail_gib": 4.0,
+  "ram_base_avail_gib": 36.94,
+  "ram_delta_gib": 32.94
  }
 }

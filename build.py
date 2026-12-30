@@ -583,7 +583,7 @@ def _bifrost_match(rid, engine):
     """Return the hub id only when both model and engine version match what is available locally."""
     eng = _norm_engine(engine)
     cands = [rid]
-    for suf in ("-011", "-012", "-0244", "-0245"):
+    for suf in ("-011", "-012", "-0244", "-0245", "-0247"):
         if rid.endswith(suf):
             cands.append(rid[: -len(suf)])
     for cid in cands:
@@ -702,6 +702,9 @@ LB_ROWS = [
     ("strata-mistral-0245", "Mistral 5 Nano 95B-A7B", "Strata 0.2.45", "Compact 2.92 bpw", "Strata pack ufficiale", "Standard", "int8", 262144,
      30.7, 31.9, 28.4, 34.1,
      ["strata-0245/aime.json", "strata-0245/toolcall.json", "strata-0245/bench.json"]),
+    ("strata-mistral-0247", "Mistral 5 Nano 95B-A7B", "Strata 0.2.47", "Compact 2.92 bpw", "Strata pack ufficiale", "Standard", "int8", 262144,
+     30.7, 31.9, 29.0, 32.9,
+     ["strata-0247/aime.json", "strata-0247/toolcall.json", "strata-0247/bench.json"]),
 ]
 
 
@@ -1525,8 +1528,8 @@ def page(lang):
     it = lang == "it"
     a = M["aime"]; tc = M["tc"]; b = M["bench"]
     title = "Una RTX 5090, molti modelli — bakeoff locale" if it else "One RTX 5090, many models — local bakeoff"
-    descr = ("Living report: la stessa suite di test (AIME-20, tool-call 9, batteria lite con vision) per ogni modello locale, aggiornato il 29 dicembre 2026."
-             if it else "Living report: the same test suite (AIME-20, tool calls 9, lite battery with vision) for every local model, updated 29 December 2026.")
+    descr = ("Living report: la stessa suite di test (AIME-20, tool-call 9, batteria lite con vision) per ogni modello locale, aggiornato il 30 dicembre 2026."
+             if it else "Living report: the same test suite (AIME-20, tool calls 9, lite battery with vision) for every local model, updated 30 December 2026.")
     lang_link = f'<a href="{"en.html" if it else "index.html"}">{"English version" if it else "Versione italiana"}</a>'
     s = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1535,7 +1538,7 @@ def page(lang):
 <style>{CSS}</style></head><body>
 <div class="wrap">
 <header class="hero">
-<div class="eyebrow">Kiwivda · RTX 5090 32 GB · living report · 29/12/2026</div>
+<div class="eyebrow">Kiwivda · RTX 5090 32 GB · living report · 30/12/2026</div>
 <h1>{"Una 5090, " if it else "One 5090, "}<em>{"molti modelli." if it else "many models."}</em></h1>
 <p class="lede">{("<b>Test identici per ogni modello</b>, numeri confrontabili: AIME-20, tool-call 9, batteria lite (decode 900 token, prefill 24K, vision). Questo report raccoglie <b>da ora in avanti</b> tutti i modelli provati sulla macchina; i bakeoff precedenti restano nei repo collegati." if it else "<b>Identical tests for every model</b>, comparable numbers: AIME-20, tool calls 9, lite battery (900-token decode, 24K prefill, vision). This report collects <b>from now on</b> every model tried on this machine; earlier bakeoffs live in the linked repos.")}</p>
 <div class="nav"><a href="https://kiwivda.github.io/qwen4-bakeoff/">← Qwen4 / Qwen3.8 bakeoff</a><a href="https://kiwivda.github.io/deepseek-1214-bakeoff/">← DeepSeek V4.1 bakeoff</a>{lang_link}</div>
@@ -1547,8 +1550,8 @@ def page(lang):
 </div>
 </header>
 
-<div class="callout"><h3>{"Revisione 6 · 29 dicembre 2026" if it else "Revision 6 · 29 December 2026"}</h3>
-<p>{("Motori aggiornati in Bifröst: <b>Basalt 0.11.0 → 0.12.0</b>, <b>Strata 0.2.44 → 0.2.45</b> (engine 0.1.97) e <b>llama.cpp b13759 → b13805</b> (nessun modello del catalogo usa llama.cpp, quindi b13805 non aggiunge righe). Retest Basalt 0.12.0 dei 7 modelli locali: AIME-20 20/20 per Qwen4-35B (16,9 s), Qwen4 abliterated (13,8 s), Qwen3.8-27B (40,9 s) e Muse OpenUncensored (29,4 s); 19/20 per Mistral 5 Nano Uncensored e Muse; 18/20 per Mistral 5 Nano standard (era 19/20 in 0.11.0). Tool-call 8/9 per tutti tranne Qwen3.8-27B (9/9). <b>Strata 0.2.45</b> su Mistral 5 Nano Compact a 256K: AIME 20/20 ma in 77,1 s contro 39,7 s di 0.2.44 (primo giro 101,5 s), decode 102,7 tok/s contro 193 e prefill 24K 734 tok/s contro 10.094: regressione confermata al retest, da tenere d'occhio o valutare rollback." if it else "Engine updates in Bifröst: <b>Basalt 0.11.0 → 0.12.0</b>, <b>Strata 0.2.44 → 0.2.45</b> (engine 0.1.97) and <b>llama.cpp b13759 → b13805</b> (no catalog model uses llama.cpp, so b13805 adds no row). Basalt 0.12.0 retest of all 7 local models: AIME-20 20/20 for Qwen4-35B (16.9 s), Qwen4 abliterated (13.8 s), Qwen3.8-27B (40.9 s) and Muse OpenUncensored (29.4 s); 19/20 for Mistral 5 Nano Uncensored and Muse; 18/20 for Mistral 5 Nano standard (was 19/20 on 0.11.0). Tool calls 8/9 for all except Qwen3.8-27B (9/9). <b>Strata 0.2.45</b> on Mistral 5 Nano Compact at 256K: AIME 20/20 but in 77.1 s versus 39.7 s on 0.2.44 (first run 101.5 s), decode 102.7 tok/s versus 193 and 24K prefill 734 tok/s versus 10,094: regression confirmed on retest, worth watching or rolling back.")}</p></div>
+<div class="callout"><h3>{"Revisione 7 · 30 dicembre 2026" if it else "Revision 7 · 30 December 2026"}</h3>
+<p>{("Motori: <b>Basalt resta 0.12.0</b> (già ultima release), <b>llama.cpp b13805 → b13833</b> (nessun modello del catalogo lo usa, quindi nessuna riga) e <b>Strata 0.2.45 → 0.2.47</b> (Control/engine 0.1.99). Retest <code>strata-mistral</code> a 256K su Strata 0.2.47: AIME 20/20 ma in 136,8 s, tool-call 8/9, batteria lite 3/3 (decode 47,9 tok/s, prefill 24K 82,2 tok/s, vision 16,8 s), load 37,1 s, VRAM 29,0 GiB, RAM 32,9 GiB. Peggiora ancora rispetto a 0.2.45 (77,1 s / 102,7 / 734) e a 0.2.44 (39,7 s / 193 / 10.094): regressione confermata, consiglio rollback a 0.2.44 per questo pack." if it else "Engines: <b>Basalt stays 0.12.0</b> (already latest), <b>llama.cpp b13805 → b13833</b> (no catalog model uses it, so no row) and <b>Strata 0.2.45 → 0.2.47</b> (Control/engine 0.1.99). Retest <code>strata-mistral</code> at 256K on Strata 0.2.47: AIME 20/20 but in 136.8 s, tool calls 8/9, lite battery 3/3 (decode 47.9 tok/s, 24K prefill 82.2 tok/s, vision 16.8 s), load 37.1 s, VRAM 29.0 GiB, RAM 32.9 GiB. Worse again than 0.2.45 (77.1 s / 102.7 / 734) and 0.2.44 (39.7 s / 193 / 10,094): regression confirmed, I recommend rolling back to 0.2.44 for this pack.")}</p></div>
 
 <section id="classifiche">
 <h2><span class="num">1</span>{"Classifiche — multi-ordine e filtri" if it else "Leaderboards — multi-sort and filters"}</h2>
@@ -1726,7 +1729,7 @@ def page(lang):
 </section>
 
 <footer>
-{("Dati grezzi e generatore: nel repository <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Report precedenti: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Aggiornato il 29 dicembre 2026." if it else "Raw data and generator: in the <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> repository (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 29 December 2026.")}
+{("Dati grezzi e generatore: nel repository <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Report precedenti: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Aggiornato il 30 dicembre 2026." if it else "Raw data and generator: in the <a href='https://github.com/kiwivda/5090-bakeoff'>kiwivda/5090-bakeoff</a> repository (<code>data/</code>, <code>scripts/</code>, <code>build.py</code>). Earlier reports: <a href='https://kiwivda.github.io/qwen4-bakeoff/'>qwen4-bakeoff</a>, <a href='https://kiwivda.github.io/deepseek-1214-bakeoff/'>deepseek-1214-bakeoff</a>. Updated 30 December 2026.")}
 </footer>
 </div></body></html>"""
     return s

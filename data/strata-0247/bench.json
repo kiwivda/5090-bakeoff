@@ -1,0 +1,78 @@
+{
+ "base": "<local>",
+ "model": "nemochonk-compact",
+ "cases": [
+  {
+   "name": "decode_900",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 18.94,
+   "prompt_tokens": 49,
+   "completion_tokens": 900,
+   "reasoning_tokens": 899,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "",
+   "reasoning": "I need respond in Italian ~500 words, no bullet lists. Should explain expert cache in LLM with experts on SSD. Should be accurate nuanced. Should probably have MoE, experts stored SSD, cache in RAM/GP",
+   "timings": {
+    "prompt_n": 49,
+    "prompt_ms": 121.3,
+    "prompt_per_second": 404.0,
+    "predicted_n": 900,
+    "predicted_ms": 18786.9,
+    "predicted_per_second": 47.9,
+    "draft_n": 761,
+    "draft_n_accepted": 277
+   }
+  },
+  {
+   "name": "prefill_24k",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 193.36,
+   "prompt_tokens": 15288,
+   "completion_tokens": 80,
+   "reasoning_tokens": 79,
+   "cached_tokens": 0,
+   "finish": "length",
+   "content": "",
+   "reasoning": "I need respond only number. Should count numbered lines. User Italian: \"Quante righe numerate compongono il documento? Rispondi solo con il numero.\" Should determine last line 1120, sequential 0001 to",
+   "timings": {
+    "prompt_n": 15288,
+    "prompt_ms": 185953.6,
+    "prompt_per_second": 82.2,
+    "predicted_n": 80,
+    "predicted_ms": 4447.2,
+    "predicted_per_second": 18.0,
+    "draft_n": 55,
+    "draft_n_accepted": 36
+   }
+  },
+  {
+   "name": "vision",
+   "ok": true,
+   "status": 200,
+   "err": null,
+   "secs": 16.82,
+   "prompt_tokens": 356,
+   "completion_tokens": 173,
+   "reasoning_tokens": 130,
+   "cached_tokens": 0,
+   "finish": "stop",
+   "content": "In alto a sinistra è scritto **«LOKI 1214»** in nero. A destra c’è un **cerchio rosso**; in basso a sinistra c’è un **rettangolo orizzontale blu**.",
+   "reasoning": "I need respond in Italian, brief description image: text top left \"LOKI 1214\" black bold. Right red circle. Bottom left blue rectangle horizontal. Should be accurate. User asks \"Descrivi brevemente qu",
+   "timings": {
+    "prompt_n": 356,
+    "prompt_ms": 4573.6,
+    "prompt_per_second": 77.8,
+    "predicted_n": 173,
+    "predicted_ms": 7166.8,
+    "predicted_per_second": 24.1,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+   }
+  }
+ ]
+}
